@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   Clock,
   CloudUpload,
+  Eye,
+  EyeOff,
   Link2,
   Lock,
   LogOut,
@@ -67,6 +69,8 @@ export default function AdminStudioPage() {
   const [newPlanType, setNewPlanType] = useState<SubscriptionPlanType>("monthly");
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [supabaseConnected, setSupabaseConnected] = useState(false);
+  const [showPricing, setShowPricing] = useState(false);
+  const [togglingPricing, setTogglingPricing] = useState(false);
   const [localPreviewPro, setLocalPreviewPro] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -110,6 +114,14 @@ export default function AdminStudioPage() {
     loadStudentsFromCloud().then((connected) => {
       if (!connected) setStudents(sweepExpiredStudents());
     });
+
+    fetch("/api/settings", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.configured) setShowPricing(Boolean(data.showPricing));
+        else setShowPricing(localStorage.getItem("rr_show_pricing") === "true");
+      })
+      .catch(() => {});
 
     // Live 1-second timer to update countdowns and auto-expire finished subscriptions
     const timer = setInterval(() => {
@@ -256,6 +268,23 @@ export default function AdminStudioPage() {
     const next = !localPreviewPro;
     setLocalPreviewPro(next);
     localStorage.setItem("educa_pro_unlocked", next ? "true" : "false");
+  }
+
+  async function handleTogglePricingVisibility() {
+    if (togglingPricing) return;
+    const next = !showPricing;
+    setTogglingPricing(true);
+    setShowPricing(next);
+    localStorage.setItem("rr_show_pricing", next ? "true" : "false");
+    try {
+      await fetch("/api/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ showPricing: next }),
+      });
+    } finally {
+      setTogglingPricing(false);
+    }
   }
 
   async function handleBatchUpload(files: FileList | null) {
@@ -479,6 +508,55 @@ export default function AdminStudioPage() {
             </button>
           </div>
         </motion.div>
+
+        {/* Master Pricing Visibility Switch (Synced via Supabase) */}
+        <section
+          className={`flex flex-col items-start justify-between gap-4 rounded-[24px] border p-5 sm:flex-row sm:items-center sm:p-6 ${
+            showPricing
+              ? "border-[#2F6855]/30 bg-[#E9FDB6]"
+              : "border-[#C2CDFF] bg-[#EEF5FF]"
+          }`}
+        >
+          <div className="flex items-start gap-3.5">
+            <span
+              className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${
+                showPricing ? "bg-[#000B7F] text-[#CBF36A]" : "bg-white text-[#000B7F]"
+              }`}
+            >
+              {showPricing ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5" />}
+            </span>
+            <div>
+              <div className="text-sm font-bold text-[#000B7F]">
+                ওয়েবসাইটে প্রাইসিং ও ভর্তি সেকশন:{" "}
+                <span className={showPricing ? "text-[#2F6855]" : "text-[#0047BB]"}>
+                  {showPricing ? "চালু (VISIBLE)" : "হাইড করা (HIDDEN)"}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-[#6B6889]">
+                {showPricing
+                  ? "বর্তমানে সবাই ওয়েবসাইটে মাসিক (৳৩৫০) ও বার্ষিক (৳২,৪৯৯) প্রাইসিং কার্ড দেখতে পাচ্ছে।"
+                  : "বর্তমানে প্রাইসিং ও ভর্তি বাটনগুলো পুরো ওয়েবসাইট থেকে লুকানো আছে। যখন চাইবেন তখন ১ ক্লিকে আনহাইড করতে পারবেন।"}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={togglingPricing}
+            onClick={handleTogglePricingVisibility}
+            className={`shrink-0 rounded-full px-5 py-2.5 text-xs font-bold transition-all active:scale-95 ${
+              showPricing
+                ? "border border-[#000B7F]/20 bg-white text-[#000B7F] hover:bg-[#FFF0D9]"
+                : "bg-[#000B7F] text-[#CBF36A] hover:bg-[#0047BB]"
+            }`}
+          >
+            {togglingPricing
+              ? "আপডেট হচ্ছে..."
+              : showPricing
+              ? "প্রাইসিং হাইড করুন"
+              : "প্রাইসিং আনহাইড করুন"}
+          </button>
+        </section>
 
         {/* Quick Stats Row */}
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

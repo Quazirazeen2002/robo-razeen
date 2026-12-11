@@ -14,6 +14,7 @@ import {
   Unlock,
 } from "lucide-react";
 import { EASE_PREMIUM } from "@/components/MotionPrimitives";
+import { useShowPricing } from "@/lib/use-site-settings";
 import type { Chapter } from "@/lib/types";
 
 interface DomainBranch {
@@ -81,6 +82,7 @@ export function CurriculumTreeMap({
   const router = useRouter();
   const [activeDomainId, setActiveDomainId] = useState<string>("algebra");
   const [selectedChapterId, setSelectedChapterId] = useState<string>("ssc-math-c03");
+  const showPricing = useShowPricing();
 
   const activeDomain =
     DOMAIN_BRANCHES.find((d) => d.id === activeDomainId) || DOMAIN_BRANCHES[0];
@@ -414,7 +416,7 @@ export function CurriculumTreeMap({
                       <span>অধ্যায় {selectedChapter.number}-এ প্রবেশ করুন</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
-                  ) : (
+                  ) : showPricing ? (
                     <button
                       type="button"
                       onClick={onLockedClick}
@@ -423,6 +425,10 @@ export function CurriculumTreeMap({
                       <Lock className="h-4 w-4" />
                       <span>মাসিক ৳৩৫০ বা বার্ষিক ৳২,৪৯৯ প্যাকে ভর্তি হয়ে আনলক করুন</span>
                     </button>
+                  ) : (
+                    <div className="rounded-full border border-[#C2CDFF] bg-[#EEF5FF] py-3 text-center text-xs font-semibold text-[#000B7F]">
+                      এই অধ্যায়টি শীঘ্রই যুক্ত হচ্ছে
+                    </div>
                   )}
                 </div>
               </motion.div>

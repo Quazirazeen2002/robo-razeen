@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { RoboRazeenMascot } from "@/components/RoboRazeenMascot";
+import { useShowPricing } from "@/lib/use-site-settings";
 
 interface StoryCardData {
   id: string;
@@ -206,7 +207,9 @@ function DesktopStackingCard({
 
 export function StickyStoryDeck({ onEnroll }: { onEnroll: () => void }) {
   const [mobileIdx, setMobileIdx] = useState(0);
-  const activeMobileCard = STORY_CARDS[mobileIdx];
+  const showPricing = useShowPricing();
+  const visibleCards = showPricing ? STORY_CARDS : STORY_CARDS.slice(0, 3);
+  const activeMobileCard = visibleCards[Math.min(mobileIdx, visibleCards.length - 1)];
 
   return (
     <section className="px-4 pb-14 pt-2 sm:px-6 sm:pb-24 sm:pt-6 lg:px-10">
@@ -223,8 +226,12 @@ export function StickyStoryDeck({ onEnroll }: { onEnroll: () => void }) {
 
         {/* MOBILE (<lg): Clean Interactive Tabbed Story Card (Zero Awkward Tall Overflow!) */}
         <div className="lg:hidden">
-          <div className="mb-3 grid grid-cols-4 gap-1.5 rounded-2xl border border-[#C2CDFF]/70 bg-[#EEF5FF] p-1">
-            {STORY_CARDS.map((c, idx) => (
+          <div
+            className={`mb-3 grid gap-1.5 rounded-2xl border border-[#C2CDFF]/70 bg-[#EEF5FF] p-1 ${
+              showPricing ? "grid-cols-4" : "grid-cols-3"
+            }`}
+          >
+            {visibleCards.map((c, idx) => (
               <button
                 key={c.id}
                 type="button"
@@ -299,7 +306,7 @@ export function StickyStoryDeck({ onEnroll }: { onEnroll: () => void }) {
 
         {/* DESKTOP (lg+): Full 50/50 Sticky-Stacking Scroll Deck */}
         <div className="hidden space-y-6 lg:block">
-          {STORY_CARDS.map((card, idx) => (
+          {visibleCards.map((card, idx) => (
             <DesktopStackingCard key={card.id} card={card} index={idx} onEnroll={onEnroll} />
           ))}
         </div>

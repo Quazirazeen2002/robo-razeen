@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { LayoutDashboard, LogIn, MessageCircle } from "lucide-react";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import { getStudentSession, type StudentSession } from "@/lib/student-auth";
+import { useShowPricing } from "@/lib/use-site-settings";
 
 const NAV_LINKS = [
   { href: "/#free-preview", label: "ফ্রি ক্লাস", color: "#0096FF" },
@@ -19,6 +20,7 @@ export function Navbar() {
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [studentSession, setStudentSession] = useState<StudentSession | null>(null);
+  const showPricing = useShowPricing();
 
   useEffect(() => {
     setStudentSession(getStudentSession());
@@ -85,14 +87,16 @@ export function Navbar() {
                 <LogIn className="h-3.5 w-3.5 text-[#0047BB]" />
                 <span>লগইন</span>
               </Link>
-              <button
-                type="button"
-                onClick={() => setEnrollOpen(true)}
-                className="inline-flex h-9 items-center gap-1 rounded-full bg-[#000B7F] px-3.5 text-xs font-bold text-[#CBF36A] active:scale-95"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>ভর্তি হোন</span>
-              </button>
+              {showPricing && (
+                <button
+                  type="button"
+                  onClick={() => setEnrollOpen(true)}
+                  className="inline-flex h-9 items-center gap-1 rounded-full bg-[#000B7F] px-3.5 text-xs font-bold text-[#CBF36A] active:scale-95"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>ভর্তি হোন</span>
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -167,14 +171,16 @@ export function Navbar() {
                   <LogIn className="h-3.5 w-3.5 text-[#0047BB]" />
                   <span>লগইন</span>
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setEnrollOpen(true)}
-                  className="ymh-btn-outline h-[42px] px-5 text-[13px]"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#0096FF]" />
-                  <span>ভর্তি হোন</span>
-                </button>
+                {showPricing && (
+                  <button
+                    type="button"
+                    onClick={() => setEnrollOpen(true)}
+                    className="ymh-btn-outline h-[42px] px-5 text-[13px]"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#0096FF]" />
+                    <span>ভর্তি হোন</span>
+                  </button>
+                )}
               </>
             )}
           </div>

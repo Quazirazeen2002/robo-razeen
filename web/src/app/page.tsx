@@ -16,6 +16,7 @@ import { SecureVideoPlayer } from "@/components/SecureVideoPlayer";
 import { StickyStoryDeck } from "@/components/StickyStoryDeck";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import { DEFAULT_SSC_CHAPTERS } from "@/lib/ssc-curriculum";
+import { useShowPricing } from "@/lib/use-site-settings";
 import type { Chapter, CourseResponse } from "@/lib/types";
 
 const DEMO_TABS = [
@@ -166,6 +167,7 @@ export default function LandingPage() {
   const [isPro, setIsPro] = useState(false);
   const [flippedCard, setFlippedCard] = useState<number | null>(null);
   const [mobilePlanTab, setMobilePlanTab] = useState<"yearly" | "monthly">("yearly");
+  const showPricing = useShowPricing();
 
   useEffect(() => {
     setIsPro(localStorage.getItem("educa_pro_unlocked") === "true");
@@ -204,10 +206,14 @@ export default function LandingPage() {
               <span className="rounded-full bg-[#E9FDB6] px-3 py-1 text-[#2F6855]">
                 অধ্যায় ৩ সম্পূর্ণ ফ্রি
               </span>
-              <span className="hidden h-1.5 w-1.5 rounded-full bg-[#C2CDFF] sm:inline-block" />
-              <span className="rounded-full bg-[#FFF0D9] px-3 py-1 text-[#000B7F]">
-                মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯
-              </span>
+              {showPricing && (
+                <>
+                  <span className="hidden h-1.5 w-1.5 rounded-full bg-[#C2CDFF] sm:inline-block" />
+                  <span className="rounded-full bg-[#FFF0D9] px-3 py-1 text-[#000B7F]">
+                    মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯
+                  </span>
+                </>
+              )}
             </motion.div>
 
             <motion.h1
@@ -251,17 +257,27 @@ export default function LandingPage() {
                 <Play className="h-3.5 w-3.5 shrink-0 fill-current sm:h-4 sm:w-4" />
                 <span>ফ্রি অধ্যায় ৩</span>
               </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setEnrollReason("pricing");
-                  setEnrollOpen(true);
-                }}
-                className="ymh-btn-outline px-3 text-xs sm:px-6 sm:text-sm"
-              >
-                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#0096FF] sm:h-4 sm:w-4" />
-                <span>ভর্তি · ৳৩৫০</span>
-              </button>
+              {showPricing ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEnrollReason("pricing");
+                    setEnrollOpen(true);
+                  }}
+                  className="ymh-btn-outline px-3 text-xs sm:px-6 sm:text-sm"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#0096FF] sm:h-4 sm:w-4" />
+                  <span>ভর্তি · ৳৩৫০</span>
+                </button>
+              ) : (
+                <Link
+                  href="#curriculum"
+                  className="ymh-btn-outline px-3 text-xs sm:px-6 sm:text-sm"
+                >
+                  <span>পাঠ্যক্রম দেখুন</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                </Link>
+              )}
             </motion.div>
           </div>
         </section>
@@ -316,17 +332,19 @@ export default function LandingPage() {
                     <span>সম্পূর্ণ অধ্যায় ৩</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEnrollReason("pricing");
-                      setEnrollOpen(true);
-                    }}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white/90 px-5 text-xs font-semibold text-[#000B7F] transition-colors hover:bg-white"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5 text-[#0096FF]" />
-                    <span>ভর্তি হোন</span>
-                  </button>
+                  {showPricing && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEnrollReason("pricing");
+                        setEnrollOpen(true);
+                      }}
+                      className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white/90 px-5 text-xs font-semibold text-[#000B7F] transition-colors hover:bg-white"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-[#0096FF]" />
+                      <span>ভর্তি হোন</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -347,16 +365,16 @@ export default function LandingPage() {
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.25, ease: EASE_PREMIUM }}
                   >
-                    <SecureVideoPlayer
-                      src={activeDemo.src}
-                      title={activeDemo.label}
-                      onEnded={() => {
-                        if (!isPro) {
-                          setEnrollReason("demo_finished");
-                          setEnrollOpen(true);
-                        }
-                      }}
-                    />
+                      <SecureVideoPlayer
+                        src={activeDemo.src}
+                        title={activeDemo.label}
+                        onEnded={() => {
+                          if (!isPro && showPricing) {
+                            setEnrollReason("demo_finished");
+                            setEnrollOpen(true);
+                          }
+                        }}
+                      />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -496,12 +514,16 @@ export default function LandingPage() {
                         <span className="text-xs font-semibold text-[#CBF36A]">
                           {card.eyebrow}
                         </span>
-                        <p className="text-sm leading-relaxed text-[#EEF5FF]/90">{card.backText}</p>
+                        <p className="text-sm leading-relaxed text-[#EEF5FF]/90">
+                          {card.action === "enroll" && !showPricing
+                            ? "বিজ্ঞাপনমুক্ত ও মনোযোগ-বান্ধব পরিবেশে নবম-দশম শ্রেণির গণিত শেখার আধুনিক মাধ্যম—এখনই অধ্যায় ৩ ফ্রি দেখুন।"
+                            : card.backText}
+                        </p>
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (card.action === "course") {
+                            if (card.action === "course" || (card.action === "enroll" && !showPricing)) {
                               router.push("/course?chapter=ssc-math-c03");
                             } else if (card.action === "tree") {
                               document
@@ -514,7 +536,11 @@ export default function LandingPage() {
                           }}
                           className="ymh-btn-lime w-full"
                         >
-                          <span>{card.cta}</span>
+                          <span>
+                            {card.action === "enroll" && !showPricing
+                              ? "ফ্রি অধ্যায় ৩ দেখুন"
+                              : card.cta}
+                          </span>
                           <ArrowRight className="h-4 w-4" />
                         </button>
                       </div>
@@ -526,7 +552,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 7. BIG EDITORIAL PRICING CARDS — Monthly ৳350 & Yearly ৳2,499 */}
+        {/* 7. BIG EDITORIAL PRICING CARDS (Controlled live from Admin Dashboard via Supabase) */}
+        {showPricing && (
         <section id="pricing" className="px-4 pb-20 pt-4 sm:px-6 sm:pb-24 lg:px-10">
           <div className="mx-auto max-w-6xl">
             <RevealBlock className="text-center">
@@ -731,6 +758,7 @@ export default function LandingPage() {
             </RevealBlock>
           </div>
         </section>
+        )}
       </main>
 
       {/* 8. TWO-TIER SIGNATURE FOOTER */}

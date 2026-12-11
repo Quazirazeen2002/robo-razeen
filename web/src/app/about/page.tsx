@@ -25,6 +25,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { RoboRazeenMascot } from "@/components/RoboRazeenMascot";
 import { UpgradeModal } from "@/components/UpgradeModal";
+import { useShowPricing } from "@/lib/use-site-settings";
 
 const MARQUEE_ITEMS = [
   "মূল যুক্তি বুঝে গণিত শেখা",
@@ -166,6 +167,7 @@ function SpotlightPillarCard({
 
 export default function AboutPage() {
   const [enrollOpen, setEnrollOpen] = useState(false);
+  const showPricing = useShowPricing();
 
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: heroScroll } = useScroll({
@@ -249,14 +251,16 @@ export default function AboutPage() {
                   <span>অধ্যায় ৩ ফ্রি দেখুন</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setEnrollOpen(true)}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white transition-all hover:bg-white/20"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#CBF36A]" />
-                  <span>ভর্তি হোন · ৳৩৫০/মাস</span>
-                </button>
+                {showPricing && (
+                  <button
+                    type="button"
+                    onClick={() => setEnrollOpen(true)}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white transition-all hover:bg-white/20"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#CBF36A]" />
+                    <span>ভর্তি হোন · ৳৩৫০/মাস</span>
+                  </button>
+                )}
               </motion.div>
             </div>
 
@@ -280,7 +284,10 @@ export default function AboutPage() {
             transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
             className="flex w-max items-center gap-8 whitespace-nowrap"
           >
-            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            {[
+              ...MARQUEE_ITEMS.filter((m) => showPricing || !m.includes("৳")),
+              ...MARQUEE_ITEMS.filter((m) => showPricing || !m.includes("৳")),
+            ].map((item, idx) => (
               <span
                 key={idx}
                 className="inline-flex items-center gap-3 text-xs font-semibold text-[#000B7F] sm:text-sm"
@@ -311,7 +318,16 @@ export default function AboutPage() {
             stagger={0.09}
             className="no-scrollbar -mx-6 mt-8 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-6 pb-2 sm:mx-0 sm:mt-10 sm:px-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible"
           >
-            {WHY_CARDS.map((card) => (
+            {WHY_CARDS.map((card) => {
+              const hidePriceCard = !showPricing && card.tag === "সাশ্রয়ী প্যাক";
+              const displayTag = hidePriceCard ? "সবার জন্য ফ্রি" : card.tag;
+              const displayTitle = hidePriceCard
+                ? "শুরুতেই অধ্যায় ৩ সম্পূর্ণ ফ্রি"
+                : card.title;
+              const displayDesc = hidePriceCard
+                ? "কোনো রেজিস্ট্রেশন বা পেমেন্ট ছাড়াই এখনই অধ্যায় ৩-এর সব ক্লাস দেখে নিজের মতো করে গণিত শেখা শুরু করুন।"
+                : card.desc;
+              return (
               <StaggerItem key={card.tag} className="w-[78vw] shrink-0 snap-center md:w-auto">
                 <motion.div
                   whileHover={{ y: -6 }}
@@ -324,16 +340,17 @@ export default function AboutPage() {
                       style={{ backgroundColor: card.accent }}
                       className="inline-block rounded-full px-3.5 py-1 text-xs font-bold text-white"
                     >
-                      {card.tag}
+                      {displayTag}
                     </span>
                     <h3 className="mt-5 text-xl font-bold leading-snug text-[#000B7F]">
-                      {card.title}
+                      {displayTitle}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#17152F]/80">{card.desc}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#17152F]/80">{displayDesc}</p>
                   </div>
                 </motion.div>
               </StaggerItem>
-            ))}
+              );
+            })}
           </StaggerContainer>
 
           <RevealBlock delay={0.1} className="mt-6">
@@ -491,13 +508,15 @@ export default function AboutPage() {
           <div className="flex flex-col items-start justify-between gap-6 rounded-[30px] bg-[#000B7F] p-8 text-white sm:flex-row sm:items-center sm:p-12">
             <div>
               <span className="font-mono-code text-xs font-semibold text-[#CBF36A]">
-                মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯
+                {showPricing ? "মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯" : "অধ্যায় ৩ সবার জন্য উন্মুক্ত"}
               </span>
               <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
-                আজই অধ্যায় ৩ ফ্রি দেখে সিদ্ধান্ত নিন
+                আজই অধ্যায় ৩ ফ্রি দেখে শুরু করুন
               </h2>
               <p className="mt-2 max-w-lg text-sm text-[#EEF5FF]/80">
-                বীজগাণিতিক রাশির উন্মুক্ত ক্লাসগুলো এখনই দেখুন অথবা সরাসরি WhatsApp (01797725697)-এ ভর্তি হোন।
+                {showPricing
+                  ? "বীজগাণিতিক রাশির উন্মুক্ত ক্লাসগুলো এখনই দেখুন অথবা সরাসরি WhatsApp (01797725697)-এ ভর্তি হোন।"
+                  : "বীজগাণিতিক রাশির সব উন্মুক্ত ক্লাস এখনই দেখে নিন—যেকোনো পড়াশোনার সাজেশনের জন্য WhatsApp (01797725697) খোলা আছে।"}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -505,14 +524,16 @@ export default function AboutPage() {
                 <span>ফ্রি অধ্যায় ৩</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <button
-                type="button"
-                onClick={() => setEnrollOpen(true)}
-                className="ymh-btn-primary shrink-0"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>ভর্তি হোন</span>
-              </button>
+              {showPricing && (
+                <button
+                  type="button"
+                  onClick={() => setEnrollOpen(true)}
+                  className="ymh-btn-primary shrink-0"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>ভর্তি হোন</span>
+                </button>
+              )}
             </div>
           </div>
         </RevealBlock>
