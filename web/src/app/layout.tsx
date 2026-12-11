@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -25,6 +26,14 @@ export const metadata: Metadata = {
   description: "নবম ও দশম শ্রেণির সাধারণ গণিতের সহজ, স্পষ্ট ও আনন্দদায়ক অধ্যয়ন।",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#000B7F",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -35,7 +44,10 @@ export default function RootLayout({
       lang="bn"
       className={`${plusJakarta.variable} ${ibmMono.variable} ${notoBengali.variable}`}
     >
-      <body className="bg-[#FBFBFA] text-[#17152F] antialiased">{children}</body>
+      <body className="bg-[#FBFBFA] pb-20 text-[#17152F] antialiased md:pb-0">
+        {children}
+        <MobileBottomNav />
+      </body>
     </html>
   );
 }

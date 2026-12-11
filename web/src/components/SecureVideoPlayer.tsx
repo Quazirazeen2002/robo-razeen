@@ -100,6 +100,16 @@ export function SecureVideoPlayer({
   const [rate, setRate] = useState(1);
   const [currentSec, setCurrentSec] = useState(0);
   const [durationSec, setDurationSec] = useState(0);
+  const [controlsVisible, setControlsVisible] = useState(true);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function showControlsTemporarily() {
+    setControlsVisible(true);
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = setTimeout(() => {
+      setControlsVisible(false);
+    }, 3200);
+  }
 
   // Reset state on source change
   useEffect(() => {
@@ -261,6 +271,8 @@ export function SecureVideoPlayer({
     <div
       ref={containerRef}
       onContextMenu={(e) => e.preventDefault()}
+      onMouseMove={showControlsTemporarily}
+      onTouchStart={showControlsTemporarily}
       className="group relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#0d1f40] select-none"
     >
       {/* Video Layer */}
@@ -316,8 +328,12 @@ export function SecureVideoPlayer({
         </button>
       )}
 
-      {/* Custom Minimalist Control Bar (Zero YouTube Branding) */}
-      <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0d1f40]/90 via-[#0d1f40]/50 to-transparent px-4 pb-3 pt-8 opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100">
+      {/* Custom Minimalist Control Bar (Touch-Friendly & Auto-Hides While Playing) */}
+      <div
+        className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0d1f40]/95 via-[#0d1f40]/60 to-transparent px-3 pb-2.5 pt-7 transition-opacity duration-200 sm:px-4 sm:pb-3 ${
+          !playing || controlsVisible ? "opacity-100" : "opacity-0 sm:group-hover:opacity-100"
+        }`}
+      >
         {/* Seek Bar */}
         <input
           type="range"

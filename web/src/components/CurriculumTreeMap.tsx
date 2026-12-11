@@ -158,8 +158,8 @@ export function CurriculumTreeMap({
           />
         </svg>
 
-        {/* 4 Domain Branch Selector Nodes */}
-        <div className="mt-4 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
+        {/* 4 Domain Branch Selector Nodes (Compact 2x2 on Mobile) */}
+        <div className="mt-4 grid w-full grid-cols-2 gap-2.5 sm:gap-3 lg:mt-0 lg:grid-cols-4">
           {DOMAIN_BRANCHES.map((branch) => {
             const active = branch.id === activeDomainId;
             return (
@@ -169,25 +169,27 @@ export function CurriculumTreeMap({
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleSelectDomain(branch)}
-                className={`relative rounded-[20px] border p-4 text-left transition-all ${
+                className={`relative rounded-[18px] border p-3.5 text-left transition-all sm:rounded-[20px] sm:p-4 ${
                   active
                     ? "border-[#CBF36A] bg-[#000B7F] text-white shadow-lg"
                     : "border-white/20 bg-white/10 text-[#EEF5FF] hover:bg-white/15"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-1.5">
                   <span
-                    className="h-3 w-3 rounded-full"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full sm:h-3 sm:w-3"
                     style={{ backgroundColor: branch.accent }}
                   />
                   {branch.id === "algebra" && (
-                    <span className="rounded-full bg-[#CBF36A] px-2 py-0.5 text-[10px] font-bold text-[#000B7F]">
-                      ফ্রি অধ্যায় আছে
+                    <span className="rounded-full bg-[#CBF36A] px-2 py-0.5 text-[9px] font-bold text-[#000B7F] sm:text-[10px]">
+                      ফ্রি আছে
                     </span>
                   )}
                 </div>
-                <div className="mt-2.5 text-base font-semibold">{branch.label}</div>
-                <div className="mt-1 text-xs leading-relaxed opacity-75">
+                <div className="mt-2 text-sm font-semibold leading-snug sm:mt-2.5 sm:text-base">
+                  {branch.label}
+                </div>
+                <div className="mt-1 hidden text-xs leading-relaxed opacity-75 sm:block">
                   {branch.subtitle}
                 </div>
               </motion.button>

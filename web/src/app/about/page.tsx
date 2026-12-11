@@ -455,13 +455,19 @@ export default function AboutPage() {
                     </div>
                     <div className="flex items-start gap-2 text-xs leading-relaxed text-[#6B6889] sm:col-span-4 sm:text-sm">
                       <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#FFAD32]" />
-                      <span>{row.tutor}</span>
+                      <span>
+                        <strong className="text-[#17152F] sm:hidden">হোম টিউটর: </strong>
+                        {row.tutor}
+                      </span>
                     </div>
                     <div className="flex items-start gap-2 text-xs font-semibold leading-relaxed text-[#000B7F] sm:col-span-5 sm:text-sm">
                       <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#CBF36A] text-[#2F6855]">
                         <Check className="h-3 w-3" />
                       </span>
-                      <span>{row.robo}</span>
+                      <span>
+                        <strong className="text-[#0047BB] sm:hidden">Robo Razeen: </strong>
+                        {row.robo}
+                      </span>
                     </div>
                   </div>
                 </StaggerItem>

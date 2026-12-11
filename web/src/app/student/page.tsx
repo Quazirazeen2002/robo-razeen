@@ -280,7 +280,42 @@ export default function StudentDashboardPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-8 px-5 py-8 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-6 px-4 py-5 sm:space-y-8 sm:px-5 sm:py-8 lg:px-8">
+        {/* Mobile Quick Search Bar */}
+        <div className="relative md:hidden">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B6889]" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="যেকোনো অধ্যায় বা পাঠ খুঁজুন..."
+            className="w-full rounded-full border border-[#C2CDFF] bg-white py-2.5 pl-10 pr-4 text-sm text-[#000B7F] outline-none focus:border-[#0096FF]"
+          />
+          {searchResults.length > 0 && (
+            <div className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-2xl border border-[#C2CDFF] bg-white shadow-xl">
+              {searchResults.map((hit, idx) => (
+                <button
+                  key={`m-${hit.chapterId}-${idx}`}
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    router.push(`/course?chapter=${encodeURIComponent(hit.chapterId)}`);
+                  }}
+                  className="flex w-full items-center justify-between px-4 py-3 text-left text-xs hover:bg-[#EEF5FF]"
+                >
+                  <div>
+                    <div className="font-bold text-[#000B7F]">{hit.lessonTitle}</div>
+                    <div className="text-[11px] text-[#6B6889]">
+                      অধ্যায় {hit.chapterNum}: {hit.chapterTitle}
+                    </div>
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#0096FF]" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* 1. BENTO COMMAND DECK */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}

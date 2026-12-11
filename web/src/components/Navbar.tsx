@@ -46,15 +46,15 @@ export function Navbar() {
       />
 
       {/* Spacer for fixed floating navbar */}
-      <div className="h-[92px] sm:h-[104px]" />
+      <div className="h-[78px] sm:h-[104px]" />
 
       <motion.header
         initial={false}
         animate={{ y: hidden ? -120 : 0, opacity: hidden ? 0 : 1 }}
         transition={{ duration: 0.32, ease: [0.38, 0.02, 0.2, 1] }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6 sm:pt-5"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-5"
       >
-        <nav className="ymh-nav-shell pointer-events-auto mx-auto flex h-[68px] max-w-[1060px] items-center justify-between gap-6 px-5 sm:h-[74px] sm:px-8">
+        <nav className="ymh-nav-shell pointer-events-auto mx-auto flex h-[60px] max-w-[1060px] items-center justify-between gap-3 px-4 sm:h-[74px] sm:gap-6 sm:px-8">
           {/* Left: Robo Razeen Emblem + Brand */}
           <Link href="/" className="group flex items-center gap-3">
             <span className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-[#0096FF] bg-[#000B7F] transition-transform duration-300 group-hover:scale-105">
@@ -131,15 +131,26 @@ export function Navbar() {
             )}
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C2CDFF] bg-white text-[#000B7F] lg:hidden"
-            aria-label="Toggle Menu"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          {/* Mobile Quick Enroll + Hamburger */}
+          <div className="flex items-center gap-2 lg:hidden">
+            {!studentSession && (
+              <button
+                type="button"
+                onClick={() => setEnrollOpen(true)}
+                className="inline-flex h-9 items-center gap-1 rounded-full bg-[#CBF36A] px-3.5 text-xs font-bold text-[#000B7F] active:scale-95"
+              >
+                <span>ভর্তি হোন</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C2CDFF] bg-white text-[#000B7F]"
+              aria-label="Toggle Menu"
+            >
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </nav>
 
         {/* Mobile Drawer */}

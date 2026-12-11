@@ -190,21 +190,21 @@ export default function LandingPage() {
 
       <main>
         {/* 1. HERO — Editorial Centered Display with Inline Robo Razeen Mascot & Organic Blobs */}
-        <section className="relative overflow-hidden px-6 pb-20 pt-8 sm:pb-24 sm:pt-12 lg:px-10">
+        <section className="relative overflow-hidden px-4 pb-14 pt-4 sm:px-6 sm:pb-24 sm:pt-12 lg:px-10">
           <div className="mx-auto max-w-5xl text-center">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE_PREMIUM }}
-              className="mb-7 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-[#5F69E1]"
+              className="mb-5 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#5F69E1] sm:mb-7 sm:gap-3 sm:text-xs"
             >
-              <span className="rounded-full bg-[#EDF0FD] px-3.5 py-1">শ্রেণি ৯ ও ১০</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C2CDFF]" />
-              <span className="rounded-full bg-[#E9FDB6] px-3.5 py-1 text-[#2F6855]">
+              <span className="rounded-full bg-[#EDF0FD] px-3 py-1">শ্রেণি ৯ ও ১০</span>
+              <span className="hidden h-1.5 w-1.5 rounded-full bg-[#C2CDFF] sm:inline-block" />
+              <span className="rounded-full bg-[#E9FDB6] px-3 py-1 text-[#2F6855]">
                 অধ্যায় ৩ সম্পূর্ণ ফ্রি
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C2CDFF]" />
-              <span className="rounded-full bg-[#FFF0D9] px-3.5 py-1 text-[#000B7F]">
+              <span className="hidden h-1.5 w-1.5 rounded-full bg-[#C2CDFF] sm:inline-block" />
+              <span className="rounded-full bg-[#FFF0D9] px-3 py-1 text-[#000B7F]">
                 মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯
               </span>
             </motion.div>
@@ -213,10 +213,10 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.65, delay: 0.08, ease: EASE_PREMIUM }}
-              className="mx-auto max-w-4xl text-balance text-4xl font-bold leading-[1.2] tracking-[-0.03em] text-[#000B7F] sm:text-5xl lg:text-[60px]"
+              className="mx-auto max-w-4xl text-balance text-[30px] font-bold leading-[1.24] tracking-[-0.025em] text-[#000B7F] sm:text-5xl lg:text-[60px]"
             >
               মাধ্যমিক গণিত শিখো{" "}
-              <span className="mx-1 inline-flex h-11 w-11 -translate-y-1 items-center justify-center overflow-hidden rounded-full border-2 border-[#0096FF] bg-[#000B7F] align-middle sm:h-14 sm:w-14">
+              <span className="mx-0.5 inline-flex h-9 w-9 -translate-y-0.5 items-center justify-center overflow-hidden rounded-full border-2 border-[#0096FF] bg-[#000B7F] align-middle sm:mx-1 sm:h-14 sm:w-14 sm:-translate-y-1">
                 <img
                   src="/brand/robo-razeen-wave.jpg"
                   alt="Robo Razeen"
@@ -226,7 +226,7 @@ export default function LandingPage() {
               রোবো রাজিনের সাথে{" "}
               <span
                 aria-hidden="true"
-                className="mx-1 inline-block h-7 w-10 -translate-y-1 rounded-[45%_55%_60%_40%/55%_45%_55%_45%] bg-[#CBF36A] align-middle sm:h-9 sm:w-12"
+                className="mx-0.5 inline-block h-6 w-8 -translate-y-0.5 rounded-[45%_55%_60%_40%/55%_45%_55%_45%] bg-[#CBF36A] align-middle sm:mx-1 sm:h-9 sm:w-12 sm:-translate-y-1"
               />{" "}
               সহজ ও স্পষ্ট যুক্তিতে।
             </motion.h1>
@@ -235,7 +235,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18, ease: EASE_PREMIUM }}
-              className="mx-auto mt-6 max-w-2xl text-base leading-[1.75] text-[#6B6889] sm:text-lg"
+              className="mx-auto mt-4 max-w-2xl text-sm leading-[1.75] text-[#6B6889] sm:mt-6 sm:text-lg"
             >
               মুখস্থের চাপ নয়—নবম ও দশম শ্রেণির সাধারণ গণিতের প্রতিটি কঠিন অধ্যায় বুঝে নাও স্পষ্ট ব্যাখ্যা ও সুশৃঙ্খল পাঠ্যক্রমের মাধ্যমে।
             </motion.p>
@@ -244,9 +244,9 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.26, ease: EASE_PREMIUM }}
-              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+              className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-3.5"
             >
-              <Link href="#free-preview" className="ymh-btn-primary">
+              <Link href="#free-preview" className="ymh-btn-primary w-full sm:w-auto">
                 <Play className="h-4 w-4 fill-current" />
                 <span>ফ্রি অধ্যায় ৩ দেখুন</span>
               </Link>
@@ -256,7 +256,7 @@ export default function LandingPage() {
                   setEnrollReason("pricing");
                   setEnrollOpen(true);
                 }}
-                className="ymh-btn-outline"
+                className="ymh-btn-outline w-full sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4 text-[#0096FF]" />
                 <span>ভর্তি হোন · ৳৩৫০/মাস</span>
@@ -266,13 +266,13 @@ export default function LandingPage() {
         </section>
 
         {/* 2. PROMOTIONAL FREE CHAPTER 3 SHOWCASE — 50/50 Soft Lime Split */}
-        <section id="free-preview" className="px-6 pb-20 lg:px-10">
+        <section id="free-preview" className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-10">
           <RevealBlock className="mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#E9FDB6] p-7 sm:p-10 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
+              <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-[#E9FDB6] p-5 sm:rounded-[28px] sm:p-10 lg:col-span-5">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#CBF36A]"
+                  className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#CBF36A] sm:h-40 sm:w-40"
                 />
                 <div className="relative z-10">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#CBF36A] px-3.5 py-1 text-xs font-bold text-[#2F6855]">
@@ -280,15 +280,16 @@ export default function LandingPage() {
                     <span>সম্পূর্ণ ফ্রি প্রিভিউ</span>
                   </span>
 
-                  <h2 className="mt-5 text-3xl font-bold leading-[1.25] tracking-[-0.02em] text-[#000B7F]">
+                  <h2 className="mt-4 text-2xl font-bold leading-[1.25] tracking-[-0.02em] text-[#000B7F] sm:mt-5 sm:text-3xl">
                     অধ্যায় ৩: বীজগাণিতিক রাশি — ফ্রি দেখুন
                   </h2>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#2F6855]">
-                    ভর্তি হওয়ার আগে আমাদের শেখানোর মান নিজেই যাচাই করুন। অধ্যায় ৩-এর প্রকাশিত ক্লাসগুলো সবার জন্য উন্মুক্ত।
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#2F6855]">
+                    ভর্তি হওয়ার আগে আমাদের শেখানোর মান নিজেই যাচাই করুন। অধ্যায় ৩-এর সবকটি ক্লাস সবার জন্য উন্মুক্ত।
                   </p>
 
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  {/* Swipeable Horizontal Lesson Pills on Mobile */}
+                  <div className="no-scrollbar -mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-1 sm:mt-6 sm:flex-wrap sm:overflow-visible">
                     {DEMO_TABS.map((tab, i) => {
                       const active = activeDemo.id === tab.id;
                       return (
@@ -296,10 +297,10 @@ export default function LandingPage() {
                           key={tab.id}
                           type="button"
                           onClick={() => setActiveDemo(tab)}
-                          className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-95 ${
+                          className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-95 ${
                             active
                               ? "bg-[#000B7F] text-[#FBFBFA]"
-                              : "bg-white/85 text-[#000B7F] hover:bg-white"
+                              : "bg-white/90 text-[#000B7F] hover:bg-white"
                           }`}
                         >
                           ০{i + 1}. {tab.label}
@@ -309,8 +310,8 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3">
-                  <Link href="/course?chapter=ssc-math-c03" className="ymh-btn-primary">
+                <div className="relative z-10 mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
+                  <Link href="/course?chapter=ssc-math-c03" className="ymh-btn-primary flex-1 sm:flex-none">
                     <span>সম্পূর্ণ অধ্যায় ৩</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -328,7 +329,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-center rounded-[28px] border border-[#C2CDFF]/70 bg-[#EEF5FF] p-4 sm:p-6 lg:col-span-7">
+              <div className="flex flex-col justify-center rounded-[24px] border border-[#C2CDFF]/70 bg-[#EEF5FF] p-3 sm:rounded-[28px] sm:p-6 lg:col-span-7">
                 <div className="mb-3 flex items-center justify-between px-1">
                   <span className="text-xs font-semibold text-[#000B7F]">
                     চলছে: {activeDemo.label}
@@ -456,7 +457,7 @@ export default function LandingPage() {
                     onMouseEnter={() => setFlippedCard(i)}
                     onMouseLeave={() => setFlippedCard(null)}
                     onClick={() => setFlippedCard(isFlipped ? null : i)}
-                    className="perspective-1200 h-[330px] cursor-pointer"
+                    className="perspective-1200 h-[290px] cursor-pointer sm:h-[330px]"
                   >
                     <motion.div
                       animate={{ rotateY: isFlipped ? 180 : 0 }}
@@ -524,7 +525,7 @@ export default function LandingPage() {
         </section>
 
         {/* 7. BIG EDITORIAL PRICING CARDS — Monthly ৳350 & Yearly ৳2,499 */}
-        <section id="pricing" className="px-6 pb-24 pt-4 lg:px-10">
+        <section id="pricing" className="px-4 pb-20 pt-4 sm:px-6 sm:pb-24 lg:px-10">
           <div className="mx-auto max-w-6xl">
             <RevealBlock className="text-center">
               <span className="ymh-eyebrow justify-center">
@@ -545,7 +546,7 @@ export default function LandingPage() {
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_PREMIUM }}
-                  className="flex h-full flex-col justify-between rounded-[32px] border border-[#C2CDFF] bg-[#EEF5FF] p-8 sm:p-11"
+                  className="flex h-full flex-col justify-between rounded-[26px] border border-[#C2CDFF] bg-[#EEF5FF] p-6 sm:rounded-[32px] sm:p-11"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -606,7 +607,7 @@ export default function LandingPage() {
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_PREMIUM }}
-                  className="relative flex h-full flex-col justify-between overflow-hidden rounded-[32px] bg-[#000B7F] p-8 text-[#EEF5FF] shadow-[0_24px_60px_rgba(0,11,127,0.22)] sm:p-11"
+                  className="relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] bg-[#000B7F] p-6 text-[#EEF5FF] shadow-[0_24px_60px_rgba(0,11,127,0.22)] sm:rounded-[32px] sm:p-11"
                 >
                   <div
                     aria-hidden="true"

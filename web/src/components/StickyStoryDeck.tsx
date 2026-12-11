@@ -95,17 +95,17 @@ function StackingCard({
   return (
     <div
       ref={ref}
-      className="sticky top-[92px] pb-6 sm:top-[104px]"
+      className="pb-4 lg:sticky lg:top-[104px] lg:pb-6"
       style={{ zIndex: 10 + index }}
     >
       <motion.div
         style={{ scale, y }}
-        className="grid min-h-[420px] grid-cols-1 gap-4 rounded-[30px] bg-[#FBFBFA] p-2 shadow-[0_24px_60px_rgba(0,11,127,0.08)] lg:min-h-[460px] lg:grid-cols-2"
+        className="grid grid-cols-1 gap-3.5 rounded-[26px] bg-[#FBFBFA] p-1.5 shadow-[0_18px_48px_rgba(0,11,127,0.08)] sm:gap-4 sm:rounded-[30px] sm:p-2 lg:min-h-[460px] lg:grid-cols-2"
       >
         {/* Left Informative Color-Blocked Panel */}
         <div
           style={{ backgroundColor: card.leftBg, color: card.leftText }}
-          className="relative flex flex-col justify-between overflow-hidden rounded-[26px] p-8 sm:p-11"
+          className="relative flex flex-col justify-between overflow-hidden rounded-[22px] p-6 sm:rounded-[26px] sm:p-11"
         >
           <span
             style={{ backgroundColor: card.badgeBg, color: card.badgeText }}
@@ -214,7 +214,7 @@ function StackingCard({
 
 export function StickyStoryDeck({ onEnroll }: { onEnroll: () => void }) {
   return (
-    <section className="px-6 pb-24 pt-6 lg:px-10">
+    <section className="px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6 lg:px-10">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
           <span className="ymh-eyebrow justify-center">

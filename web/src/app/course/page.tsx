@@ -164,13 +164,13 @@ function CoursePlayerInner() {
         onUnlocked={() => setIsPro(true)}
       />
 
-      <main className="mx-auto max-w-6xl px-6 py-6 lg:px-10">
+      <main className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 lg:px-10">
         {/* Animated Chapter Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_PREMIUM }}
-          className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#DDD4F9] pb-6"
+          className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-[#DDD4F9] pb-4 sm:mb-8 sm:gap-4 sm:pb-6"
         >
           <div>
             <Link
@@ -210,7 +210,7 @@ function CoursePlayerInner() {
               router.push(`/course?chapter=${encodeURIComponent(e.target.value)}`);
             }}
             aria-label="অধ্যায় পরিবর্তন"
-            className="rounded-full border border-[#C2CDFF] bg-white px-4 py-2 text-xs font-semibold text-[#000B7F] outline-none"
+            className="w-full rounded-full border border-[#C2CDFF] bg-white px-4 py-2.5 text-xs font-semibold text-[#000B7F] outline-none sm:w-auto sm:py-2"
           >
             {chapters.map((ch) => (
               <option key={ch.id} value={ch.id}>
