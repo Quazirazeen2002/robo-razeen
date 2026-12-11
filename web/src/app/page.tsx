@@ -68,8 +68,8 @@ const WHAT_WE_DO_ROWS = [
   {
     shape: "clover",
     color: "#CBF36A",
-    title: "সরাসরি WhatsApp সহায়তা",
-    desc: "মাত্র ৳১,৮০০-এ ১ বছরের অ্যাক্সেস—ভর্তি ও যেকোনো সহায়তার জন্য সরাসরি WhatsApp (01797725697)-এ যোগাযোগ।",
+    title: "সরাসরি WhatsApp সহায়তা ও পরামর্শ",
+    desc: "পেমেন্ট ও ভর্তি ছাড়াও নবম-দশম শ্রেণির গণিত পড়াশোনা ও যেকোনো সাজেশনের জন্য সরাসরি WhatsApp (01797725697)-এ যোগাযোগ।",
   },
 ];
 
@@ -100,7 +100,7 @@ const FLIP_CARDS = [
     eyebrow: "অভিভাবকদের জন্য",
     frontTitle: "সন্তানের জন্য নিরাপদ ও সুশৃঙ্খল গণিত শিক্ষা",
     backText:
-      "বিজ্ঞাপনমুক্ত পরিবেশে মাত্র ৳১,৮০০-এ পুরো ১ বছরের সম্পূর্ণ কোর্স এবং সরাসরি WhatsApp-এ সহজ ভর্তি।",
+      "৩ দিনের ফ্রি ট্রায়াল নিয়ে মান যাচাই করুন—তারপর মাসিক ৳২৪৯ বা বার্ষিক ৳১,৮০০ প্যাকে সহজেই ভর্তি হোন।",
     cta: "WhatsApp-এ ভর্তি হোন",
     action: "enroll" as const,
   },
@@ -195,7 +195,7 @@ export default function LandingPage() {
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#C2CDFF]" />
               <span className="rounded-full bg-[#FFF0D9] px-3.5 py-1 text-[#000B7F]">
-                ৳১,৮০০ / ১ বছর
+                ৩ দিন ফ্রি ট্রায়াল · মাসিক ৳২৪৯ · বার্ষিক ৳১,৮০০
               </span>
             </motion.div>
 
@@ -249,7 +249,7 @@ export default function LandingPage() {
                 className="ymh-btn-outline"
               >
                 <MessageCircle className="h-4 w-4 text-[#0096FF]" />
-                <span>ভর্তি হোন · ৳১,৮০০ / ১ বছর</span>
+                <span>৩ দিন ফ্রি ট্রায়াল / ভর্তি</span>
               </button>
             </motion.div>
           </div>
@@ -513,33 +513,45 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 7. SINGLE ৳1800 / 1-YEAR WHATSAPP ENROLLMENT CTA BANNER */}
+        {/* 7. 3-DAY FREE TRIAL + MONTHLY & YEARLY WHATSAPP ENROLLMENT BANNER */}
         <section className="px-6 pb-16 lg:px-10">
           <RevealBlock className="mx-auto max-w-6xl">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-[28px] bg-[#EDF0FD] p-8 sm:flex-row sm:items-center sm:p-12">
-              <div className="max-w-xl">
-                <span className="ymh-eyebrow">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#CBF36A]" />
-                  <span>একটিই প্যাকেজ · ৳১,৮০০ / ১ বছর</span>
-                </span>
-                <h2 className="mt-2 text-2xl font-bold text-[#000B7F] sm:text-3xl">
-                  পুরো ১ বছরের অ্যাক্সেস নিতে সরাসরি WhatsApp-এ অর্ডার করুন
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#6B6889]">
-                  নিচের বাটনে ক্লিক করে আপনার তথ্য দিলেই স্বয়ংক্রিয়ভাবে <strong>01797725697</strong> নম্বরে WhatsApp মেসেজ চলে যাবে—এরপর অ্যাডমিন সরাসরি আপনার অ্যাক্সেস চালু করে দেবেন।
-                </p>
+            <div className="rounded-[30px] bg-[#EDF0FD] p-8 sm:p-12">
+              <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+                <div className="max-w-xl">
+                  <span className="ymh-eyebrow">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#CBF36A]" />
+                    <span>৩ দিন ফ্রি ট্রায়াল · মাসিক ৳২৪৯ · বার্ষিক ৳১,৮০০</span>
+                  </span>
+                  <h2 className="mt-2 text-2xl font-bold text-[#000B7F] sm:text-3xl">
+                    প্রথমে ৩ দিন ফ্রি ট্রায়াল নিন, তারপর পছন্দের প্যাকে ভর্তি হোন
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#6B6889]">
+                    মাসিক <strong>৳২৪৯/মাস</strong> অথবা বার্ষিক <strong>৳১,৮০০/বছর</strong> (৪০% সাশ্রয়)। ভর্তি, পেমেন্ট কিংবা পড়াশোনার যেকোনো সাজেশনের জন্য সরাসরি <strong>01797725697</strong> নম্বরে WhatsApp করুন।
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEnrollReason("pricing");
+                      setEnrollOpen(true);
+                    }}
+                    className="ymh-btn-primary shrink-0"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>৩ দিন ফ্রি ট্রায়াল / ভর্তি</span>
+                  </button>
+                  <a
+                    href="https://wa.me/8801797725697?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Robo%20Razeen%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%B6%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%93%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ymh-btn-outline shrink-0"
+                  >
+                    <span>পড়াশোনার সাজেশন নিন</span>
+                  </a>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setEnrollReason("pricing");
-                  setEnrollOpen(true);
-                }}
-                className="ymh-btn-primary shrink-0"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>WhatsApp-এ ভর্তি হোন (৳১,৮০০)</span>
-              </button>
             </div>
           </RevealBlock>
         </section>

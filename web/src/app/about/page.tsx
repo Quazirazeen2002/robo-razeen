@@ -30,7 +30,7 @@ import { UpgradeModal } from "@/components/UpgradeModal";
 
 const MARQUEE_ITEMS = [
   "মূল যুক্তি বুঝে গণিত শেখা",
-  "৳১,৮০০-এ পুরো ১ বছরের অ্যাক্সেস",
+  "৩ দিনের ফ্রি ট্রায়াল · মাসিক ৳২৪৯ · বার্ষিক ৳১,৮০০",
   "যতবার খুশি রিভিশনের সুবিধা",
   "নবম ও দশম শ্রেণির NCTB পাঠ্যক্রম",
   "বিজ্ঞাপনমুক্ত মনোযোগ-বান্ধব পরিবেশ",
@@ -41,7 +41,7 @@ const COMPARISON_ROWS = [
   {
     feature: "বার্ষিক খরচ",
     tutor: "৳৩৬,০০০ – ৳৭২,০০০+ (মাসে ৳৩,০০০–৳৬,০০০)",
-    robo: "মাত্র ৳১,৮০০ / পুরো ১ বছর (মাসে মাত্র ৳১৫০)",
+    robo: "৩ দিন ফ্রি ট্রায়াল · মাসিক ৳২৪৯ অথবা বার্ষিক ৳১,৮০০ (মাসে মাত্র ৳১৫০)",
     highlight: true,
   },
   {
@@ -285,7 +285,7 @@ export default function AboutPage() {
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white transition-all hover:bg-white/20"
                 >
                   <MessageCircle className="h-4 w-4 text-[#CBF36A]" />
-                  <span>ভর্তি হোন · ৳১,৮০০ / ১ বছর</span>
+                  <span>৩ দিন ফ্রি ট্রায়াল / ভর্তি</span>
                 </button>
               </motion.div>
             </div>
@@ -618,7 +618,7 @@ export default function AboutPage() {
           <div className="flex flex-col items-start justify-between gap-6 rounded-[30px] bg-[#000B7F] p-8 text-white sm:flex-row sm:items-center sm:p-12">
             <div>
               <span className="font-mono-code text-xs font-semibold text-[#CBF36A]">
-                ৳১,৮০০ · ১ বছর সম্পূর্ণ অ্যাক্সেস
+                ৩ দিন ফ্রি ট্রায়াল · মাসিক ৳২৪৯ · বার্ষিক ৳১,৮০০
               </span>
               <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
                 আজই অধ্যায় ৩ ফ্রি দেখে সিদ্ধান্ত নিন

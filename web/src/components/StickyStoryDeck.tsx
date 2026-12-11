@@ -60,10 +60,10 @@ const STORY_CARDS: StoryCardData[] = [
   },
   {
     id: "card-4",
-    badge: "সারা বছরের নিশ্চিন্ত সমাধান",
-    bigStat: "৳১,৮০০",
-    title: "একবার ভর্তি হয়ে পুরো ১ বছর নিরবচ্ছিন্ন গণিত অধ্যয়ন",
-    body: "মাসে মাসে টিউশন ফি-এর ঝামেলা নয়—মাত্র ৳১,৮০০-এ পুরো ১ বছরের সম্পূর্ণ অ্যাক্সেস, সরাসরি WhatsApp সাপোর্ট এবং যেকোনো ডিভাইস থেকে শেখার স্বাধীনতা।",
+    badge: "৩ দিনের ফ্রি ট্রায়াল ও সহজ প্যাক",
+    bigStat: "৩ দিন",
+    title: "আগে ফ্রি ট্রায়াল নিন, তারপর মাসিক বা বার্ষিক প্যাকে ভর্তি হোন",
+    body: "মাসিক মাত্র ৳২৪৯ অথবা বার্ষিক ৳১,৮০০ (৪০% সাশ্রয়)—সাথে পেমেন্ট ও পড়াশোনার যেকোনো সাজেশনের জন্য সরাসরি WhatsApp সাপোর্ট।",
     leftBg: "#000B7F",
     leftText: "#EEF5FF",
     statColor: "#CBF36A",
@@ -185,16 +185,16 @@ function StackingCard({
           <div className="flex flex-col justify-between rounded-[26px] bg-[#E9FDB6] p-8 text-[#000B7F] sm:p-11">
             <div>
               <span className="inline-flex rounded-full bg-[#CBF36A] px-3.5 py-1 text-xs font-bold text-[#2F6855]">
-                একটিই সহজ প্যাকেজ
+                ৩ দিনের ফ্রি ট্রায়াল + ২টি সহজ প্যাক
               </span>
-              <h4 className="mt-5 text-3xl font-semibold leading-snug text-[#000B7F]">
-                সম্পূর্ণ ১ বছরের অ্যাক্সেস — মাত্র ৳১,৮০০
+              <h4 className="mt-5 text-2xl font-bold leading-snug text-[#000B7F] sm:text-3xl">
+                মাসিক ৳২৪৯ · বার্ষিক ৳১,৮০০
               </h4>
               <ul className="mt-5 space-y-2.5 text-sm font-medium text-[#2F6855]">
-                <li>• নবম ও দশম শ্রেণির সকল প্রকাশিত অধ্যায়</li>
+                <li>• শুরুতেই ৩ দিনের সম্পূর্ণ ফ্রি ট্রায়াল</li>
+                <li>• মাসিক প্যাক: ৳২৪৯/মাস অথবা বার্ষিক প্যাক: ৳১,৮০০/বছর</li>
                 <li>• বিজ্ঞাপনমুক্ত ও মনোযোগ-বান্ধব ভিডিও প্লেয়ার</li>
-                <li>• যেকোনো প্রশ্নে সরাসরি শিক্ষক সহায়তা</li>
-                <li>• সরাসরি WhatsApp (01797725697)-এ সহজ ভর্তি</li>
+                <li>• WhatsApp (01797725697)-এ ভর্তি ও পড়াশোনার সাজেশন</li>
               </ul>
             </div>
 
@@ -203,7 +203,7 @@ function StackingCard({
               onClick={onEnroll}
               className="ymh-btn-primary mt-6 w-full"
             >
-              WhatsApp-এ ভর্তি হোন (৳১,৮০০ / ১ বছর)
+              ৩ দিনের ফ্রি ট্রায়াল / ভর্তি হোন
             </button>
           </div>
         )}

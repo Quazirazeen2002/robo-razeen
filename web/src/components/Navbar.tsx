@@ -125,7 +125,7 @@ export function Navbar() {
                   className="ymh-btn-outline h-[42px] px-5 text-[13px]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#0096FF]" />
-                  <span>ভর্তি হোন · ৳১,৮০০</span>
+                  <span>৩ দিন ফ্রি ট্রায়াল</span>
                 </button>
               </>
             )}

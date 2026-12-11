@@ -54,6 +54,7 @@ export default function AdminStudioPage() {
   const [newName, setNewName] = useState("");
   const [newPhone, setNewPhone] = useState("");
   const [newClass, setNewClass] = useState<"নবম শ্রেণি" | "দশম শ্রেণি">("দশম শ্রেণি");
+  const [newPlan, setNewPlan] = useState<string>("বার্ষিক প্যাক (৳১,৮০০ / ১ বছর)");
   const [localPreviewPro, setLocalPreviewPro] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -116,7 +117,7 @@ export default function AdminStudioPage() {
       name: newName.trim(),
       phone: newPhone.trim(),
       studentClass: newClass,
-      plan: "১ বছর সম্পূর্ণ অ্যাক্সেস (৳১,৮০০)",
+      plan: newPlan,
       status: "active",
       createdAt: new Date().toLocaleDateString("bn-BD"),
     };
@@ -147,7 +148,7 @@ export default function AdminStudioPage() {
       : `880${digits}`;
     const msg =
       student.status === "active"
-        ? `আসসালামু আলাইকুম ${student.name}, অভিনন্দন! আপনার Robo Razeen SSC গণিত (১ বছর — ৳১,৮০০) কোর্সের অ্যাক্সেস চালু করা হয়েছে। এখনই ওয়েবসাইটে গিয়ে পড়াশোনা শুরু করুন।`
+        ? `আসসালামু আলাইকুম ${student.name}, অভিনন্দন! আপনার Robo Razeen SSC গণিত (${student.plan}) অ্যাক্সেস চালু করা হয়েছে। এখনই ওয়েবসাইটে গিয়ে পড়াশোনা শুরু করুন।`
         : `আসসালামু আলাইকুম ${student.name}, Robo Razeen-এ আপনার ভর্তির আবেদনটি পেয়েছি। পেমেন্ট সম্পন্ন করে জানালে আপনার অ্যাক্সেস চালু করে দেওয়া হবে।`;
     window.open(`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   }
@@ -454,12 +455,21 @@ export default function AdminStudioPage() {
                 <select
                   value={newClass}
                   onChange={(e) => setNewClass(e.target.value as "নবম শ্রেণি" | "দশম শ্রেণি")}
-                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-4 py-2.5 text-sm outline-none focus:border-[#0096FF] sm:col-span-2"
+                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#0096FF] sm:col-span-2"
                 >
                   <option value="নবম শ্রেণি">নবম শ্রেণি</option>
                   <option value="দশম শ্রেণি">দশম শ্রেণি</option>
                 </select>
-                <button type="submit" className="ymh-btn-primary sm:col-span-3">
+                <select
+                  value={newPlan}
+                  onChange={(e) => setNewPlan(e.target.value)}
+                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#0096FF] sm:col-span-3"
+                >
+                  <option value="৩ দিনের ফ্রি ট্রায়াল (৳০)">৩ দিন ফ্রি ট্রায়াল</option>
+                  <option value="মাসিক প্যাক (৳২৪৯ / ১ মাস)">মাসিক · ৳২৪৯</option>
+                  <option value="বার্ষিক প্যাক (৳১,৮০০ / ১ বছর)">বার্ষিক · ৳১,৮০০</option>
+                </select>
+                <button type="submit" className="ymh-btn-primary sm:col-span-12 lg:col-span-12">
                   যুক্ত ও অ্যাক্সেস ON
                 </button>
               </form>
