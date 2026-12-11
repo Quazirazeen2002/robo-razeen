@@ -165,6 +165,7 @@ export default function LandingPage() {
   >("pricing");
   const [isPro, setIsPro] = useState(false);
   const [flippedCard, setFlippedCard] = useState<number | null>(null);
+  const [mobilePlanTab, setMobilePlanTab] = useState<"yearly" | "monthly">("yearly");
 
   useEffect(() => {
     setIsPro(localStorage.getItem("educa_pro_unlocked") === "true");
@@ -265,11 +266,11 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 2. PROMOTIONAL FREE CHAPTER 3 SHOWCASE — 50/50 Soft Lime Split */}
-        <section id="free-preview" className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-10">
+        {/* 2. PROMOTIONAL FREE CHAPTER 3 SHOWCASE — Video-First on Mobile, 50/50 Split on Desktop */}
+        <section id="free-preview" className="px-4 pb-14 sm:px-6 sm:pb-20 lg:px-10">
           <RevealBlock className="mx-auto max-w-6xl">
-            <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
-              <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-[#E9FDB6] p-5 sm:rounded-[28px] sm:p-10 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12">
+              <div className="order-2 relative flex flex-col justify-between overflow-hidden rounded-[22px] bg-[#E9FDB6] p-5 sm:rounded-[28px] sm:p-10 lg:order-1 lg:col-span-5">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#CBF36A] sm:h-40 sm:w-40"
@@ -329,7 +330,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-center rounded-[24px] border border-[#C2CDFF]/70 bg-[#EEF5FF] p-3 sm:rounded-[28px] sm:p-6 lg:col-span-7">
+              <div className="order-1 flex flex-col justify-center rounded-[22px] border border-[#C2CDFF]/70 bg-[#EEF5FF] p-3 sm:rounded-[28px] sm:p-6 lg:order-2 lg:col-span-7">
                 <div className="mb-3 flex items-center justify-between px-1">
                   <span className="text-xs font-semibold text-[#000B7F]">
                     চলছে: {activeDemo.label}
@@ -371,9 +372,9 @@ export default function LandingPage() {
           }}
         />
 
-        {/* 4. FULL-BLEED COBALT (#0047BB) INTERACTIVE CURRICULUM TREE-MAP */}
-        <section id="curriculum" className="px-3 pb-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl rounded-[34px] bg-[#0047BB] px-5 py-16 text-[#EEF5FF] sm:px-10 sm:py-20">
+        {/* 4. FULL-BLEED COBALT (#0047BB) INTERACTIVE CURRICULUM */}
+        <section id="curriculum" className="px-2.5 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+          <div className="mx-auto max-w-7xl rounded-[26px] bg-[#0047BB] px-3.5 py-10 text-[#EEF5FF] sm:rounded-[34px] sm:px-10 sm:py-20">
             <div className="mx-auto max-w-6xl">
               <RevealBlock className="mb-10 text-center">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-[#CBF36A]">
@@ -541,9 +542,38 @@ export default function LandingPage() {
               </p>
             </RevealBlock>
 
-            <div className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-12 sm:px-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible">
+            {/* Mobile Billing Toggle (< lg) so full card displays cleanly without off-screen hiding */}
+            <div className="mx-auto mt-7 grid max-w-sm grid-cols-2 gap-1.5 rounded-full border border-[#C2CDFF] bg-[#EEF5FF] p-1 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setMobilePlanTab("yearly")}
+                className={`rounded-full py-2.5 text-xs font-bold transition-all ${
+                  mobilePlanTab === "yearly"
+                    ? "bg-[#000B7F] text-[#CBF36A] shadow-sm"
+                    : "text-[#000B7F]/75"
+                }`}
+              >
+                বার্ষিক (৪০% সাশ্রয়)
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobilePlanTab("monthly")}
+                className={`rounded-full py-2.5 text-xs font-bold transition-all ${
+                  mobilePlanTab === "monthly"
+                    ? "bg-[#000B7F] text-white shadow-sm"
+                    : "text-[#000B7F]/75"
+                }`}
+              >
+                মাসিক · ৳৩৫০
+              </button>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-2">
               {/* BIG CARD 1: MONTHLY PACK (৳350 / month) */}
-              <RevealBlock delay={0.05} className="w-[86vw] shrink-0 snap-center lg:w-auto">
+              <RevealBlock
+                delay={0.05}
+                className={mobilePlanTab === "monthly" ? "block" : "hidden lg:block"}
+              >
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_PREMIUM }}
@@ -604,7 +634,10 @@ export default function LandingPage() {
               </RevealBlock>
 
               {/* BIG CARD 2: YEARLY PACK (৳2,499 / year — BEST VALUE) */}
-              <RevealBlock delay={0.12} className="w-[86vw] shrink-0 snap-center lg:w-auto">
+              <RevealBlock
+                delay={0.12}
+                className={mobilePlanTab === "yearly" ? "block" : "hidden lg:block"}
+              >
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_PREMIUM }}

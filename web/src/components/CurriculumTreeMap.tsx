@@ -198,10 +198,10 @@ export function CurriculumTreeMap({
         </div>
       </div>
 
-      {/* LEVEL 2 & LEVEL 3: CHAPTER NODES (LEFT TREE) + EXPANDED LESSON SUB-NODES (RIGHT PANEL) */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* Left: Interactive Chapter Tree Nodes */}
-        <div className="rounded-[26px] border border-white/15 bg-[#003594]/70 p-5 backdrop-blur-sm lg:col-span-6">
+      {/* LEVEL 2 & LEVEL 3: CHAPTER NODES (LEFT) + EXPANDED LESSON SUB-NODES (RIGHT) */}
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
+        {/* Left: Interactive Chapter Selector (Slim on Mobile, Tree Spine on Desktop) */}
+        <div className="rounded-[20px] border border-white/15 bg-[#003594]/70 p-3.5 backdrop-blur-sm sm:rounded-[26px] sm:p-5 lg:col-span-6">
           <div className="mb-4 flex items-center justify-between">
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#CBF36A]">
               <Layers className="h-3.5 w-3.5" />
@@ -303,7 +303,7 @@ export function CurriculumTreeMap({
         </div>
 
         {/* Right: Selected Chapter's Lesson Leaf Nodes */}
-        <div className="rounded-[26px] border border-[#C2CDFF]/60 bg-[#FBFBFA] p-6 text-[#000B7F] lg:col-span-6">
+        <div className="rounded-[20px] border border-[#C2CDFF]/60 bg-[#FBFBFA] p-4 text-[#000B7F] sm:rounded-[26px] sm:p-6 lg:col-span-6">
           <AnimatePresence mode="wait">
             {selectedChapter && (
               <motion.div

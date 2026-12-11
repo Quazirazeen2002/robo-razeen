@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { LayoutDashboard, LogIn, Menu, MessageCircle, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { LayoutDashboard, LogIn, MessageCircle } from "lucide-react";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import { getStudentSession, type StudentSession } from "@/lib/student-auth";
 
@@ -16,7 +16,6 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [studentSession, setStudentSession] = useState<StudentSession | null>(null);
@@ -29,7 +28,7 @@ export function Navbar() {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (y > 110 && y > lastY + 8) setHidden(true);
+      if (y > 140 && y > lastY + 10) setHidden(true);
       else if (y < lastY - 6 || y < 60) setHidden(false);
       lastY = y;
     };
@@ -45,17 +44,59 @@ export function Navbar() {
         triggerReason="pricing"
       />
 
-      {/* Spacer for fixed floating navbar */}
-      <div className="h-[78px] sm:h-[104px]" />
+      {/* Spacer for fixed header */}
+      <div className="h-[58px] lg:h-[104px]" />
 
+      {/* MOBILE: Ultra-clean edge-to-edge slim app bar (works with MobileBottomNav) */}
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-[#C2CDFF]/55 bg-[#FBFBFA]/95 backdrop-blur-md lg:hidden">
+        <div className="mx-auto flex h-[58px] max-w-6xl items-center justify-between px-4">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="h-8 w-8 overflow-hidden rounded-full border-2 border-[#0096FF] bg-[#000B7F]">
+              <img
+                src="/brand/robo-razeen-wave.jpg"
+                alt="Robo Razeen"
+                className="h-full w-full object-cover"
+              />
+            </span>
+            <div className="leading-none">
+              <div className="text-[15px] font-bold tracking-[-0.02em] text-[#000B7F]">
+                Robo Razeen
+              </div>
+              <div className="mt-0.5 text-[10px] font-medium text-[#6B6889]">
+                মাধ্যমিক গণিত
+              </div>
+            </div>
+          </Link>
+
+          {studentSession ? (
+            <Link
+              href="/student"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#CBF36A] px-3.5 text-xs font-bold text-[#000B7F]"
+            >
+              <LayoutDashboard className="h-3.5 w-3.5 text-[#2F6855]" />
+              <span>ড্যাশবোর্ড</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setEnrollOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#000B7F] px-4 text-xs font-bold text-[#CBF36A] active:scale-95"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>ভর্তি হোন</span>
+            </button>
+          )}
+        </div>
+      </header>
+
+      {/* DESKTOP: Signature Floating Asymmetric Pill Navbar */}
       <motion.header
         initial={false}
         animate={{ y: hidden ? -120 : 0, opacity: hidden ? 0 : 1 }}
         transition={{ duration: 0.32, ease: [0.38, 0.02, 0.2, 1] }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-5"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 hidden px-6 pt-5 lg:block"
       >
-        <nav className="ymh-nav-shell pointer-events-auto mx-auto flex h-[60px] max-w-[1060px] items-center justify-between gap-3 px-4 sm:h-[74px] sm:gap-6 sm:px-8">
-          {/* Left: Robo Razeen Emblem + Brand */}
+        <nav className="ymh-nav-shell pointer-events-auto mx-auto flex h-[74px] max-w-[1060px] items-center justify-between gap-6 px-8">
           <Link href="/" className="group flex items-center gap-3">
             <span className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-[#0096FF] bg-[#000B7F] transition-transform duration-300 group-hover:scale-105">
               <img
@@ -74,8 +115,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Center: Clean Sentence-Case Links with Rising Organic Blob */}
-          <div className="hidden items-center gap-9 lg:flex">
+          <div className="flex items-center gap-9">
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/#curriculum"
@@ -103,8 +143,7 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right: Student Login / Dashboard + WhatsApp Enrollment */}
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="flex items-center gap-2.5">
             {studentSession ? (
               <Link href="/student" className="ymh-btn-lime h-[42px] px-5 text-[13px]">
                 <LayoutDashboard className="h-4 w-4 text-[#2F6855]" />
@@ -130,90 +169,7 @@ export function Navbar() {
               </>
             )}
           </div>
-
-          {/* Mobile Quick Enroll + Hamburger */}
-          <div className="flex items-center gap-2 lg:hidden">
-            {!studentSession && (
-              <button
-                type="button"
-                onClick={() => setEnrollOpen(true)}
-                className="inline-flex h-9 items-center gap-1 rounded-full bg-[#CBF36A] px-3.5 text-xs font-bold text-[#000B7F] active:scale-95"
-              >
-                <span>ভর্তি হোন</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C2CDFF] bg-white text-[#000B7F]"
-              aria-label="Toggle Menu"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
         </nav>
-
-        {/* Mobile Drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-              className="pointer-events-auto mx-auto mt-2.5 max-w-[1060px] rounded-[22px] border border-[#C2CDFF] bg-[#FBFBFA] p-4 shadow-lg lg:hidden"
-            >
-              <div className="space-y-1">
-                {NAV_LINKS.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold text-[#000B7F] hover:bg-[#EEF5FF]"
-                  >
-                    <span>{item.label}</span>
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: item.color }}
-                    />
-                  </Link>
-                ))}
-                {studentSession ? (
-                  <Link
-                    href="/student"
-                    onClick={() => setMobileOpen(false)}
-                    className="ymh-btn-lime mt-2 w-full"
-                  >
-                    <LayoutDashboard className="h-4 w-4 text-[#2F6855]" />
-                    <span>আমার ড্যাশবোর্ড</span>
-                  </Link>
-                ) : (
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    <Link
-                      href="/login"
-                      onClick={() => setMobileOpen(false)}
-                      className="ymh-btn-outline w-full text-xs"
-                    >
-                      <LogIn className="h-3.5 w-3.5 text-[#0096FF]" />
-                      <span>লগইন</span>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        setEnrollOpen(true);
-                      }}
-                      className="ymh-btn-lime w-full text-xs"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#2F6855]" />
-                      <span>ভর্তি হোন</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.header>
     </>
   );

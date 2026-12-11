@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { RoboRazeenMascot } from "@/components/RoboRazeenMascot";
 
 interface StoryCardData {
   id: string;
+  shortTab: string;
   badge: string;
   bigStat: string;
   title: string;
@@ -21,6 +22,7 @@ interface StoryCardData {
 const STORY_CARDS: StoryCardData[] = [
   {
     id: "card-1",
+    shortTab: "মূল যুক্তি",
     badge: "কেন শিক্ষার্থীরা গণিতে আটকায়?",
     bigStat: "১০০%",
     title: "সূত্র মুখস্থ নয়—মূল যুক্তি বুঝলে গণিত হয়ে যায় সবচেয়ে সহজ",
@@ -34,6 +36,7 @@ const STORY_CARDS: StoryCardData[] = [
   },
   {
     id: "card-2",
+    shortTab: "৪ ধাপে সমাধান",
     badge: "ধাপে ধাপে ভিজ্যুয়াল বিশ্লেষণ",
     bigStat: "৪ ধাপ",
     title: "জটিল অঙ্ককে ছোট ছোট পরিষ্কার অংশে ভাগ করে শেখানো",
@@ -47,6 +50,7 @@ const STORY_CARDS: StoryCardData[] = [
   },
   {
     id: "card-3",
+    shortTab: "পাঠ্যক্রম",
     badge: "সুশৃঙ্খল পাঠ্যক্রম কাঠামো",
     bigStat: "৯–১০",
     title: "একই সাথে নবম ও দশম শ্রেণির পূর্ণাঙ্গ NCTB প্রস্তুতি",
@@ -60,6 +64,7 @@ const STORY_CARDS: StoryCardData[] = [
   },
   {
     id: "card-4",
+    shortTab: "সাশ্রয়ী প্যাক",
     badge: "সাশ্রয়ী মাসিক ও বার্ষিক প্যাক",
     bigStat: "৳৩৫০",
     title: "অধ্যায় ৩ সবার জন্য ফ্রি—তারপর মাসিক বা বার্ষিক প্যাকে ভর্তি হোন",
@@ -73,7 +78,7 @@ const STORY_CARDS: StoryCardData[] = [
   },
 ];
 
-function StackingCard({
+function DesktopStackingCard({
   card,
   index,
   onEnroll,
@@ -88,58 +93,41 @@ function StackingCard({
     offset: ["start end", "end start"],
   });
 
-  // Smooth depth scaling & subtle lift as card enters and stacks
   const scale = useTransform(scrollYProgress, [0, 0.35, 0.85, 1], [0.95, 1, 1, 0.94]);
   const y = useTransform(scrollYProgress, [0, 0.3], [36, 0]);
 
   return (
-    <div
-      ref={ref}
-      className="w-[86vw] shrink-0 snap-center pb-2 lg:sticky lg:top-[104px] lg:w-auto lg:pb-6"
-      style={{ zIndex: 10 + index }}
-    >
+    <div ref={ref} className="sticky top-[104px] pb-6" style={{ zIndex: 10 + index }}>
       <motion.div
         style={{ scale, y }}
-        className="grid h-full grid-cols-1 gap-3 rounded-[26px] bg-[#FBFBFA] p-1.5 shadow-[0_18px_48px_rgba(0,11,127,0.08)] sm:gap-4 sm:rounded-[30px] sm:p-2 lg:min-h-[460px] lg:grid-cols-2"
+        className="grid min-h-[460px] grid-cols-2 gap-4 rounded-[30px] bg-[#FBFBFA] p-2 shadow-[0_24px_60px_rgba(0,11,127,0.08)]"
       >
-        {/* Left Informative Color-Blocked Panel */}
         <div
           style={{ backgroundColor: card.leftBg, color: card.leftText }}
-          className="relative flex flex-col justify-between overflow-hidden rounded-[22px] p-5 sm:rounded-[26px] sm:p-11"
+          className="relative flex flex-col justify-between overflow-hidden rounded-[26px] p-11"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span
-              style={{ backgroundColor: card.badgeBg, color: card.badgeText }}
-              className="inline-flex w-fit rounded-full px-3 py-1 text-[11px] font-bold sm:px-3.5 sm:text-xs"
-            >
-              {card.badge}
-            </span>
-            <span
-              style={{ color: card.statColor }}
-              className="text-2xl font-bold leading-none tracking-[-0.03em] lg:hidden"
-            >
-              {card.bigStat}
-            </span>
-          </div>
+          <span
+            style={{ backgroundColor: card.badgeBg, color: card.badgeText }}
+            className="inline-flex w-fit rounded-full px-3.5 py-1 text-xs font-bold"
+          >
+            {card.badge}
+          </span>
 
-          <div className="my-4 lg:my-6">
+          <div className="my-6">
             <div
               style={{ color: card.statColor }}
-              className="hidden text-5xl font-bold leading-none tracking-[-0.04em] sm:text-7xl lg:block"
+              className="text-7xl font-bold leading-none tracking-[-0.04em]"
             >
               {card.bigStat}
             </div>
-            <h3 className="text-lg font-bold leading-[1.3] sm:text-3xl lg:mt-4">
-              {card.title}
-            </h3>
+            <h3 className="mt-4 text-3xl font-semibold leading-[1.28]">{card.title}</h3>
           </div>
 
-          <p className="text-xs leading-relaxed opacity-90 sm:text-[15px]">{card.body}</p>
+          <p className="text-[15px] leading-relaxed opacity-90">{card.body}</p>
         </div>
 
-        {/* Right Visual / Interactive Panel */}
         {card.rightKind === "mascot" && (
-          <div className="flex items-center justify-center rounded-[26px] bg-[#000B7F] p-5 sm:p-7">
+          <div className="flex items-center justify-center rounded-[26px] bg-[#000B7F] p-7">
             <RoboRazeenMascot />
           </div>
         )}
@@ -155,7 +143,7 @@ function StackingCard({
         )}
 
         {card.rightKind === "framework" && (
-          <div className="flex flex-col justify-between rounded-[26px] border border-[#C2CDFF] bg-[#EEF5FF] p-8 sm:p-10">
+          <div className="flex flex-col justify-between rounded-[26px] border border-[#C2CDFF] bg-[#EEF5FF] p-10">
             <span className="font-mono-code text-xs font-bold text-[#0047BB]">
               শেখার ৪টি মূল স্তম্ভ
             </span>
@@ -190,12 +178,12 @@ function StackingCard({
         )}
 
         {card.rightKind === "promise" && (
-          <div className="flex flex-col justify-between rounded-[26px] bg-[#E9FDB6] p-8 text-[#000B7F] sm:p-11">
+          <div className="flex flex-col justify-between rounded-[26px] bg-[#E9FDB6] p-11 text-[#000B7F]">
             <div>
               <span className="inline-flex rounded-full bg-[#CBF36A] px-3.5 py-1 text-xs font-bold text-[#2F6855]">
                 ২টি সহজ সাবস্ক্রিপশন প্যাক
               </span>
-              <h4 className="mt-5 text-2xl font-bold leading-snug text-[#000B7F] sm:text-3xl">
+              <h4 className="mt-5 text-3xl font-bold leading-snug text-[#000B7F]">
                 মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯
               </h4>
               <ul className="mt-5 space-y-2.5 text-sm font-medium text-[#2F6855]">
@@ -206,11 +194,7 @@ function StackingCard({
               </ul>
             </div>
 
-            <button
-              type="button"
-              onClick={onEnroll}
-              className="ymh-btn-primary mt-6 w-full"
-            >
+            <button type="button" onClick={onEnroll} className="ymh-btn-primary mt-6 w-full">
               WhatsApp-এ ভর্তি হোন
             </button>
           </div>
@@ -221,26 +205,102 @@ function StackingCard({
 }
 
 export function StickyStoryDeck({ onEnroll }: { onEnroll: () => void }) {
+  const [mobileIdx, setMobileIdx] = useState(0);
+  const activeMobileCard = STORY_CARDS[mobileIdx];
+
   return (
-    <section className="px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6 lg:px-10">
+    <section className="px-4 pb-14 pt-2 sm:px-6 sm:pb-24 sm:pt-6 lg:px-10">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-6 text-center sm:mb-10">
+        <div className="mb-5 text-center sm:mb-10">
           <span className="ymh-eyebrow justify-center">
             <span className="h-2.5 w-2.5 rounded-full bg-[#0096FF]" />
-            <span>কেন Robo Razeen বেছে নেবেন</span>
+            <span>কেন Robo Razeen</span>
           </span>
-          <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
             আত্মবিশ্বাসের সাথে গণিত শেখার নতুন অভিজ্ঞতা
           </h2>
-          <p className="mt-1 text-xs font-medium text-[#6B6889] lg:hidden">
-            ← পাশে সোয়াইপ করে সব কার্ড দেখুন →
-          </p>
         </div>
 
-        {/* Mobile: Horizontal Snap Carousel | Desktop: Vertical Sticky Stacking Deck */}
-        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 lg:mx-0 lg:block lg:space-y-6 lg:overflow-visible lg:px-0">
+        {/* MOBILE (<lg): Clean Interactive Tabbed Story Card (Zero Awkward Tall Overflow!) */}
+        <div className="lg:hidden">
+          <div className="mb-3 grid grid-cols-4 gap-1.5 rounded-2xl border border-[#C2CDFF]/70 bg-[#EEF5FF] p-1">
+            {STORY_CARDS.map((c, idx) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setMobileIdx(idx)}
+                className={`rounded-xl py-2 text-[11px] font-bold transition-all ${
+                  mobileIdx === idx
+                    ? "bg-[#000B7F] text-[#CBF36A] shadow-sm"
+                    : "text-[#000B7F]/70"
+                }`}
+              >
+                {c.shortTab}
+              </button>
+            ))}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeMobileCard.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22 }}
+              style={{
+                backgroundColor: activeMobileCard.leftBg,
+                color: activeMobileCard.leftText,
+              }}
+              className="rounded-[24px] p-6"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  style={{
+                    backgroundColor: activeMobileCard.badgeBg,
+                    color: activeMobileCard.badgeText,
+                  }}
+                  className="rounded-full px-3 py-1 text-[11px] font-bold"
+                >
+                  {activeMobileCard.badge}
+                </span>
+                <span
+                  style={{ color: activeMobileCard.statColor }}
+                  className="text-3xl font-bold tracking-[-0.03em]"
+                >
+                  {activeMobileCard.bigStat}
+                </span>
+              </div>
+
+              <h3 className="mt-4 text-xl font-bold leading-snug">{activeMobileCard.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed opacity-90">{activeMobileCard.body}</p>
+
+              {activeMobileCard.rightKind === "study" && (
+                <div className="mt-4 overflow-hidden rounded-2xl bg-[#000B7F]">
+                  <img
+                    src="/brand/robo-razeen-study.jpg"
+                    alt="Robo and Razeen studying"
+                    className="h-44 w-full object-cover"
+                  />
+                </div>
+              )}
+
+              {activeMobileCard.rightKind === "promise" && (
+                <button
+                  type="button"
+                  onClick={onEnroll}
+                  className="ymh-btn-lime mt-5 w-full text-xs"
+                >
+                  WhatsApp-এ ভর্তি হোন (৳৩৫০ / ৳২,৪৯৯)
+                </button>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* DESKTOP (lg+): Full 50/50 Sticky-Stacking Scroll Deck */}
+        <div className="hidden space-y-6 lg:block">
           {STORY_CARDS.map((card, idx) => (
-            <StackingCard key={card.id} card={card} index={idx} onEnroll={onEnroll} />
+            <DesktopStackingCard key={card.id} card={card} index={idx} onEnroll={onEnroll} />
           ))}
         </div>
       </div>
