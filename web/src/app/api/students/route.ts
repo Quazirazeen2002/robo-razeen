@@ -34,6 +34,7 @@ export async function GET() {
     name: row.name,
     phone: row.phone,
     studentClass: row.student_class,
+    password: row.password,
     planType: row.plan_type as SubscriptionPlanType,
     plan: row.plan_label,
     status: row.status,
@@ -59,7 +60,8 @@ export async function POST(req: Request) {
     const planType: SubscriptionPlanType =
       body.planType === "yearly" ? "yearly" : "monthly";
     const status = body.status === "active" ? "active" : "pending";
-    const password = String(body.password || "math2026").trim();
+    const generatedPass = `RR${Math.floor(1000 + Math.random() * 9000)}`;
+    const password = String(body.password || "").trim() || generatedPass;
 
     if (!name || !phone) {
       return NextResponse.json({ error: "নাম ও মোবাইল নম্বর আবশ্যক।" }, { status: 400 });
@@ -102,6 +104,7 @@ export async function POST(req: Request) {
         name: data.name,
         phone: data.phone,
         studentClass: data.student_class,
+        password: data.password,
         planType: data.plan_type,
         plan: data.plan_label,
         status: data.status,

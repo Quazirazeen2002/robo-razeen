@@ -23,6 +23,7 @@ import { EASE_PREMIUM, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
 import {
   computeRemainingTime,
+  generateStudentPassword,
   getPlanDurationMs,
   getPlanLabel,
   sweepExpiredStudents,
@@ -61,6 +62,7 @@ export default function AdminStudioPage() {
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "active" | "expired">("all");
   const [newName, setNewName] = useState("");
   const [newPhone, setNewPhone] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [newClass, setNewClass] = useState<"নবম শ্রেণি" | "দশম শ্রেণি">("দশম শ্রেণি");
   const [newPlanType, setNewPlanType] = useState<SubscriptionPlanType>("monthly");
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
@@ -151,11 +153,13 @@ export default function AdminStudioPage() {
     e.preventDefault();
     if (!newName.trim() || !newPhone.trim()) return;
     const now = Date.now();
+    const assignedPassword = newPassword.trim() || generateStudentPassword();
     const record: StudentEnrollmentRecord = {
       id: `STU-${now.toString().slice(-6)}`,
       name: newName.trim(),
       phone: newPhone.trim(),
       studentClass: newClass,
+      password: assignedPassword,
       planType: newPlanType,
       plan: getPlanLabel(newPlanType),
       status: "active",
@@ -174,6 +178,7 @@ export default function AdminStudioPage() {
         await loadStudentsFromCloud();
         setNewName("");
         setNewPhone("");
+        setNewPassword("");
         return;
       }
     }
@@ -181,6 +186,7 @@ export default function AdminStudioPage() {
     persistStudents([record, ...students]);
     setNewName("");
     setNewPhone("");
+    setNewPassword("");
   }
 
   async function toggleStudentAccess(id: string) {
@@ -241,7 +247,7 @@ export default function AdminStudioPage() {
       : `880${digits}`;
     const msg =
       student.status === "active"
-        ? `আসসালামু আলাইকুম ${student.name}, অভিনন্দন! আপনার Robo Razeen SSC গণিত (${student.plan}) অ্যাক্সেস চালু করা হয়েছে। এখনই ওয়েবসাইটে গিয়ে পড়াশোনা শুরু করুন।`
+        ? `আসসালামু আলাইকুম ${student.name}, অভিনন্দন! আপনার Robo Razeen SSC গণিত (${student.plan}) অ্যাক্সেস চালু করা হয়েছে।\n\nলগইন লিংক: https://robo-razeen.vercel.app/login\n• মোবাইল নম্বর: ${student.phone}\n• পাসওয়ার্ড: ${student.password || "RR1234"}\n\nএখনই লগইন করে পড়াশোনা শুরু করুন!`
         : `আসসালামু আলাইকুম ${student.name}, Robo Razeen-এ আপনার ভর্তির আবেদনটি পেয়েছি। পেমেন্ট সম্পন্ন করে জানালে আপনার অ্যাক্সেস চালু করে দেওয়া হবে।`;
     window.open(`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   }
@@ -550,7 +556,7 @@ export default function AdminStudioPage() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="শিক্ষার্থীর নাম"
-                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-4 py-2.5 text-sm outline-none focus:border-[#0096FF] sm:col-span-4"
+                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-4 py-2.5 text-sm outline-none focus:border-[#0096FF] sm:col-span-3"
                 />
                 <input
                   type="tel"
@@ -559,6 +565,13 @@ export default function AdminStudioPage() {
                   onChange={(e) => setNewPhone(e.target.value)}
                   placeholder="মোবাইল নম্বর (017...)"
                   className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-4 py-2.5 text-sm outline-none focus:border-[#0096FF] sm:col-span-3"
+                />
+                <input
+                  type="text"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="পাসওয়ার্ড (খালি রাখলে অটো)"
+                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-4 py-2.5 text-sm outline-none focus:border-[#0096FF] sm:col-span-2"
                 />
                 <select
                   value={newClass}
@@ -571,10 +584,10 @@ export default function AdminStudioPage() {
                 <select
                   value={newPlanType}
                   onChange={(e) => setNewPlanType(e.target.value as SubscriptionPlanType)}
-                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#0096FF] sm:col-span-3"
+                  className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#0096FF] sm:col-span-2"
                 >
-                  <option value="monthly">মাসিক · ৳৩৫০ (৩০ দিন)</option>
-                  <option value="yearly">বার্ষিক · ৳২,৪৯৯ (৩৬৫ দিন)</option>
+                  <option value="monthly">মাসিক · ৳৩৫০</option>
+                  <option value="yearly">বার্ষিক · ৳২,৪৯৯</option>
                 </select>
                 <button type="submit" className="ymh-btn-primary sm:col-span-12 lg:col-span-12">
                   যুক্ত ও অ্যাক্সেস ON
@@ -653,7 +666,12 @@ export default function AdminStudioPage() {
                               </div>
                             </td>
                             <td className="font-mono-code px-5 py-4 font-medium text-[#17152F]">
-                              {stu.phone}
+                              <div>{stu.phone}</div>
+                              {stu.password && (
+                                <div className="mt-0.5 text-[11px] font-bold text-[#0047BB]">
+                                  পাস: {stu.password}
+                                </div>
+                              )}
                             </td>
                             <td className="px-5 py-4">
                               <div className="font-semibold text-[#000B7F]">
