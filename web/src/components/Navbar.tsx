@@ -77,14 +77,23 @@ export function Navbar() {
               <span>ড্যাশবোর্ড</span>
             </Link>
           ) : (
-            <button
-              type="button"
-              onClick={() => setEnrollOpen(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#000B7F] px-4 text-xs font-bold text-[#CBF36A] active:scale-95"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>ভর্তি হোন</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/login"
+                className="inline-flex h-9 items-center gap-1 rounded-full bg-[#EEF5FF] px-3.5 text-xs font-bold text-[#000B7F] active:scale-95"
+              >
+                <LogIn className="h-3.5 w-3.5 text-[#0047BB]" />
+                <span>লগইন</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setEnrollOpen(true)}
+                className="inline-flex h-9 items-center gap-1 rounded-full bg-[#000B7F] px-3.5 text-xs font-bold text-[#CBF36A] active:scale-95"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                <span>ভর্তি হোন</span>
+              </button>
+            </div>
           )}
         </div>
       </header>
