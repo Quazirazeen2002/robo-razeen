@@ -7,10 +7,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
+  Clock,
   Compass,
   Flame,
   GitBranch,
   LogOut,
+  MessageCircle,
   Pause,
   Play,
   RotateCcw,
@@ -22,8 +24,10 @@ import {
 import { ChapterArtwork } from "@/components/ChapterArtwork";
 import { CurriculumTreeMap } from "@/components/CurriculumTreeMap";
 import { EASE_PREMIUM, ScrollProgressBar } from "@/components/MotionPrimitives";
+import { UpgradeModal } from "@/components/UpgradeModal";
 import { DEFAULT_SSC_CHAPTERS } from "@/lib/ssc-curriculum";
 import {
+  computeRemainingTime,
   getStudentSession,
   logoutStudent,
   type StudentSession,
@@ -49,10 +53,29 @@ export default function StudentDashboardPage() {
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
   const [viewMode, setViewMode] = useState<"tree" | "path">("tree");
   const [searchQuery, setSearchQuery] = useState("");
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [subExpired, setSubExpired] = useState(false);
+  const [renewOpen, setRenewOpen] = useState(false);
 
   // Built-in 25-minute Study Focus Timer
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
+
+  // Live 1-second subscription countdown & auto-off check
+  useEffect(() => {
+    if (!session) return;
+    const tick = setInterval(() => {
+      const now = Date.now();
+      setNowMs(now);
+      const rem = computeRemainingTime(session.startedAtIso, session.expiresAtIso, now);
+      if (rem.expired) {
+        logoutStudent();
+        setSubExpired(true);
+        clearInterval(tick);
+      }
+    }, 1000);
+    return () => clearInterval(tick);
+  }, [session]);
 
   useEffect(() => {
     const s = getStudentSession();
@@ -140,6 +163,33 @@ export default function StudentDashboardPage() {
     );
   }
 
+  if (subExpired) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F4F7FC] px-6 text-center text-[#17152F]">
+        <UpgradeModal open={renewOpen} onClose={() => setRenewOpen(false)} triggerReason="pricing" />
+        <div className="w-full max-w-md rounded-[30px] bg-[#000B7F] p-9 text-[#EEF5FF]">
+          <Clock className="mx-auto h-12 w-12 text-[#CBF36A]" />
+          <h1 className="mt-4 text-2xl font-bold text-white">
+            আপনার সাবস্ক্রিপশনের মেয়াদ শেষ হয়েছে
+          </h1>
+          <p className="mt-2 text-sm text-[#EEF5FF]/80">
+            সময় শেষ হওয়ায় আপনার অ্যাক্সেস স্বয়ংক্রিয়ভাবে বন্ধ হয়ে গেছে। পুনরায় চালু করতে মাসিক (৳২৫০) বা বার্ষিক (৳১,৮০০) প্যাক নবায়ন করুন।
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <button type="button" onClick={() => setRenewOpen(true)} className="ymh-btn-lime w-full">
+              <MessageCircle className="h-4 w-4" />
+              <span>WhatsApp-এ নবায়ন করুন</span>
+            </button>
+            <Link href="/course?chapter=ssc-math-c03" className="ymh-btn-primary w-full">
+              ফ্রি অধ্যায় ৩ দেখুন
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const subRemaining = computeRemainingTime(session.startedAtIso, session.expiresAtIso, nowMs);
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const secs = String(secondsLeft % 60).padStart(2, "0");
   const ringCircumference = 2 * Math.PI * 36;
@@ -290,7 +340,28 @@ export default function StudentDashboardPage() {
               </div>
             </div>
 
-            <div className="relative z-10 mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/10 p-4">
+            {/* Live Subscription Auto-Countdown Bar */}
+            <div className="relative z-10 mt-5 rounded-2xl border border-[#CBF36A]/35 bg-[#0047BB]/65 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#CBF36A]">
+                  <Clock className="h-3.5 w-3.5" />
+                  <span>সাবস্ক্রিপশন মেয়াদ বাকি ({session.planType === "yearly" ? "বার্ষিক" : "মাসিক"})</span>
+                </span>
+                <span className="font-mono-code font-bold text-white">
+                  {subRemaining.days} দিন · {String(subRemaining.hours).padStart(2, "0")}ঘ :{" "}
+                  {String(subRemaining.minutes).padStart(2, "0")}মি :{" "}
+                  {String(subRemaining.seconds).padStart(2, "0")}সে
+                </span>
+              </div>
+              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
+                <div
+                  style={{ width: `${Math.max(3, subRemaining.percentLeft)}%` }}
+                  className="h-full rounded-full bg-[#CBF36A] transition-all duration-500"
+                />
+              </div>
+            </div>
+
+            <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/10 p-4">
               <div>
                 <div className="text-[11px] font-semibold text-[#CBF36A]">সর্বশেষ পাঠ</div>
                 <div className="mt-0.5 text-sm font-bold text-white">

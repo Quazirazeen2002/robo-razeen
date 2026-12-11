@@ -35,15 +35,20 @@ function CoursePlayerInner() {
   const [submittingDoubt, setSubmittingDoubt] = useState(false);
 
   useEffect(() => {
-    const hasStudentSession = Boolean(getStudentSession());
-    const adminPreviewPro = localStorage.getItem("educa_pro_unlocked") === "true";
-    setIsPro(hasStudentSession || adminPreviewPro);
+    const syncAccess = () => {
+      const hasStudentSession = Boolean(getStudentSession());
+      const adminPreviewPro = localStorage.getItem("educa_pro_unlocked") === "true";
+      setIsPro(hasStudentSession || adminPreviewPro);
+    };
+    syncAccess();
+    const interval = setInterval(syncAccess, 5000);
     try {
       const savedDone = JSON.parse(localStorage.getItem("educa_completed_lessons") || "[]");
       if (Array.isArray(savedDone)) setCompletedIds(new Set(savedDone));
     } catch {
       // ignore
     }
+    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {

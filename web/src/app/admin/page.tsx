@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CheckCircle2,
+  Clock,
   CloudUpload,
   Link2,
   Lock,
@@ -20,7 +21,14 @@ import {
 } from "lucide-react";
 import { EASE_PREMIUM, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
-import type { StudentEnrollmentRecord } from "@/components/UpgradeModal";
+import {
+  computeRemainingTime,
+  getPlanDurationMs,
+  getPlanLabel,
+  sweepExpiredStudents,
+  type StudentEnrollmentRecord,
+  type SubscriptionPlanType,
+} from "@/lib/student-auth";
 import { DEFAULT_SSC_CHAPTERS } from "@/lib/ssc-curriculum";
 import type { Chapter, CourseResponse, DoubtItem, Lesson } from "@/lib/types";
 
@@ -50,11 +58,12 @@ export default function AdminStudioPage() {
   // Student Access Management State
   const [students, setStudents] = useState<StudentEnrollmentRecord[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "active">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "active" | "expired">("all");
   const [newName, setNewName] = useState("");
   const [newPhone, setNewPhone] = useState("");
   const [newClass, setNewClass] = useState<"নবম শ্রেণি" | "দশম শ্রেণি">("দশম শ্রেণি");
-  const [newPlan, setNewPlan] = useState<string>("বার্ষিক প্যাক (৳১,৮০০ / ১ বছর)");
+  const [newPlanType, setNewPlanType] = useState<SubscriptionPlanType>("monthly");
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [localPreviewPro, setLocalPreviewPro] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -77,14 +86,14 @@ export default function AdminStudioPage() {
     setAuthChecked(true);
     loadAll();
     setLocalPreviewPro(localStorage.getItem("educa_pro_unlocked") === "true");
-    try {
-      const saved: StudentEnrollmentRecord[] = JSON.parse(
-        localStorage.getItem("rr_students_registry") || "[]"
-      );
-      if (Array.isArray(saved)) setStudents(saved);
-    } catch {
-      // ignore
-    }
+    setStudents(sweepExpiredStudents());
+
+    // Live 1-second timer to update countdowns and auto-expire finished subscriptions
+    const timer = setInterval(() => {
+      setNowMs(Date.now());
+      setStudents(sweepExpiredStudents());
+    }, 1000);
+    return () => clearInterval(timer);
   }, []);
 
   function handleAdminLogin(e: React.FormEvent) {
@@ -112,14 +121,18 @@ export default function AdminStudioPage() {
   function handleAddStudent(e: React.FormEvent) {
     e.preventDefault();
     if (!newName.trim() || !newPhone.trim()) return;
+    const now = Date.now();
     const record: StudentEnrollmentRecord = {
-      id: `STU-${Date.now().toString().slice(-6)}`,
+      id: `STU-${now.toString().slice(-6)}`,
       name: newName.trim(),
       phone: newPhone.trim(),
       studentClass: newClass,
-      plan: newPlan,
+      planType: newPlanType,
+      plan: getPlanLabel(newPlanType),
       status: "active",
-      createdAt: new Date().toLocaleDateString("bn-BD"),
+      createdAt: new Date(now).toLocaleDateString("bn-BD"),
+      startedAtIso: new Date(now).toISOString(),
+      expiresAtIso: new Date(now + getPlanDurationMs(newPlanType)).toISOString(),
     };
     persistStudents([record, ...students]);
     setNewName("");
@@ -127,11 +140,22 @@ export default function AdminStudioPage() {
   }
 
   function toggleStudentAccess(id: string) {
-    const next = students.map((s) =>
-      s.id === id
-        ? { ...s, status: s.status === "active" ? ("pending" as const) : ("active" as const) }
-        : s
-    );
+    const now = Date.now();
+    const next = students.map((s) => {
+      if (s.id !== id) return s;
+      if (s.status === "active") {
+        return { ...s, status: "pending" as const };
+      }
+      const pType: SubscriptionPlanType = s.planType || "monthly";
+      return {
+        ...s,
+        planType: pType,
+        plan: s.plan || getPlanLabel(pType),
+        status: "active" as const,
+        startedAtIso: new Date(now).toISOString(),
+        expiresAtIso: new Date(now + getPlanDurationMs(pType)).toISOString(),
+      };
+    });
     persistStudents(next);
   }
 
@@ -461,13 +485,12 @@ export default function AdminStudioPage() {
                   <option value="দশম শ্রেণি">দশম শ্রেণি</option>
                 </select>
                 <select
-                  value={newPlan}
-                  onChange={(e) => setNewPlan(e.target.value)}
+                  value={newPlanType}
+                  onChange={(e) => setNewPlanType(e.target.value as SubscriptionPlanType)}
                   className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#0096FF] sm:col-span-3"
                 >
-                  <option value="৩ দিনের ফ্রি ট্রায়াল (৳০)">৩ দিন ফ্রি ট্রায়াল</option>
-                  <option value="মাসিক প্যাক (৳২৪৯ / ১ মাস)">মাসিক · ৳২৪৯</option>
-                  <option value="বার্ষিক প্যাক (৳১,৮০০ / ১ বছর)">বার্ষিক · ৳১,৮০০</option>
+                  <option value="monthly">মাসিক · ৳২৫০ (৩০ দিন)</option>
+                  <option value="yearly">বার্ষিক · ৳১,৮০০ (৩৬৫ দিন)</option>
                 </select>
                 <button type="submit" className="ymh-btn-primary sm:col-span-12 lg:col-span-12">
                   যুক্ত ও অ্যাক্সেস ON
@@ -495,6 +518,7 @@ export default function AdminStudioPage() {
                       { id: "all", label: "সবাই" },
                       { id: "pending", label: "অপেক্ষমাণ" },
                       { id: "active", label: "সক্রিয়" },
+                      { id: "expired", label: "মেয়াদ শেষ" },
                     ] as const
                   ).map((f) => (
                     <button
@@ -532,6 +556,8 @@ export default function AdminStudioPage() {
                     <tbody className="divide-y divide-[#DDD4F9]/60">
                       {filteredStudents.map((stu) => {
                         const isActive = stu.status === "active";
+                        const isExpired = stu.status === "expired";
+                        const rem = computeRemainingTime(stu.startedAtIso, stu.expiresAtIso, nowMs);
                         return (
                           <tr key={stu.id} className="hover:bg-[#FBFBFA]">
                             <td className="px-5 py-4">
@@ -552,20 +578,44 @@ export default function AdminStudioPage() {
                               <div className="text-[11px] text-[#6B6889]">{stu.plan}</div>
                             </td>
                             <td className="px-5 py-4">
-                              <span
-                                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
-                                  isActive
-                                    ? "bg-[#CBF36A] text-[#2F6855]"
-                                    : "bg-[#FFF0D9] text-[#000B7F]"
-                                }`}
-                              >
+                              <div className="space-y-1">
                                 <span
-                                  className={`h-1.5 w-1.5 rounded-full ${
-                                    isActive ? "bg-[#2F6855]" : "bg-[#FFAD32]"
+                                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                                    isActive
+                                      ? "bg-[#CBF36A] text-[#2F6855]"
+                                      : isExpired
+                                      ? "bg-red-100 text-red-700"
+                                      : "bg-[#FFF0D9] text-[#000B7F]"
                                   }`}
-                                />
-                                <span>{isActive ? "অ্যাক্সেস চালু (ON)" : "অপেক্ষমাণ (OFF)"}</span>
-                              </span>
+                                >
+                                  <span
+                                    className={`h-1.5 w-1.5 rounded-full ${
+                                      isActive
+                                        ? "bg-[#2F6855]"
+                                        : isExpired
+                                        ? "bg-red-600"
+                                        : "bg-[#FFAD32]"
+                                    }`}
+                                  />
+                                  <span>
+                                    {isActive
+                                      ? "অ্যাক্সেস চালু (ON)"
+                                      : isExpired
+                                      ? "মেয়াদ শেষ (AUTO OFF)"
+                                      : "অপেক্ষমাণ (OFF)"}
+                                  </span>
+                                </span>
+                                {isActive && !rem.expired && (
+                                  <div className="font-mono-code flex items-center gap-1 text-[10px] font-semibold text-[#0047BB]">
+                                    <Clock className="h-3 w-3" />
+                                    <span>
+                                      {rem.days}দি {String(rem.hours).padStart(2, "0")}ঘ:
+                                      {String(rem.minutes).padStart(2, "0")}মি:
+                                      {String(rem.seconds).padStart(2, "0")}সে বাকি
+                                    </span>
+                                  </div>
+                                )}
+                              </div>
                             </td>
                             <td className="px-5 py-4">
                               <div className="flex items-center justify-end gap-2">

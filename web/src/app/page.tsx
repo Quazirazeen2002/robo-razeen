@@ -100,7 +100,7 @@ const FLIP_CARDS = [
     eyebrow: "অভিভাবকদের জন্য",
     frontTitle: "সন্তানের জন্য নিরাপদ ও সুশৃঙ্খল গণিত শিক্ষা",
     backText:
-      "৩ দিনের ফ্রি ট্রায়াল নিয়ে মান যাচাই করুন—তারপর মাসিক ৳২৪৯ বা বার্ষিক ৳১,৮০০ প্যাকে সহজেই ভর্তি হোন।",
+      "অধ্যায় ৩ ফ্রি দেখে মান যাচাই করুন—তারপর মাসিক ৳২৫০ বা বার্ষিক ৳১,৮০০ প্যাকে সহজেই ভর্তি হোন।",
     cta: "WhatsApp-এ ভর্তি হোন",
     action: "enroll" as const,
   },
@@ -195,7 +195,7 @@ export default function LandingPage() {
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#C2CDFF]" />
               <span className="rounded-full bg-[#FFF0D9] px-3.5 py-1 text-[#000B7F]">
-                ৩ দিন ফ্রি ট্রায়াল · মাসিক ৳২৪৯ · বার্ষিক ৳১,৮০০
+                মাসিক ৳২৫০ · বার্ষিক ৳১,৮০০
               </span>
             </motion.div>
 
@@ -249,7 +249,7 @@ export default function LandingPage() {
                 className="ymh-btn-outline"
               >
                 <MessageCircle className="h-4 w-4 text-[#0096FF]" />
-                <span>৩ দিন ফ্রি ট্রায়াল / ভর্তি</span>
+                <span>ভর্তি হোন · ৳২৫০/মাস</span>
               </button>
             </motion.div>
           </div>
@@ -513,7 +513,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 7. 3-DAY FREE TRIAL + MONTHLY & YEARLY WHATSAPP ENROLLMENT BANNER */}
+        {/* 7. MONTHLY & YEARLY WHATSAPP ENROLLMENT BANNER */}
         <section className="px-6 pb-16 lg:px-10">
           <RevealBlock className="mx-auto max-w-6xl">
             <div className="rounded-[30px] bg-[#EDF0FD] p-8 sm:p-12">
@@ -521,13 +521,13 @@ export default function LandingPage() {
                 <div className="max-w-xl">
                   <span className="ymh-eyebrow">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#CBF36A]" />
-                    <span>৩ দিন ফ্রি ট্রায়াল · মাসিক ৳২৪৯ · বার্ষিক ৳১,৮০০</span>
+                    <span>মাসিক ৳২৫০ · বার্ষিক ৳১,৮০০</span>
                   </span>
                   <h2 className="mt-2 text-2xl font-bold text-[#000B7F] sm:text-3xl">
-                    প্রথমে ৩ দিন ফ্রি ট্রায়াল নিন, তারপর পছন্দের প্যাকে ভর্তি হোন
+                    অধ্যায় ৩ ফ্রি দেখুন, তারপর পছন্দের প্যাকে ভর্তি হোন
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#6B6889]">
-                    মাসিক <strong>৳২৪৯/মাস</strong> অথবা বার্ষিক <strong>৳১,৮০০/বছর</strong> (৪০% সাশ্রয়)। ভর্তি, পেমেন্ট কিংবা পড়াশোনার যেকোনো সাজেশনের জন্য সরাসরি <strong>01797725697</strong> নম্বরে WhatsApp করুন।
+                    মাসিক <strong>৳২৫০/মাস</strong> অথবা বার্ষিক <strong>৳১,৮০০/বছর</strong> (৪০% সাশ্রয়)। ভর্তি, পেমেন্ট কিংবা পড়াশোনার যেকোনো সাজেশনের জন্য সরাসরি <strong>01797725697</strong> নম্বরে WhatsApp করুন।
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
@@ -540,7 +540,7 @@ export default function LandingPage() {
                     className="ymh-btn-primary shrink-0"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>৩ দিন ফ্রি ট্রায়াল / ভর্তি</span>
+                    <span>WhatsApp-এ ভর্তি হোন</span>
                   </button>
                   <a
                     href="https://wa.me/8801797725697?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Robo%20Razeen%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%B6%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%93%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
