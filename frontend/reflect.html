@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic Reflection & 90s Drill | NCTB Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+</head>
+<body class="has-bottom-nav">
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="/dashboard.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>NCTB Academy</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html" data-en="Home" data-bn="হোম">হোম</a>
+        <a href="/dashboard.html" data-en="Student Path" data-bn="শিক্ষার্থী ড্যাশবোর্ড">শিক্ষার্থী ড্যাশবোর্ড</a>
+        <a href="/parent.html" data-en="Parent ROI" data-bn="অভিভাবক রিপোর্ট">অভিভাবক রিপোর্ট</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="pill-toggle" data-lang-toggle>বাংলা ↔ EN</button>
+        <button type="button" class="pill-toggle" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow" style="padding-top:28px; padding-bottom:64px;">
+    <section class="card-paper" id="reflect-summary-card" style="margin-bottom:24px;">
+      <p class="muted" style="margin:0;">Loading diagnostic analysis...</p>
+    </section>
+
+    <section class="card" id="drill-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <span class="kicker" style="margin-bottom:4px;" data-en="90-SECOND TARGETED WEAKNESS DRILL" data-bn="৯০ সেকেন্ডের দুর্বলতা দূরীকরণ অনুশীলন">
+            ৯০ সেকেন্ডের দুর্বলতা দূরীকরণ অনুশীলন
+          </span>
+          <h2 style="margin:0;" data-en="Lock In Your Weak Spot" data-bn="দুর্বল জায়গাটি এখনই পাকা করো">
+            দুর্বল জায়গাটি এখনই পাকা করো
+          </h2>
+        </div>
+        <span class="badge badge-accent font-mono" id="drill-timer" style="font-size:0.95rem;">01:30</span>
+      </div>
+      <div id="drill-mount"></div>
+    </section>
+
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:22px;">
+      <a href="/dashboard.html" class="btn" data-en="← Back to Skill Path" data-bn="← দক্ষতার পথে ফিরো">← দক্ষতার পথে ফিরো</a>
+      <a href="/parent.html" class="btn btn-primary" data-en="View Updated Parent ROI →" data-bn="অভিভাবক রিপোর্ট দেখো →">অভিভাবক রিপোর্ট দেখো →</a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="/index.html"><span>⌂</span><span data-en="Home" data-bn="হোম">হোম</span></a>
+    <a href="/dashboard.html"><span>◎</span><span data-en="Path" data-bn="পাঠ">পাঠ</span></a>
+    <a href="/slide-player.html?slug=class-9-physics-force-motion"><span>▶</span><span data-en="Slides" data-bn="স্লাইড">স্লাইড</span></a>
+    <a href="/parent.html"><span>◈</span><span data-en="Parent" data-bn="অভিভাবক">অভিভাবক</span></a>
+  </nav>
+
+  <script type="module">
+    import { fetchModuleBySlug, getLang, initGlobalChrome, renderMath, t } from "/js/api.js";
+
+    initGlobalChrome();
+
+    let reflectData = null;
+    let drillAnswers = {};
+    let remainingSec = 90;
+    let timerId = null;
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      const timerEl = document.getElementById("drill-timer");
+      timerId = setInterval(() => {
+        if (remainingSec > 0) remainingSec -= 1;
+        const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+        const s = String(remainingSec % 60).padStart(2, "0");
+        timerEl.textContent = `${m}:${s}`;
+        if (remainingSec === 0) clearInterval(timerId);
+      }, 1000);
+    }
+
+    function renderAll() {
+      if (!reflectData) return;
+      const lang = getLang();
+      const summaryCard = document.getElementById("reflect-summary-card");
+      const badgeClass =
+        reflectData.mastery_level === "board-ready"
+          ? "badge-mastery"
+          : reflectData.mastery_level === "developing"
+          ? "badge-accent"
+          : "badge-danger";
+
+      summaryCard.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <span class="kicker" style="margin-bottom:0;">${lang === "bn" ? "ডায়াগনস্টিক বিশ্লেষণ" : "DIAGNOSTIC BREAKDOWN"}</span>
+          <span class="badge ${badgeClass}">${reflectData.mastery_level.toUpperCase()} · ${reflectData.score_percent}%</span>
+        </div>
+        <h1 style="font-size:1.75rem; margin-bottom:10px;">
+          ${lang === "bn" ? "তোমার স্কোর:" : "Your Score:"} ${reflectData.score_percent}%
+        </h1>
+        <p style="margin-bottom:16px;">${lang === "bn" ? reflectData.diagnosis_bn : reflectData.diagnosis_en}</p>
+
+        <div class="grid-3">
+          <div class="card" style="padding:12px 14px; text-align:center;">
+            <div class="font-mono" style="font-size:1.3rem; font-weight:700; color:${reflectData.breakdown.unit ? "var(--danger)" : "var(--mastery)"};">${reflectData.breakdown.unit}</div>
+            <div class="muted" style="font-size:0.82rem;">${lang === "bn" ? "এককের ভুল (Unit)" : "Unit Errors"}</div>
+          </div>
+          <div class="card" style="padding:12px 14px; text-align:center;">
+            <div class="font-mono" style="font-size:1.3rem; font-weight:700; color:${reflectData.breakdown.concept ? "var(--danger)" : "var(--mastery)"};">${reflectData.breakdown.concept}</div>
+            <div class="muted" style="font-size:0.82rem;">${lang === "bn" ? "ধারণার ভুল (Concept)" : "Concept Errors"}</div>
+          </div>
+          <div class="card" style="padding:12px 14px; text-align:center;">
+            <div class="font-mono" style="font-size:1.3rem; font-weight:700; color:${reflectData.breakdown.formula ? "var(--danger)" : "var(--mastery)"};">${reflectData.breakdown.formula}</div>
+            <div class="muted" style="font-size:0.82rem;">${lang === "bn" ? "সূত্রের ভুল (Formula)" : "Formula Errors"}</div>
+          </div>
+        </div>
+      `;
+
+      const drillMount = document.getElementById("drill-mount");
+      const drills = reflectData.targeted_drill || [];
+      drillMount.innerHTML = "";
+
+      drills.forEach((q, idx) => {
+        const chosen = drillAnswers[q.id];
+        const card = document.createElement("div");
+        card.className = "card-paper";
+        card.style.marginBottom = "14px";
+        card.style.padding = "16px";
+
+        card.innerHTML = `
+          <div style="font-weight:600; margin-bottom:8px;">${idx + 1}. ${t(q.prompt, lang)}</div>
+          ${q.formula_latex ? `<div class="formula-box" style="padding:10px; margin:8px 0;" data-dm></div>` : ""}
+          <div class="mcq-list"></div>
+          ${
+            chosen !== undefined
+              ? `<p style="margin:10px 0 0 0; font-size:0.9rem; color:${
+                  chosen === q.correct_index ? "var(--mastery)" : "var(--danger)"
+                };">${chosen === q.correct_index ? "✓ " : "✕ "}${t(q.explanation, lang)}</p>`
+              : ""
+          }
+        `;
+
+        if (q.formula_latex) {
+          renderMath(card.querySelector("[data-dm]"), q.formula_latex, false);
+        }
+
+        const list = card.querySelector(".mcq-list");
+        q.options.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let cls = "mcq-option";
+          if (chosen !== undefined) {
+            if (oIdx === q.correct_index) cls += " correct";
+            else if (oIdx === chosen) cls += " wrong";
+          }
+          btn.className = cls;
+          btn.textContent = t(opt, lang);
+          btn.addEventListener("click", () => {
+            drillAnswers[q.id] = oIdx;
+            renderAll();
+          });
+          list.appendChild(btn);
+        });
+
+        drillMount.appendChild(card);
+      });
+    }
+
+    async function boot() {
+      const saved = sessionStorage.getItem("nctb_last_reflect");
+      if (saved) {
+        reflectData = JSON.parse(saved);
+      } else {
+        // Fallback demo diagnostic if user opens reflect.html directly
+        const slug = new URLSearchParams(window.location.search).get("slug") || "class-9-physics-force-motion";
+        const { data } = await fetchModuleBySlug(slug);
+        reflectData = {
+          module_slug: slug,
+          score_percent: 67,
+          mastery_level: "developing",
+          breakdown: { unit: 1, concept: 0, formula: 0 },
+          primary_weakness: "unit",
+          diagnosis_en:
+            "SI Unit Conversion Gap Detected: Practice converting g→kg and km/h→m/s rapidly with this 90-second drill.",
+          diagnosis_bn:
+            "SI একক রূপান্তরে দুর্বলতা শনাক্ত হয়েছে: এই ৯০ সেকেন্ডের অনুশীলনে g→kg ও km/h→m/s দ্রুত চর্চা করো।",
+          targeted_drill: data.slides_payload.weakness_drills.unit,
+        };
+      }
+      renderAll();
+      startTimer();
+    }
+
+    window.addEventListener("nctb:langchange", renderAll);
+    boot();
+  </script>
+</body>
+</html>

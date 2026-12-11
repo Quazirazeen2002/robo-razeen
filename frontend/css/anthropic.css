@@ -1,0 +1,589 @@
+/* ==========================================================================
+   Educa (Class 9 & 10) — Minimalist Anthropic Editorial Design System
+   Warm paper (#faf9f5) · Restrained ink (#141413) · Zero visual noise
+   ========================================================================== */
+
+:root {
+  --bg: #faf9f5;
+  --surface: #f5f4ed;
+  --surface-hover: #eeece3;
+  --surface-active: #e8e6dc;
+  --ink: #141413;
+  --ink-muted: #666560;
+  --ink-faint: #9a9891;
+  --border: #e5e3d9;
+  --dark: #141413;
+  --dark-surface: #1c1c1a;
+  --clay: #d97757;
+  --success: #1f7a5c;
+
+  --font-serif: "Newsreader", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius: 14px;
+  --radius-btn: 10px;
+  --transition: 180ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 960px) {
+  .wrap {
+    padding: 0 36px;
+  }
+}
+
+/* 1. Sticky Minimal Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+@media (min-width: 680px) {
+  .header-nav {
+    display: flex;
+  }
+}
+
+.header-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color var(--transition);
+}
+
+.header-nav a:hover,
+.header-nav a.active {
+  color: var(--ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-pill {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.lang-pill:hover {
+  background: var(--surface-active);
+}
+
+.cta-pill {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: opacity var(--transition);
+}
+
+@media (min-width: 520px) {
+  .cta-pill {
+    display: inline-flex;
+  }
+}
+
+.cta-pill:hover {
+  opacity: 0.86;
+}
+
+/* 2. Editorial Hero */
+.hero {
+  padding: 64px 0 48px;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--clay);
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 720px;
+  margin: 0 auto 14px;
+  color: var(--ink);
+}
+
+.hero p {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  margin: 0 auto 26px;
+  max-width: 520px;
+}
+
+.hero-cta {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: var(--radius-btn);
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 3. Course Workspace — Clean 2-Column Split */
+.course-wrap {
+  padding-bottom: 64px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .course-grid {
+    grid-template-columns: 1.65fr 1fr;
+  }
+}
+
+.player-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.video-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+  display: block;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #faf9f5;
+  background: var(--dark-surface);
+}
+
+.video-placeholder-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.video-placeholder-sub {
+  font-size: 13.5px;
+  color: #9a9891;
+}
+
+.upload-pill-dark {
+  margin-top: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #faf9f5;
+  color: #141413;
+  border: 0;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.upload-pill-dark:hover {
+  opacity: 0.88;
+}
+
+.player-info {
+  padding: 20px 22px 22px;
+}
+
+.player-info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.lesson-eyebrow {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--clay);
+}
+
+.creator-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.subtle-action {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.subtle-action:hover {
+  color: var(--ink);
+}
+
+.player-title {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 1.5vw + 14px, 26px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 6px 0;
+}
+
+.player-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* 5-Lesson Demo List */
+.syllabus-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.syllabus-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.syllabus-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.syllabus-header span {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.syllabus-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.topic-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.topic-row:last-child {
+  border-bottom: 0;
+}
+
+.topic-row:hover {
+  background: var(--surface-hover);
+}
+
+.topic-row.active {
+  background: var(--surface-active);
+}
+
+.topic-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topic-idx {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  padding-top: 3px;
+}
+
+.topic-row.active .topic-idx {
+  color: var(--clay);
+}
+
+.topic-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.topic-subject {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.ready-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--clay);
+  flex-shrink: 0;
+}
+
+/* 4. Student Review & Next Topic Request */
+.feedback-section {
+  padding-bottom: 72px;
+}
+
+.feedback-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .feedback-card {
+    grid-template-columns: 1fr 1.2fr;
+    padding: 32px 36px;
+    gap: 36px;
+  }
+}
+
+.feedback-copy h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+}
+
+.feedback-copy p {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star-btn {
+  background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  font-size: 20px;
+  color: var(--border);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.star-btn.active {
+  color: var(--clay);
+}
+
+.feedback-input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .feedback-input-row {
+    flex-direction: row;
+  }
+}
+
+.text-input {
+  flex: 1;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.text-input:focus {
+  border-color: var(--ink);
+}
+
+.feedback-status {
+  font-size: 13px;
+  color: var(--success);
+  min-height: 18px;
+}
+
+/* 5. Clean 1-Line Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.hidden-input {
+  display: none;
+}

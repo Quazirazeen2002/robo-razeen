@@ -1,0 +1,614 @@
+/* ==========================================================================
+   SSC সাধারণ গণিত — Authentic Anthropic.com Warm-Paper Editorial Design
+   Ivory #faf9f5 · Tonal Card #f5f4ed · Ink #141413 · Clay #d97757 · 1px hairlines
+   ========================================================================== */
+
+:root {
+  --bg-page: #faf9f5;
+  --bg-card: #f5f4ed;
+  --bg-neutral: #f0eee6;
+  --bg-stone: #e8e6dc;
+  --bg-oat: #e3dacc;
+
+  --stage-top: #141413;
+  --stage-bot: #1f1e1d;
+
+  --ink-title: #141413;
+  --ink-body: #30302e;
+  --ink-caption: #5e5d59;
+  --ink-muted: #87867f;
+
+  --border: #dedcd1;
+  --border-strong: #d1cfc5;
+
+  --clay: #d97757;
+  --clay-hover: #c46343;
+  --clay-soft: rgba(217, 119, 87, 0.12);
+  --clay-border: rgba(217, 119, 87, 0.32);
+
+  --green: #1f7a5c;
+  --green-soft: rgba(31, 122, 92, 0.11);
+  --green-border: rgba(31, 122, 92, 0.3);
+
+  --font-serif: "Newsreader", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999999px;
+  --transition: 0.2s ease-in-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-page);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  font-feature-settings: "liga", "lnum", "pnum";
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg-page);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink-title);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 960px) {
+  .wrap {
+    padding: 0 40px;
+  }
+}
+
+/* Header — Anthropic Ivory Sticky Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-title);
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clay);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Anthropic Buttons — Zero Drop Shadows, 10px Radius */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-stone);
+  color: var(--ink-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn:hover {
+  background: var(--bg-oat);
+  border-color: var(--border-strong);
+  color: var(--ink-title);
+}
+
+.btn-coral {
+  background: var(--ink-title);
+  border-color: var(--ink-title);
+  color: var(--bg-page);
+}
+
+.btn-coral:hover {
+  background: #3d3d3a;
+  border-color: #3d3d3a;
+  color: var(--bg-page);
+}
+
+.btn-sm {
+  height: 30px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  border-radius: var(--radius-pill);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Badges — Warm Tonal Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--bg-neutral);
+  color: var(--ink-caption);
+}
+
+.badge-coral {
+  background: var(--clay-soft);
+  border-color: var(--clay-border);
+  color: var(--clay-hover);
+}
+
+.badge-green {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.badge-blue {
+  background: var(--bg-stone);
+  border-color: var(--border);
+  color: var(--ink-body);
+}
+
+/* Editorial Course Header */
+.course-hero {
+  padding: 36px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.course-hero h1 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  margin-bottom: 6px;
+}
+
+.course-hero p {
+  margin: 0;
+  color: var(--ink-caption);
+  font-size: 15.5px;
+}
+
+/* Main 2-Column Workspace */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
+  padding-bottom: 68px;
+}
+
+@media (min-width: 960px) {
+  .workspace-grid {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.card-pad {
+  padding: 20px 22px;
+}
+
+/* Video Stage */
+.video-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--stage-top);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+  display: block;
+}
+
+.stage-empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-empty-sub {
+  color: #b0aea5;
+  font-size: 14px;
+}
+
+.lesson-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Quiz Card */
+.quiz-box {
+  margin-top: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.quiz-q {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.quiz-q:first-of-type {
+  border-top: 0;
+  padding-top: 6px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quiz-opt {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  cursor: pointer;
+  font-size: 14.5px;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.quiz-opt:hover {
+  border-color: var(--clay);
+}
+
+.quiz-opt.selected {
+  border-color: var(--clay);
+  background: var(--clay-soft);
+  color: var(--ink-title);
+  font-weight: 600;
+}
+
+.quiz-opt.correct {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.quiz-opt.wrong {
+  border-color: var(--clay-border);
+  background: var(--clay-soft);
+  color: var(--clay-hover);
+}
+
+.quiz-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+}
+
+.quiz-banner.pass {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+}
+
+.quiz-banner.rewatch {
+  background: var(--clay-soft);
+  border: 1px solid var(--clay-border);
+  color: var(--clay-hover);
+}
+
+/* Doubt Box */
+.doubt-box {
+  margin-top: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.text-input,
+.text-area {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  padding: 10px 12px;
+  font-size: 14.5px;
+  color: var(--ink-title);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.text-input:focus,
+.text-area:focus {
+  border-color: var(--ink-title);
+}
+
+.doubt-item {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* Chapter Accordion Sidebar */
+.syllabus-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.syllabus-head {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.syllabus-head h2 {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.chapter-list {
+  max-height: 760px;
+  overflow-y: auto;
+}
+
+.chapter-group {
+  border-bottom: 1px solid var(--border);
+}
+
+.chapter-group:last-child {
+  border-bottom: 0;
+}
+
+.chapter-toggle {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-card);
+  border: 0;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.chapter-toggle:hover {
+  background: var(--bg-neutral);
+}
+
+.chapter-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-title);
+}
+
+.chapter-lessons {
+  display: none;
+  background: var(--bg-page);
+  border-top: 1px solid var(--border);
+}
+
+.chapter-group.open .chapter-lessons {
+  display: block;
+}
+
+.lesson-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--ink-body);
+  transition: background-color var(--transition);
+}
+
+.lesson-row:last-child {
+  border-bottom: 0;
+}
+
+.lesson-row:hover {
+  background: var(--bg-neutral);
+}
+
+.lesson-row.active {
+  background: var(--bg-stone);
+  border-left-color: var(--clay);
+  color: var(--ink-title);
+  font-weight: 600;
+}
+
+/* Admin Specific */
+.dropzone-batch {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.dropzone-batch:hover,
+.dropzone-batch.dragover {
+  border-color: var(--clay);
+  background: var(--bg-neutral);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.admin-table th {
+  background: var(--bg-neutral);
+  color: var(--ink-caption);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-body);
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--ink-title);
+  border-color: var(--ink-title);
+  color: var(--bg-page);
+}
+
+/* Grounded Anthropic Charcoal Footer (.theme-slate) */
+.site-footer {
+  background: #141413;
+  color: #b0aea5;
+  padding: 28px 0;
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-footer a:hover {
+  color: #faf9f5;
+}
+
+.hidden {
+  display: none;
+}

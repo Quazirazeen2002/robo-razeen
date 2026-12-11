@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কোর্স প্লেয়ার — SSC সাধারণ গণিত | Educa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/vercel.css" />
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="/" class="brand">
+        <span class="vercel-tri" aria-hidden="true"></span>
+        <span>Educa</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">হোম</a>
+        <a href="/course.html" class="active">কোর্স প্লেয়ার</a>
+      </nav>
+      <div class="nav-right">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☀ Light</button>
+        <a href="/admin.html" class="btn btn-sm">অ্যাডমিন</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <h1>SSC সাধারণ গণিত</h1>
+      <p>অধ্যায়ভিত্তিক সংক্ষিপ্ত ভিডিও ক্লাস, তাৎক্ষণিক কুইজ এবং প্রশ্নোত্তর।</p>
+    </section>
+
+    <section class="workspace-grid">
+      <div>
+        <div class="card" id="player-mount">
+          <div class="card-pad">লোড হচ্ছে...</div>
+        </div>
+
+        <div class="quiz-box hidden" id="quiz-mount"></div>
+
+        <div class="doubt-box" id="doubt-mount">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:0.98rem;">আটকে গেলে প্রশ্ন পাঠাও</h3>
+            <span class="badge badge-blue">২৪ ঘণ্টার মধ্যে উত্তর</span>
+          </div>
+          <form id="doubt-form" style="display:flex; flex-direction:column; gap:10px;">
+            <textarea id="doubt-text" class="text-area" rows="2" required placeholder="এই পাঠের কোন অংশে বুঝতে সমস্যা হচ্ছে তা লিখো..."></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <input type="file" id="doubt-image" accept="image/*" style="font-size:0.8rem;" />
+              <button type="submit" class="btn btn-primary btn-sm" id="doubt-submit">প্রশ্ন জমা দাও</button>
+            </div>
+          </form>
+          <div id="doubt-list"></div>
+        </div>
+      </div>
+
+      <aside class="syllabus-card">
+        <div class="syllabus-head">
+          <h2>অধ্যায় ও পাঠ তালিকা</h2>
+          <span class="mono" style="font-size:0.74rem; color:var(--ink-muted);">17 CHAPTERS</span>
+        </div>
+        <div class="chapter-list" id="chapter-list"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong style="color:var(--ink);">Educa</strong> · SSC সাধারণ গণিত (কারিকুলাম ২০২৬)</span>
+      <a href="/admin.html">অ্যাডমিন স্টুডিও</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/ssc-player.js"></script>
+</body>
+</html>

@@ -1,0 +1,856 @@
+/* ==========================================================================
+   Faithful DeepLearning.AI Live Design System ([data-theme=dlai-brand])
+   Editorial Bold Serif + Geist Sans + Geist Mono + Graph-Paper Grid Canvas
+   + Neo-Brutalist 4px Hard-Offset Coral Buttons + Dark Grid (#13131c) Sections
+   ========================================================================== */
+
+:root {
+  /* Light Theme Tokens */
+  --announcement-bg: #842e58;
+  --base-100: #ffffff;
+  --base-150: #fafafa;
+  --base-200: #f1f1f2;
+  --ink: #13131a;
+  --ink-secondary: #4b4b52;
+  --ink-tertiary: #7a7a82;
+  --border-light: #c7c7cc;
+  --border-subtle: #dcdcdf;
+
+  /* Dark Theme Tokens */
+  --dark-200: #13131c;
+  --dark-150: #1a1a24;
+  --dark-100: #22222e;
+  --dark-border: #38383f;
+  --dark-ink: #f1f1f2;
+  --dark-ink-secondary: #b4b4bc;
+  --dark-ink-tertiary: #83838c;
+
+  /* Brand Accents */
+  --coral: #f65b66;
+  --coral-strong: #d63b47;
+  --coral-hover: #e14550;
+  --coral-active: #c93540;
+  --indigo: #5b4fe5;
+  --emerald: #10b981;
+  --amber: #ffd23f;
+
+  /* Hard-Offset Neo-Brutalist Shadows */
+  --shadow-xs: 2px 2px 0 0 #13131a;
+  --shadow-sm: 4px 4px 0 0 #13131a;
+  --shadow-md: 6px 6px 0 0 #13131a;
+  --shadow-lg: 8px 8px 0 0 #13131a;
+
+  /* Typography */
+  --font-serif: "Newsreader", "Noto Serif Bengali", ui-serif, Georgia, serif;
+  --font-sans: "Geist", "Noto Sans Bengali", ui-sans-serif, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--base-100);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--base-100);
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Signature Graph-Paper Grid Canvases */
+.bg-grid-light {
+  background-color: var(--base-200);
+  background-image:
+    linear-gradient(to right, rgba(220, 220, 223, 0.52) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 220, 223, 0.52) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-grid-dark {
+  background-color: var(--dark-200);
+  background-image:
+    linear-gradient(to right, rgba(40, 40, 47, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 40, 47, 0.55) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--dark-ink);
+}
+
+/* Typography Helpers */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-tertiary);
+  display: inline-block;
+}
+
+.eyebrow-coral {
+  color: var(--coral);
+}
+
+.headline1 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 2.2vw + 1.5rem, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.headline2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.56vw + 1rem, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* 1. Top Announcement Bar (#842e58) */
+.announcement-bar {
+  background: var(--announcement-bg);
+  color: #ffffff;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 40px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  position: relative;
+  text-align: center;
+}
+
+.announcement-bar a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.announcement-close {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.announcement-close:hover {
+  color: #ffffff;
+}
+
+/* 2. Sticky Navbar (#ffffff, 1px solid #c7c7cc) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--base-100);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--coral);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-links a:hover {
+  background: var(--base-200);
+}
+
+.nav-util {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.nav-outline-btn:hover {
+  border-color: var(--ink);
+  background: var(--base-200);
+}
+
+/* Signature Neo-Brutalist Hard-Shadow Buttons */
+.btn-dlai-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--ink);
+  background: var(--coral-strong);
+  color: #f1f1f2;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.btn-dlai-primary:hover {
+  background: var(--coral-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+
+.btn-dlai-primary:active {
+  background: var(--coral-active);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--ink);
+}
+
+.btn-dlai-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--ink);
+  background: var(--base-100);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.btn-dlai-outline:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+
+.btn-dlai-outline:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--ink);
+}
+
+.btn-dlai-sm {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+}
+
+.btn-dlai-dark-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--dark-border);
+  background: var(--dark-100);
+  color: var(--dark-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.btn-dlai-dark-outline:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.btn-dlai-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link-secondary {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: color 140ms ease;
+}
+
+.link-secondary:hover {
+  color: var(--indigo);
+}
+
+/* 3. Split Hero Section (Light Graph-Paper Grid) */
+.hero-section {
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 48px;
+  }
+}
+
+.hero-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 470px;
+  margin: 16px 0 28px 0;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Hero Right: Stacked Neo-Brutalist Status Card (like DLAI Pro / Learning Path card) */
+.hero-status-card {
+  position: relative;
+  background: var(--base-100);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 28px 26px 24px;
+}
+
+.floating-badge {
+  position: absolute;
+  top: -11px;
+  left: 24px;
+  background: var(--coral);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--ink);
+}
+
+.status-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 10px;
+}
+
+.status-num {
+  font-family: var(--font-mono);
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--base-200);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--coral);
+  transition: width 240ms ease;
+}
+
+.status-meta-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+.status-meta-list li::before {
+  content: "✓ ";
+  color: var(--coral);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* 4. Dark Grid Course Studio Section (#13131c) */
+.course-dark-band {
+  padding: 64px 0 72px;
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.section-header-center {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 38px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .course-grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+/* Dark Stage Card (#1a1a24, 1px solid #38383f) */
+.stage-card {
+  background: var(--dark-150);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0c0c12;
+  border-bottom: 1px solid var(--dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+  display: block;
+}
+
+.upload-dropzone {
+  width: 100%;
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 0%, rgba(246, 91, 102, 0.12), transparent 65%);
+  transition: background-color 150ms ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+  background-color: rgba(246, 91, 102, 0.08);
+}
+
+.upload-play-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--dark-100);
+  border: 1px solid var(--dark-border);
+  color: var(--coral);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.stage-body {
+  padding: 24px;
+}
+
+.stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.frosted-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--dark-ink-secondary);
+}
+
+.frosted-badge-ready {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.stage-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  line-height: 1.22;
+  color: var(--dark-ink);
+  margin: 0 0 8px 0;
+}
+
+.stage-desc {
+  margin: 0;
+  color: var(--dark-ink-secondary);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--dark-border);
+}
+
+/* Dark 17-Lesson Syllabus Sidebar (#1a1a24) */
+.syllabus-card {
+  background: var(--dark-150);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.syllabus-header {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.syllabus-header h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--dark-ink);
+}
+
+.syllabus-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.topic-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--dark-border);
+  border-left: 3px solid transparent;
+  padding: 13px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.topic-row:last-child {
+  border-bottom: 0;
+}
+
+.topic-row:hover {
+  background: var(--dark-100);
+}
+
+.topic-row.active {
+  background: var(--dark-100);
+  border-left-color: var(--coral);
+}
+
+.topic-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--coral);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.topic-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--dark-ink);
+  line-height: 1.38;
+}
+
+.topic-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dark-ink-tertiary);
+  margin-top: 3px;
+}
+
+/* 5. Coming Soon Classes Section (Light Grid Canvas + DLAI Course Card Anatomy) */
+.coming-band {
+  padding: 64px 0 72px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.coming-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 600px) {
+  .coming-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .coming-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Faithful DLAI Course Card: #fafafa, 1px solid #c7c7cc, hover #13131a, top dark media strip */
+.dlai-course-card {
+  background: var(--base-150);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 150ms ease;
+}
+
+.dlai-course-card:hover {
+  border-color: var(--ink);
+}
+
+.dlai-card-media {
+  background: linear-gradient(135deg, #1a1a24 0%, #2b2b3a 100%);
+  padding: 16px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dlai-card-media-title {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.dlai-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+}
+
+.dlai-card-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+
+.dlai-card-foot {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-tertiary);
+}
+
+/* 6. Dark Grid Footer (#13131c) */
+.dlai-footer {
+  padding: 52px 0 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--dark-border);
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.footer-heading {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--coral);
+  margin: 0 0 14px 0;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--dark-ink-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--dark-ink);
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--dark-ink-tertiary);
+}
+
+.hidden-input {
+  display: none;
+}

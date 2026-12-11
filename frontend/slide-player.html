@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-Slide Focus Player | NCTB Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+</head>
+<!-- Distraction-free Focus Mode: bottom nav intentionally omitted -->
+<body>
+  <header class="top-nav">
+    <div class="container-narrow top-nav-inner">
+      <a href="/dashboard.html" class="btn btn-sm btn-ghost" data-en="← Exit Focus" data-bn="← ড্যাশবোর্ড">
+        ← ড্যাশবোর্ড
+      </a>
+      <span id="deck-cache-badge" class="offline-pill">Cached Offline</span>
+      <div class="nav-controls">
+        <button type="button" class="pill-toggle" data-lang-toggle>বাংলা ↔ EN</button>
+        <button type="button" class="pill-toggle" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow" style="padding-top:16px; padding-bottom:44px;">
+    <div id="deck-meta-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
+      <span class="muted" style="font-size:0.86rem;" id="deck-title-bar">Loading deck...</span>
+      <span class="muted font-mono" style="font-size:0.78rem;">← / → or Swipe</span>
+    </div>
+
+    <div id="slide-player-mount">
+      <div class="card-paper"><p class="muted" style="margin:0;">Loading 8-slide interactive deck...</p></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { fetchModuleBySlug, getLang, initGlobalChrome } from "/js/api.js";
+    import { SlideDeckEngine } from "/js/slide-engine.js";
+
+    initGlobalChrome();
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug") || "class-9-physics-force-motion";
+    let loadedDeck = null;
+
+    function updateMetaBar() {
+      if (!loadedDeck) return;
+      const lang = getLang();
+      const title = lang === "bn" ? loadedDeck.title_bn : loadedDeck.title_en;
+      const subj = lang === "bn" ? loadedDeck.subject_bn : loadedDeck.subject_en;
+      document.getElementById("deck-title-bar").textContent = `Class ${loadedDeck.grade} · ${subj} · ${title}`;
+    }
+
+    async function bootPlayer() {
+      const mount = document.getElementById("slide-player-mount");
+      const cacheBadge = document.getElementById("deck-cache-badge");
+      try {
+        const { data, fromCache } = await fetchModuleBySlug(slug);
+        loadedDeck = data;
+        cacheBadge.textContent = fromCache ? "Offline Cache" : "Synced · Offline Ready";
+        updateMetaBar();
+        new SlideDeckEngine(mount, data);
+      } catch (err) {
+        mount.innerHTML = `
+          <div class="card-paper">
+            <h3>Could not load module</h3>
+            <p class="muted">${err.message}</p>
+            <a href="/dashboard.html" class="btn btn-primary">Return to Dashboard</a>
+          </div>`;
+      }
+    }
+
+    window.addEventListener("nctb:langchange", updateMetaBar);
+    bootPlayer();
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+:root {
+  /* YouthMentalHealth.global Inspired Design System Tokens */
+  --ymh-canvas: #fbfbfa;
+  --ymh-navy: #000b7f;
+  --ymh-cobalt: #0047bb;
+  --ymh-blue: #0096ff;
+  --ymh-sky: #7ec6ff;
+  --ymh-ice: #eef5ff;
+  --ymh-periwinkle: #edf0fd;
+  --ymh-lilac: #d6ddfb;
+  --ymh-indigo: #5f69e1;
+  --ymh-lime: #cbf36a;
+  --ymh-lime-soft: #e9fdb6;
+  --ymh-forest: #2f6855;
+  --ymh-peach: #fff0d9;
+  --ymh-orange: #ffad32;
+  --ymh-ink: #17152f;
+  --ymh-muted: #6b6889;
+  --ymh-border: #c2cdff;
+  --ymh-hairline: #ddd4f9;
+
+  --ease-soft: cubic-bezier(0.48, 0.04, 0.52, 0.96);
+  --ease-emphasis: cubic-bezier(0.38, 0.02, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.28, 0.64, 1);
+}
+
+html,
+body {
+  background-color: #fbfbfa;
+  color: #17152f;
+  font-family: var(--font-sans), var(--font-bangla), -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  margin: 0;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer components {
+  /* Signature Floating Asymmetric Navbar Container */
+  .ymh-nav-shell {
+    background-color: #fbfbfa;
+    border: 1px solid rgba(194, 205, 255, 0.55);
+    border-radius: 3px 20px 20px 20px;
+  }
+
+  /* Signature Primary Blue Pill Button with Asymmetric Organic Left Tab */
+  .ymh-btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 26px 0 28px;
+    border-radius: 50px;
+    background-color: #0096ff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    transition:
+      background-color 0.35s var(--ease-emphasis),
+      transform 0.35s var(--ease-pop),
+      padding 0.45s var(--ease-emphasis);
+    cursor: pointer;
+  }
+  .ymh-btn-primary:hover {
+    background-color: #0047bb;
+    transform: translateY(-2px);
+  }
+  .ymh-btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  /* Signature Outlined Pill Button */
+  .ymh-btn-outline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 50px;
+    border: 1.5px solid #0096ff;
+    background-color: #fbfbfa;
+    color: #000b7f;
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    transition:
+      background-color 0.3s var(--ease-emphasis),
+      color 0.3s var(--ease-emphasis),
+      transform 0.35s var(--ease-pop);
+    cursor: pointer;
+  }
+  .ymh-btn-outline:hover {
+    background-color: #000b7f;
+    border-color: #000b7f;
+    color: #fbfbfa;
+    transform: translateY(-2px);
+  }
+  .ymh-btn-outline:active {
+    transform: scale(0.97);
+  }
+
+  /* Action Lime Button */
+  .ymh-btn-lime {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 50px;
+    background-color: #cbf36a;
+    color: #000b7f;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+      background-color 0.25s var(--ease-emphasis),
+      transform 0.35s var(--ease-pop);
+    cursor: pointer;
+  }
+  .ymh-btn-lime:hover {
+    background-color: #bae552;
+    transform: translateY(-2px);
+  }
+
+  /* Flat Crisp Editorial Card */
+  .ymh-card {
+    background-color: #eef5ff;
+    border: 1px solid rgba(194, 205, 255, 0.55);
+    border-radius: 22px;
+  }
+
+  .ymh-card-white {
+    background-color: #ffffff;
+    border: 1px solid rgba(194, 205, 255, 0.55);
+    border-radius: 22px;
+  }
+
+  .ymh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0047bb;
+  }
+
+  /* 3D Flip Card Utilities */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* Legacy compatibility aliases so admin/course stay crisp */
+  .tv-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(194, 205, 255, 0.55);
+    border-radius: 22px;
+  }
+  .tv-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0047bb;
+  }
+  .tv-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 22px;
+    border-radius: 50px;
+    background-color: #000b7f;
+    color: #fbfbfa;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.25s var(--ease-pop), background-color 0.25s ease;
+    cursor: pointer;
+  }
+  .tv-btn-primary:hover {
+    background-color: #0047bb;
+    transform: translateY(-1px);
+  }
+  .tv-btn-teal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 22px;
+    border-radius: 50px;
+    background-color: #0096ff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.25s var(--ease-pop), background-color 0.25s ease;
+    cursor: pointer;
+  }
+  .tv-btn-teal:hover {
+    background-color: #0047bb;
+    transform: translateY(-1px);
+  }
+  .tv-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(0, 11, 127, 0.16);
+    background-color: #fbfbfa;
+    color: #000b7f;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.25s var(--ease-pop);
+    cursor: pointer;
+  }
+  .tv-btn-secondary:hover {
+    background-color: #eef5ff;
+    transform: translateY(-1px);
+  }
+}

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+web/.next/
+web/out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.sqlite
+*.sqlite3
+
+# Large local media files (videos are hosted on YouTube Unlisted)
+*.mp4
+*.mov
+*.webm
+backend/uploads/
+web/public/uploads/
+
+# OS & Env
+.DS_Store
+.env
+.env.local
+.env*.local
+*.log
+.vercel/

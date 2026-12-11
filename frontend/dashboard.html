@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | NCTB Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body class="has-bottom-nav">
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="/index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>NCTB Academy</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/index.html" data-en="Home" data-bn="হোম">হোম</a>
+        <a href="/dashboard.html" class="active" data-en="Student Path" data-bn="শিক্ষার্থী ড্যাশবোর্ড">শিক্ষার্থী ড্যাশবোর্ড</a>
+        <a href="/slide-player.html?slug=class-9-physics-force-motion" data-en="Slide Player" data-bn="স্লাইড প্লেয়ার">স্লাইড প্লেয়ার</a>
+        <a href="/parent.html" data-en="Parent ROI" data-bn="অভিভাবক রিপোর্ট">অভিভাবক রিপোর্ট</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="pill-toggle" data-lang-toggle>বাংলা ↔ EN</button>
+        <button type="button" class="pill-toggle" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:28px; padding-bottom:60px;">
+    <!-- Daily Momentum Hero Card -->
+    <section class="card-paper" style="margin-bottom:28px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+        <div style="max-width:560px;">
+          <span class="kicker" data-en="DAILY MOMENTUM · ZERO-VIDEO FOCUS" data-bn="দৈনিক অগ্রগতি · ভিডিও-মুক্ত মনোযোগ">
+            দৈনিক অগ্রগতি · ভিডিও-মুক্ত মনোযোগ
+          </span>
+          <h1 style="font-size:clamp(1.6rem, 3.6vw, 2.2rem); margin-bottom:8px;" id="student-greeting">
+            Rafiul Hasan · Class 9
+          </h1>
+          <p class="muted" style="margin-bottom:18px;"
+             data-en="Complete one 8-slide deck today (8 minutes, <35 KB) to keep your board readiness climbing."
+             data-bn="আজকের ১টি ৮-স্লাইড ডেক (৮ মিনিট, <৩৫ KB) শেষ করে তোমার বোর্ড প্রস্তুতি এগিয়ে নাও।"></p>
+          <a href="/slide-player.html?slug=class-9-physics-force-motion" class="btn btn-primary"
+             data-en="Resume Today's 8-Slide Deck →" data-bn="আজকের ৮-স্লাইড ডেক শুরু করো →">
+            আজকের ৮-স্লাইড ডেক শুরু করো →
+          </a>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="card" style="padding:14px 18px; min-width:130px; text-align:center;">
+            <div class="font-mono" style="font-size:1.5rem; font-weight:700; color:var(--accent);" id="stat-streak">7d</div>
+            <div class="muted" style="font-size:0.8rem;" data-en="Study Streak" data-bn="ধারাবাহিক দিন">ধারাবাহিক দিন</div>
+          </div>
+          <div class="card" style="padding:14px 18px; min-width:140px; text-align:center;">
+            <div class="font-mono" style="font-size:1.5rem; font-weight:700; color:var(--mastery);" id="stat-countdown">--d</div>
+            <div class="muted" style="font-size:0.8rem;" id="stat-exam-label">SSC 2027</div>
+          </div>
+          <div class="card" style="padding:14px 18px; min-width:130px; text-align:center;">
+            <div class="font-mono" style="font-size:1.5rem; font-weight:700;" id="stat-readiness">--%</div>
+            <div class="muted" style="font-size:0.8rem;" data-en="Board Ready" data-bn="বোর্ড প্রস্তুতি">বোর্ড প্রস্তুতি</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vertical Skill Path -->
+    <section>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <span class="kicker" data-en="VERTICAL SKILL PATH" data-bn="অধ্যায়ভিত্তিক দক্ষতার পথ">অধ্যায়ভিত্তিক দক্ষতার পথ</span>
+          <h2 style="margin-bottom:0;" data-en="Your NCTB Slide Decks" data-bn="তোমার এনসিটিবি স্লাইড ডেকসমূহ">তোমার এনসিটিবি স্লাইড ডেকসমূহ</h2>
+        </div>
+        <div class="chip-row" id="dash-grade-filter"></div>
+      </div>
+
+      <div class="skill-path" id="skill-path-list">
+        <p class="muted">Loading decks...</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="/index.html"><span>⌂</span><span data-en="Home" data-bn="হোম">হোম</span></a>
+    <a href="/dashboard.html" class="active"><span>◎</span><span data-en="Path" data-bn="পাঠ">পাঠ</span></a>
+    <a href="/slide-player.html?slug=class-9-physics-force-motion"><span>▶</span><span data-en="Slides" data-bn="স্লাইড">স্লাইড</span></a>
+    <a href="/parent.html"><span>◈</span><span data-en="Parent" data-bn="অভিভাবক">অভিভাবক</span></a>
+  </nav>
+
+  <script type="module">
+    import { fetchModules, fetchParentSummary, getLang, initGlobalChrome } from "/js/api.js";
+
+    initGlobalChrome();
+
+    let modules = [];
+    let masteredSlugs = new Set();
+    let gradeFilter = null;
+
+    function computeDaysUntil(isoDate) {
+      const target = new Date(isoDate);
+      const diff = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
+      return Math.max(0, diff);
+    }
+
+    function renderFilterChips() {
+      const lang = getLang();
+      const wrap = document.getElementById("dash-grade-filter");
+      const grades = [null, 8, 9, 10, 11];
+      wrap.innerHTML = grades
+        .map((g) => {
+          const label =
+            g === null
+              ? lang === "bn"
+                ? "সব"
+                : "All"
+              : lang === "bn"
+              ? `শ্রেণি ${g}`
+              : `Class ${g}`;
+          return `<button type="button" class="chip${gradeFilter === g ? " active" : ""}" data-g="${g ?? ""}">${label}</button>`;
+        })
+        .join("");
+
+      wrap.querySelectorAll("[data-g]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          gradeFilter = btn.dataset.g ? Number(btn.dataset.g) : null;
+          renderFilterChips();
+          renderSkillPath();
+        });
+      });
+    }
+
+    function renderSkillPath() {
+      const lang = getLang();
+      const list = document.getElementById("skill-path-list");
+      const items = gradeFilter ? modules.filter((m) => m.grade === gradeFilter) : modules;
+
+      list.innerHTML = items
+        .map((m, idx) => {
+          const isMastered = masteredSlugs.has(m.slug);
+          return `
+            <div class="skill-node">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <span class="badge badge-accent">${lang === "bn" ? `শ্রেণি ${m.grade}` : `Class ${m.grade}`} · ${lang === "bn" ? m.subject_bn : m.subject_en}</span>
+                  <span class="badge">${lang === "bn" ? `অধ্যায় ${m.chapter_no}` : `Ch. ${m.chapter_no}`}</span>
+                  ${
+                    isMastered
+                      ? `<span class="badge badge-mastery">${lang === "bn" ? "✓ আয়ত্তকৃত" : "✓ Board Ready"}</span>`
+                      : `<span class="badge">${m.board_weight_marks} ${lang === "bn" ? "নম্বর" : "Marks"}</span>`
+                  }
+                </div>
+                <h3 style="margin:0 0 4px 0;">${idx + 1}. ${lang === "bn" ? m.title_bn : m.title_en}</h3>
+                <p class="muted" style="margin:0; font-size:0.92rem;">${lang === "bn" ? m.subtitle_bn : m.subtitle_en}</p>
+              </div>
+              <a class="btn btn-sm ${isMastered ? "btn-ghost" : "btn-primary"}"
+                 href="/slide-player.html?slug=${encodeURIComponent(m.slug)}">
+                ${isMastered ? (lang === "bn" ? "রিভিশন" : "Review") : (lang === "bn" ? "শুরু করো →" : "Start →")}
+              </a>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function boot() {
+      const [modRes, summaryRes] = await Promise.all([
+        fetchModules(),
+        fetchParentSummary(1),
+      ]);
+      modules = modRes.data;
+      const summary = summaryRes.data;
+
+      document.getElementById("student-greeting").textContent = `${summary.student.name} · Class ${summary.student.grade}`;
+      document.getElementById("stat-streak").textContent = `${summary.student.streak_days}d`;
+      document.getElementById("stat-countdown").textContent = `${computeDaysUntil(summary.student.exam_date)}d`;
+      document.getElementById("stat-exam-label").textContent = summary.student.exam_name;
+      document.getElementById("stat-readiness").textContent = `${summary.board_readiness_percent}%`;
+
+      masteredSlugs = new Set(summary.mastered_topics.map((t) => t.slug));
+      renderFilterChips();
+      renderSkillPath();
+    }
+
+    window.addEventListener("nctb:langchange", () => {
+      renderFilterChips();
+      renderSkillPath();
+    });
+
+    boot();
+  </script>
+</body>
+</html>

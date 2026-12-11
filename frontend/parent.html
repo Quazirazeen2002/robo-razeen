@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parent ROI Dashboard | NCTB Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body class="has-bottom-nav">
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="/index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>NCTB Academy</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/index.html" data-en="Home" data-bn="হোম">হোম</a>
+        <a href="/dashboard.html" data-en="Student Path" data-bn="শিক্ষার্থী ড্যাশবোর্ড">শিক্ষার্থী ড্যাশবোর্ড</a>
+        <a href="/slide-player.html?slug=class-9-physics-force-motion" data-en="Slide Player" data-bn="স্লাইড প্লেয়ার">স্লাইড প্লেয়ার</a>
+        <a href="/parent.html" class="active" data-en="Parent ROI" data-bn="অভিভাবক রিপোর্ট">অভিভাবক রিপোর্ট</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="pill-toggle" data-lang-toggle>বাংলা ↔ EN</button>
+        <button type="button" class="pill-toggle" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:28px; padding-bottom:64px;">
+    <section style="margin-bottom:24px;">
+      <span class="kicker" data-en="PARENT ROI DASHBOARD · MEASURABLE BOARD READINESS" data-bn="অভিভাবক ড্যাশবোর্ড · বোর্ড প্রস্তুতির নির্ভরযোগ্য প্রমাণ">
+        অভিভাবক ড্যাশবোর্ড · বোর্ড প্রস্তুতির নির্ভরযোগ্য প্রমাণ
+      </span>
+      <h1 style="font-size:clamp(1.7rem, 3.8vw, 2.4rem); margin-bottom:8px;" id="parent-hero-title">
+        Loading Student Report...
+      </h1>
+      <p class="muted" style="margin:0;"
+         data-en="Clear, honest diagnostics showing exactly which NCTB board chapters are mastered and where 90-second drills are closing gaps."
+         data-bn="কোন এনসিটিবি অধ্যায়গুলো আয়ত্ত হয়েছে এবং কোথায় ৯০ সেকেন্ডের অনুশীলন দরকার তার স্বচ্ছ প্রতিবেদন।"></p>
+    </section>
+
+    <!-- Top KPI Row -->
+    <section class="grid-3" style="margin-bottom:24px;" id="parent-kpis"></section>
+
+    <!-- Topics Mastered vs Focus Needed + WhatsApp Summary -->
+    <section class="grid-2" style="margin-bottom:32px;">
+      <div class="card-paper">
+        <span class="kicker" data-en="CHAPTER MASTERY BREAKDOWN" data-bn="অধ্যায়ভিত্তিক দক্ষতা">অধ্যায়ভিত্তিক দক্ষতা</span>
+        <div id="topics-breakdown"></div>
+      </div>
+
+      <div class="whatsapp-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="kicker" style="color:var(--mastery); margin-bottom:0;" data-en="WEEKLY WHATSAPP SUMMARY" data-bn="সাপ্তাহিক হোয়াটসঅ্যাপ রিপোর্ট">
+            সাপ্তাহিক হোয়াটসঅ্যাপ রিপোর্ট
+          </span>
+          <span class="badge badge-mastery">WhatsApp Ready</span>
+        </div>
+        <pre class="whatsapp-pre" id="whatsapp-text">Loading...</pre>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-sm btn-mastery" id="copy-wa-btn"
+                  data-en="Copy Summary" data-bn="রিপোর্ট কপি করো">রিপোর্ট কপি করো</button>
+          <a id="open-wa-link" class="btn btn-sm" target="_blank" rel="noopener noreferrer"
+             data-en="Share via WhatsApp →" data-bn="হোয়াটসঅ্যাপে পাঠাও →">হোয়াটসঅ্যাপে পাঠাও →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscription & Bangladesh Payment (SSLCommerz / aamarPay) -->
+    <section class="card" id="upgrade">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <span class="kicker" data-en="LOCAL SUBSCRIPTION · BKASH / NAGAD / ROCKET" data-bn="সাবস্ক্রিপশন · বিকাশ / নগদ / রকেট">
+            সাবস্ক্রিপশন · বিকাশ / নগদ / রকেট
+          </span>
+          <h2 style="margin:0;" data-en="Manage Family Plan" data-bn="ফ্যামিলি প্ল্যান ব্যবস্থাপনা">ফ্যামিলি প্ল্যান ব্যবস্থাপনা</h2>
+        </div>
+        <span class="badge badge-mastery" id="sub-status-badge">Loading...</span>
+      </div>
+
+      <div class="grid-2" style="align-items:end;">
+        <div>
+          <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:6px;"
+                 data-en="Select Plan" data-bn="প্ল্যান নির্বাচন করো">প্ল্যান নির্বাচন করো</label>
+          <select id="plan-select" class="btn" style="width:100%; border-radius:var(--radius-md); text-align:left;">
+            <option value="monthly_199">Monthly — ৳199 / month</option>
+            <option value="yearly_999">Yearly Board Pass — ৳999 / year (Save 58%)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:6px;"
+                 data-en="Payment Method (SSLCommerz / aamarPay)" data-bn="পেমেন্ট মাধ্যম">পেমেন্ট মাধ্যম</label>
+          <select id="method-select" class="btn" style="width:100%; border-radius:var(--radius-md); text-align:left;">
+            <option value="bkash">bKash (বিকাশ)</option>
+            <option value="nagad">Nagad (নগদ)</option>
+            <option value="rocket">Rocket (রকেট)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; align-items:center;">
+        <button type="button" class="btn btn-primary" id="init-pay-btn"
+                data-en="Initialize Payment →" data-bn="পেমেন্ট শুরু করো →">পেমেন্ট শুরু করো →</button>
+        <button type="button" class="btn btn-mastery" id="confirm-ipn-btn" style="display:none;"
+                data-en="Simulate IPN Webhook Verification ✓" data-bn="IPN ভেরিফিকেশন নিশ্চিত করো ✓">
+          IPN ভেরিফিকেশন নিশ্চিত করো ✓
+        </button>
+      </div>
+      <p id="payment-feedback" class="muted" style="margin:12px 0 0 0; font-size:0.9rem;"></p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="/index.html"><span>⌂</span><span data-en="Home" data-bn="হোম">হোম</span></a>
+    <a href="/dashboard.html"><span>◎</span><span data-en="Path" data-bn="পাঠ">পাঠ</span></a>
+    <a href="/slide-player.html?slug=class-9-physics-force-motion"><span>▶</span><span data-en="Slides" data-bn="স্লাইড">স্লাইড</span></a>
+    <a href="/parent.html" class="active"><span>◈</span><span data-en="Parent" data-bn="অভিভাবক">অভিভাবক</span></a>
+  </nav>
+
+  <script type="module">
+    import {
+      confirmSandboxIPN,
+      fetchParentSummary,
+      getLang,
+      initGlobalChrome,
+      initPayment,
+    } from "/js/api.js";
+
+    initGlobalChrome();
+
+    let summaryData = null;
+    let pendingPayment = null;
+
+    function renderDashboard() {
+      if (!summaryData) return;
+      const lang = getLang();
+      const s = summaryData.student;
+
+      document.getElementById("parent-hero-title").textContent =
+        lang === "bn"
+          ? `${s.name} — শ্রেণি ${s.grade} (${s.exam_name})`
+          : `${s.name} — Class ${s.grade} (${s.exam_name})`;
+
+      document.getElementById("parent-kpis").innerHTML = `
+        <div class="card-paper">
+          <div class="muted" style="font-size:0.84rem;">${lang === "bn" ? "বোর্ড প্রস্তুতি" : "Board Readiness"}</div>
+          <div class="font-mono" style="font-size:2.1rem; font-weight:700; color:var(--mastery);">${summaryData.board_readiness_percent}%</div>
+          <div class="muted" style="font-size:0.82rem;">${summaryData.total_attempts} ${lang === "bn" ? "টি ডায়াগনস্টিক সম্পন্ন" : "diagnostics completed"}</div>
+        </div>
+        <div class="card-paper">
+          <div class="muted" style="font-size:0.84rem;">${lang === "bn" ? "আয়ত্তকৃত অধ্যায়" : "Topics Mastered"}</div>
+          <div class="font-mono" style="font-size:2.1rem; font-weight:700; color:var(--accent);">${summaryData.topics_mastered_count}</div>
+          <div class="muted" style="font-size:0.82rem;">${summaryData.topics_in_progress_count} ${lang === "bn" ? "টি অধ্যায় অনুশীলনাধীন" : "in 90s drill focus"}</div>
+        </div>
+        <div class="card-paper">
+          <div class="muted" style="font-size:0.84rem;">${lang === "bn" ? "প্রধান মনোযোগের ক্ষেত্র" : "Top Focus Area"}</div>
+          <div style="font-size:1.05rem; font-weight:700; margin:8px 0 4px 0;">
+            ${lang === "bn" ? summaryData.error_profile.label_bn : summaryData.error_profile.label_en}
+          </div>
+          <div class="muted font-mono" style="font-size:0.8rem;">
+            Unit: ${summaryData.error_profile.unit} · Concept: ${summaryData.error_profile.concept} · Formula: ${summaryData.error_profile.formula}
+          </div>
+        </div>
+      `;
+
+      const masteredHtml = summaryData.mastered_topics
+        .map(
+          (t) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-hairline);">
+            <div>
+              <div style="font-weight:600;">${lang === "bn" ? t.title_bn : t.title_en}</div>
+              <div class="muted" style="font-size:0.82rem;">${lang === "bn" ? t.subject_bn : t.subject_en} · ${t.board_weight_marks} marks</div>
+            </div>
+            <span class="badge badge-mastery">${t.score_percent}%</span>
+          </div>`
+        )
+        .join("");
+
+      const focusHtml = summaryData.focus_topics
+        .map(
+          (t) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-hairline);">
+            <div>
+              <div style="font-weight:600;">${lang === "bn" ? t.title_bn : t.title_en}</div>
+              <div class="muted" style="font-size:0.82rem;">${lang === "bn" ? "দুর্বলতা:" : "Focus:"} ${t.primary_weakness.toUpperCase()}</div>
+            </div>
+            <span class="badge badge-accent">${t.score_percent}%</span>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("topics-breakdown").innerHTML = `
+        <h3 style="font-size:1.05rem; margin:8px 0 4px 0; color:var(--mastery);">${lang === "bn" ? "✓ বোর্ড প্রস্তুত" : "✓ Board Ready"}</h3>
+        ${masteredHtml || `<p class="muted" style="font-size:0.88rem;">—</p>`}
+        <h3 style="font-size:1.05rem; margin:16px 0 4px 0; color:var(--accent);">${lang === "bn" ? "⚡ ৯০ সেকেন্ড অনুশীলন প্রয়োজন" : "⚡ Needs 90s Drill"}</h3>
+        ${focusHtml || `<p class="muted" style="font-size:0.88rem;">—</p>`}
+      `;
+
+      const waText = lang === "bn" ? summaryData.whatsapp_summary.bn : summaryData.whatsapp_summary.en;
+      document.getElementById("whatsapp-text").textContent = waText;
+      document.getElementById("open-wa-link").href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+      const sub = summaryData.subscription;
+      document.getElementById("sub-status-badge").textContent = `${sub.status.toUpperCase()} · ${sub.plan_code} (${sub.payment_method.toUpperCase()})`;
+    }
+
+    document.getElementById("copy-wa-btn").addEventListener("click", async () => {
+      const text = document.getElementById("whatsapp-text").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copy-wa-btn").textContent = getLang() === "bn" ? "কপি হয়েছে ✓" : "Copied ✓";
+      } catch {
+        alert("Copy not supported in this browser context.");
+      }
+    });
+
+    document.getElementById("init-pay-btn").addEventListener("click", async () => {
+      const plan_code = document.getElementById("plan-select").value;
+      const payment_method = document.getElementById("method-select").value;
+      const feedback = document.getElementById("payment-feedback");
+      feedback.textContent = "Initializing gateway...";
+
+      try {
+        const res = await initPayment({
+          user_id: 1,
+          plan_code,
+          gateway: "sslcommerz",
+          payment_method,
+          customer_phone: "01819887766",
+        });
+        pendingPayment = res;
+        feedback.textContent = `${getLang() === "bn" ? res.message_bn : res.message_en} (Tran ID: ${res.tran_id})`;
+        document.getElementById("confirm-ipn-btn").style.display = "inline-flex";
+      } catch (err) {
+        feedback.textContent = err.message;
+      }
+    });
+
+    document.getElementById("confirm-ipn-btn").addEventListener("click", async () => {
+      if (!pendingPayment) return;
+      const feedback = document.getElementById("payment-feedback");
+      try {
+        const res = await confirmSandboxIPN({
+          tran_id: pendingPayment.tran_id,
+          val_id: "VAL-SANDBOX-9988",
+          status: "VALID",
+          amount: pendingPayment.amount_bdt,
+        });
+        feedback.textContent = `✓ IPN Verified! Subscription ${res.plan_code} is now ${res.status.toUpperCase()}.`;
+        document.getElementById("confirm-ipn-btn").style.display = "none";
+        await loadSummary();
+      } catch (err) {
+        feedback.textContent = err.message;
+      }
+    });
+
+    async function loadSummary() {
+      const { data } = await fetchParentSummary(1);
+      summaryData = data;
+      renderDashboard();
+    }
+
+    window.addEventListener("nctb:langchange", renderDashboard);
+    loadSummary();
+  </script>
+</body>
+</html>
