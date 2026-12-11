@@ -53,8 +53,8 @@ export function getPlanDurationMs(planType: SubscriptionPlanType): number {
 
 export function getPlanLabel(planType: SubscriptionPlanType): string {
   return planType === "yearly"
-    ? "বার্ষিক প্যাক (৳১,৮০০ / ১ বছর)"
-    : "মাসিক প্যাক (৳২৫০ / ১ মাস)";
+    ? "বার্ষিক প্যাক (৳২,৪৯৯ / ১ বছর)"
+    : "মাসিক প্যাক (৳৩৫০ / ১ মাস)";
 }
 
 export function computeRemainingTime(

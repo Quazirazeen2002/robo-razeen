@@ -419,7 +419,7 @@ export function CurriculumTreeMap({
                       className="ymh-btn-lime w-full"
                     >
                       <Lock className="h-4 w-4" />
-                      <span>মাসিক ৳২৫০ বা বার্ষিক ৳১,৮০০ প্যাকে ভর্তি হয়ে আনলক করুন</span>
+                      <span>মাসিক ৳৩৫০ বা বার্ষিক ৳২,৪৯৯ প্যাকে ভর্তি হয়ে আনলক করুন</span>
                     </button>
                   )}
                 </div>

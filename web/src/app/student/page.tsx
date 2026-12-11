@@ -173,7 +173,7 @@ export default function StudentDashboardPage() {
             আপনার সাবস্ক্রিপশনের মেয়াদ শেষ হয়েছে
           </h1>
           <p className="mt-2 text-sm text-[#EEF5FF]/80">
-            সময় শেষ হওয়ায় আপনার অ্যাক্সেস স্বয়ংক্রিয়ভাবে বন্ধ হয়ে গেছে। পুনরায় চালু করতে মাসিক (৳২৫০) বা বার্ষিক (৳১,৮০০) প্যাক নবায়ন করুন।
+            সময় শেষ হওয়ায় আপনার অ্যাক্সেস স্বয়ংক্রিয়ভাবে বন্ধ হয়ে গেছে। পুনরায় চালু করতে মাসিক (৳৩৫০) বা বার্ষিক (৳২,৪৯৯) প্যাক নবায়ন করুন।
           </p>
           <div className="mt-6 flex flex-col gap-2.5">
             <button type="button" onClick={() => setRenewOpen(true)} className="ymh-btn-lime w-full">

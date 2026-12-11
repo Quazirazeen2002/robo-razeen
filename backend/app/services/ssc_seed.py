@@ -41,8 +41,8 @@ SSC_MATH_CHAPTERS: List[Tuple[int, str, int, List[str]]] = [
             "ঘনের সূত্র (a+b)³",
             "মান নির্ণয়ের কৌশল",
             "মিডল টার্ম উৎপাদক",
-            "ভাগশেষ উপপাদ্য",
-            "বাস্তব সমস্যা",
+            "ভাগ না করেই ভাগশেষ",
+            "বীজগণিত কোথায় লাগে?",
             "যশোর বোর্ড ২০২৬ সৃজনশীল ১",
         ],
     ),
@@ -268,7 +268,7 @@ def seed_ssc_math_course(session: Session) -> None:
             id="ssc-general-math",
             title="SSC সাধারণ গণিত",
             curriculum_year=2026,
-            price_bdt=1800,
+            price_bdt=2499,
         )
         session.add(course)
         session.commit()
@@ -304,6 +304,8 @@ def seed_ssc_math_course(session: Session) -> None:
                 "ssc-math-c03-l02": "https://www.youtube.com/watch?v=IglLdi0gxQs",
                 "ssc-math-c03-l03": "https://www.youtube.com/watch?v=4mS9kqLLwIg",
                 "ssc-math-c03-l04": "https://www.youtube.com/watch?v=usSerMLy-_E",
+                "ssc-math-c03-l05": "https://www.youtube.com/watch?v=pvXBF3Lz5h4",
+                "ssc-math-c03-l06": "https://www.youtube.com/watch?v=_m9vPB5F5Bw",
                 "ssc-math-c03-l07": "https://www.youtube.com/watch?v=HDHmPOwoYYE",
             }
             demo_video_url = youtube_demo_map.get(lesson_id)

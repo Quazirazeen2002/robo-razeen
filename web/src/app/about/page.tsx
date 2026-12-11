@@ -30,7 +30,7 @@ import { UpgradeModal } from "@/components/UpgradeModal";
 
 const MARQUEE_ITEMS = [
   "মূল যুক্তি বুঝে গণিত শেখা",
-  "মাসিক ৳২৫০ · বার্ষিক ৳১,৮০০",
+  "মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯",
   "যতবার খুশি রিভিশনের সুবিধা",
   "নবম ও দশম শ্রেণির NCTB পাঠ্যক্রম",
   "বিজ্ঞাপনমুক্ত মনোযোগ-বান্ধব পরিবেশ",
@@ -41,7 +41,7 @@ const COMPARISON_ROWS = [
   {
     feature: "বার্ষিক খরচ",
     tutor: "৳৩৬,০০০ – ৳৭২,০০০+ (মাসে ৳৩,০০০–৳৬,০০০)",
-    robo: "মাসিক ৳২৫০/মাস অথবা বার্ষিক ৳১,৮০০/বছর (মাসে মাত্র ৳১৫০)",
+    robo: "মাসিক ৳৩৫০/মাস অথবা বার্ষিক ৳২,৪৯৯/বছর (মাসে মাত্র ৳২০৮)",
     highlight: true,
   },
   {
@@ -208,7 +208,7 @@ export default function AboutPage() {
   const spineScaleY = useSpring(timelineScroll, { stiffness: 120, damping: 24 });
 
   const yearlyTutorCost = monthlyTutorFee * 12;
-  const roboYearlyCost = 1800;
+  const roboYearlyCost = 2499;
   const annualSavings = Math.max(0, yearlyTutorCost - roboYearlyCost);
   const savingsPercent = Math.round((annualSavings / yearlyTutorCost) * 100);
 
@@ -285,7 +285,7 @@ export default function AboutPage() {
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white transition-all hover:bg-white/20"
                 >
                   <MessageCircle className="h-4 w-4 text-[#CBF36A]" />
-                  <span>ভর্তি হোন · ৳২৫০/মাস</span>
+                  <span>ভর্তি হোন · ৳৩৫০/মাস</span>
                 </button>
               </motion.div>
             </div>
@@ -386,7 +386,7 @@ export default function AboutPage() {
                   <div>
                     <div className="mb-1 flex justify-between text-xs font-bold text-[#CBF36A]">
                       <span>Robo Razeen (১২ মাস)</span>
-                      <span>৳১,৮০০</span>
+                      <span>৳২,৪৯৯</span>
                     </div>
                     <div className="h-3 w-full overflow-hidden rounded-full bg-white/15">
                       <motion.div
@@ -428,7 +428,7 @@ export default function AboutPage() {
                   className="ymh-btn-primary mt-5 w-full"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>৳১,৮০০-এ ১ বছরের অ্যাক্সেস নিন</span>
+                  <span>৳২,৪৯৯-এ ১ বছরের অ্যাক্সেস নিন</span>
                 </button>
               </div>
             </div>
@@ -618,7 +618,7 @@ export default function AboutPage() {
           <div className="flex flex-col items-start justify-between gap-6 rounded-[30px] bg-[#000B7F] p-8 text-white sm:flex-row sm:items-center sm:p-12">
             <div>
               <span className="font-mono-code text-xs font-semibold text-[#CBF36A]">
-                মাসিক ৳২৫০ · বার্ষিক ৳১,৮০০
+                মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯
               </span>
               <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
                 আজই অধ্যায় ৩ ফ্রি দেখে সিদ্ধান্ত নিন

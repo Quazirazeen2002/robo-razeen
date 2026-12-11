@@ -489,8 +489,8 @@ export default function AdminStudioPage() {
                   onChange={(e) => setNewPlanType(e.target.value as SubscriptionPlanType)}
                   className="rounded-2xl border border-[#C2CDFF] bg-[#FBFBFA] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#0096FF] sm:col-span-3"
                 >
-                  <option value="monthly">মাসিক · ৳২৫০ (৩০ দিন)</option>
-                  <option value="yearly">বার্ষিক · ৳১,৮০০ (৩৬৫ দিন)</option>
+                  <option value="monthly">মাসিক · ৳৩৫০ (৩০ দিন)</option>
+                  <option value="yearly">বার্ষিক · ৳২,৪৯৯ (৩৬৫ দিন)</option>
                 </select>
                 <button type="submit" className="ymh-btn-primary sm:col-span-12 lg:col-span-12">
                   যুক্ত ও অ্যাক্সেস ON

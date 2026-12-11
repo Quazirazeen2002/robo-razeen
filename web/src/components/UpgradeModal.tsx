@@ -20,15 +20,15 @@ const PLAN_DETAILS: Record<
 > = {
   monthly: {
     label: "মাসিক প্যাক",
-    price: "৳২৫০",
+    price: "৳৩৫০",
     sub: "/ ১ মাস",
     durationNote: "৩০ দিন স্বয়ংক্রিয় মেয়াদ",
   },
   yearly: {
     label: "বার্ষিক প্যাক",
-    price: "৳১,৮০০",
+    price: "৳২,৪৯৯",
     sub: "/ ১ বছর",
-    durationNote: "৩৬৫ দিন · মাসে মাত্র ৳১৫০",
+    durationNote: "৩৬৫ দিন · মাসে মাত্র ৳২০৮",
     badge: "সেরা মান · ৪০% সাশ্রয়",
   },
 };
@@ -143,7 +143,7 @@ export function UpgradeModal({
 
             <span className="ymh-eyebrow">
               <span className="h-2.5 w-2.5 rounded-full bg-[#CBF36A] ring-2 ring-[#000B7F]/15" />
-              <span>মাসিক ৳২৫০ · বার্ষিক ৳১,৮০০</span>
+              <span>মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯</span>
             </span>
 
             <h3 className="mt-2 pr-10 text-2xl font-bold tracking-tight text-[#000B7F]">

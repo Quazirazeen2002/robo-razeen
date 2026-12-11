@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, MessageCircle, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, Play, Sparkles } from "lucide-react";
 import { CurriculumTreeMap } from "@/components/CurriculumTreeMap";
 import {
   EASE_PREMIUM,
@@ -38,6 +38,16 @@ const DEMO_TABS = [
     id: "ssc-math-c03-l04",
     label: "মিডল টার্ম",
     src: "https://www.youtube.com/watch?v=usSerMLy-_E",
+  },
+  {
+    id: "ssc-math-c03-l05",
+    label: "ভাগ না করেই ভাগশেষ",
+    src: "https://www.youtube.com/watch?v=pvXBF3Lz5h4",
+  },
+  {
+    id: "ssc-math-c03-l06",
+    label: "বীজগণিত কোথায় লাগে?",
+    src: "https://www.youtube.com/watch?v=_m9vPB5F5Bw",
   },
   {
     id: "ssc-math-c03-l07",
@@ -100,7 +110,7 @@ const FLIP_CARDS = [
     eyebrow: "অভিভাবকদের জন্য",
     frontTitle: "সন্তানের জন্য নিরাপদ ও সুশৃঙ্খল গণিত শিক্ষা",
     backText:
-      "অধ্যায় ৩ ফ্রি দেখে মান যাচাই করুন—তারপর মাসিক ৳২৫০ বা বার্ষিক ৳১,৮০০ প্যাকে সহজেই ভর্তি হোন।",
+      "অধ্যায় ৩ ফ্রি দেখে মান যাচাই করুন—তারপর মাসিক ৳৩৫০ বা বার্ষিক ৳২,৪৯৯ প্যাকে সহজেই ভর্তি হোন।",
     cta: "WhatsApp-এ ভর্তি হোন",
     action: "enroll" as const,
   },
@@ -195,7 +205,7 @@ export default function LandingPage() {
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#C2CDFF]" />
               <span className="rounded-full bg-[#FFF0D9] px-3.5 py-1 text-[#000B7F]">
-                মাসিক ৳২৫০ · বার্ষিক ৳১,৮০০
+                মাসিক ৳৩৫০ · বার্ষিক ৳২,৪৯৯
               </span>
             </motion.div>
 
@@ -249,7 +259,7 @@ export default function LandingPage() {
                 className="ymh-btn-outline"
               >
                 <MessageCircle className="h-4 w-4 text-[#0096FF]" />
-                <span>ভর্তি হোন · ৳২৫০/মাস</span>
+                <span>ভর্তি হোন · ৳৩৫০/মাস</span>
               </button>
             </motion.div>
           </div>
@@ -513,47 +523,178 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 7. MONTHLY & YEARLY WHATSAPP ENROLLMENT BANNER */}
-        <section className="px-6 pb-16 lg:px-10">
-          <RevealBlock className="mx-auto max-w-6xl">
-            <div className="rounded-[30px] bg-[#EDF0FD] p-8 sm:p-12">
-              <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-                <div className="max-w-xl">
-                  <span className="ymh-eyebrow">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#CBF36A]" />
-                    <span>মাসিক ৳২৫০ · বার্ষিক ৳১,৮০০</span>
-                  </span>
-                  <h2 className="mt-2 text-2xl font-bold text-[#000B7F] sm:text-3xl">
-                    অধ্যায় ৩ ফ্রি দেখুন, তারপর পছন্দের প্যাকে ভর্তি হোন
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#6B6889]">
-                    মাসিক <strong>৳২৫০/মাস</strong> অথবা বার্ষিক <strong>৳১,৮০০/বছর</strong> (৪০% সাশ্রয়)। ভর্তি, পেমেন্ট কিংবা পড়াশোনার যেকোনো সাজেশনের জন্য সরাসরি <strong>01797725697</strong> নম্বরে WhatsApp করুন।
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-3">
+        {/* 7. BIG EDITORIAL PRICING CARDS — Monthly ৳350 & Yearly ৳2,499 */}
+        <section id="pricing" className="px-6 pb-24 pt-4 lg:px-10">
+          <div className="mx-auto max-w-6xl">
+            <RevealBlock className="text-center">
+              <span className="ymh-eyebrow justify-center">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#CBF36A]" />
+                <span>স্বচ্ছ ও সাশ্রয়ী সাবস্ক্রিপশন</span>
+              </span>
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-5xl">
+                হোম টিউটরের চেয়ে ৯০%+ কম খরচে পূর্ণাঙ্গ প্রস্তুতি
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6B6889] sm:text-base">
+                অধ্যায় ৩ সবার জন্য সম্পূর্ণ ফ্রি। এরপর নিজের প্রয়োজনমতো মাসিক অথবা বার্ষিক প্যাক বেছে নিন—প্রতিটি প্যাকে রয়েছে স্বয়ংক্রিয় সাবস্ক্রিপশন টাইমার।
+              </p>
+            </RevealBlock>
+
+            <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {/* BIG CARD 1: MONTHLY PACK (৳350 / month) */}
+              <RevealBlock delay={0.05}>
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.25, ease: EASE_PREMIUM }}
+                  className="flex h-full flex-col justify-between rounded-[32px] border border-[#C2CDFF] bg-[#EEF5FF] p-8 sm:p-11"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#0047BB]">
+                        মাসিক প্যাক
+                      </span>
+                      <span className="font-mono-code text-xs font-semibold text-[#6B6889]">
+                        ৩০ দিন মেয়াদ
+                      </span>
+                    </div>
+
+                    <div className="mt-7 flex items-baseline gap-2">
+                      <span className="text-5xl font-bold tracking-[-0.03em] text-[#000B7F] sm:text-6xl">
+                        ৳৩৫০
+                      </span>
+                      <span className="text-base font-semibold text-[#6B6889]">/ মাস</span>
+                    </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#6B6889]">
+                      যারা মাসভিত্তিকভাবে পুরো কোর্স পরীক্ষা করে দেখতে চান তাদের জন্য সবচেয়ে সহজ শুরু।
+                    </p>
+
+                    <div className="my-7 h-[1px] w-full bg-[#C2CDFF]/80" />
+
+                    <ul className="space-y-3.5 text-sm font-medium text-[#000B7F]">
+                      {[
+                        "নবম ও দশম শ্রেণির সকল প্রকাশিত অধ্যায়ে পূর্ণ অ্যাক্সেস",
+                        "যতবার খুশি রিওয়াইন্ড করে কঠিন অঙ্ক দেখার সুবিধা",
+                        "ব্যক্তিগত স্টুডেন্ট ড্যাশবোর্ড ও ফোকাস স্টাডি টাইমার",
+                        "ড্যাশবোর্ডে ৩০ দিনের স্বয়ংক্রিয় কাউন্টডাউন ট্র্যাকার",
+                        "সরাসরি WhatsApp-এ পড়াশোনা ও সাজেশন সহায়তা",
+                      ].map((feat) => (
+                        <li key={feat} className="flex items-start gap-3">
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0096FF] text-white">
+                            <Check className="h-3 w-3" />
+                          </span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
                   <button
                     type="button"
                     onClick={() => {
                       setEnrollReason("pricing");
                       setEnrollOpen(true);
                     }}
-                    className="ymh-btn-primary shrink-0"
+                    className="ymh-btn-primary mt-9 w-full py-3.5 text-base"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>WhatsApp-এ ভর্তি হোন</span>
+                    <span>মাসিক প্যাক নিন (৳৩৫০)</span>
                   </button>
-                  <a
-                    href="https://wa.me/8801797725697?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Robo%20Razeen%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%B6%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%93%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ymh-btn-outline shrink-0"
+                </motion.div>
+              </RevealBlock>
+
+              {/* BIG CARD 2: YEARLY PACK (৳2,499 / year — BEST VALUE) */}
+              <RevealBlock delay={0.12}>
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.25, ease: EASE_PREMIUM }}
+                  className="relative flex h-full flex-col justify-between overflow-hidden rounded-[32px] bg-[#000B7F] p-8 text-[#EEF5FF] shadow-[0_24px_60px_rgba(0,11,127,0.22)] sm:p-11"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#0096FF]/30 blur-2xl"
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CBF36A] px-4 py-1.5 text-xs font-bold text-[#000B7F]">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>বার্ষিক প্যাক · সেরা মান</span>
+                      </span>
+                      <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-[#CBF36A]">
+                        ৪০% সাশ্রয় (৳১,৭০১ বাঁচান)
+                      </span>
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap items-baseline gap-3">
+                      <span className="text-5xl font-bold tracking-[-0.03em] text-white sm:text-6xl">
+                        ৳২,৪৯৯
+                      </span>
+                      <span className="text-base font-semibold text-[#EEF5FF]/75">/ ১ বছর</span>
+                      <span className="text-sm font-medium text-[#EEF5FF]/45 line-through">
+                        ৳৪,২০০
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#CBF36A]">
+                      মাসে গড়ে মাত্র ৳২০৮ — বাসার হোম টিউটরের ১ মাসের ফি-এর চেয়েও কম খরচে পুরো ১ বছর!
+                    </p>
+
+                    <div className="my-7 h-[1px] w-full bg-white/15" />
+
+                    <ul className="space-y-3.5 text-sm font-medium text-[#EEF5FF]">
+                      {[
+                        "পুরো ৩৬৫ দিন নবম-দশম শ্রেণির সকল প্রকাশিত অধ্যায় ও আপডেট",
+                        "ভবিষ্যতে যুক্ত হওয়া সব নতুন ভিডিও অটোমেটিক ফ্রি অ্যাক্সেস",
+                        "পরীক্ষার আগের রাত পর্যন্ত ২৪/৭ আনলিমিটেড রিভিশন",
+                        "অগ্রাধিকার ভিত্তিতে সরাসরি WhatsApp-এ পড়াশোনা ও সাজেশন সহায়তা",
+                        "মাসে মাসে নবায়নের ঝামেলা নেই — নিশ্চিন্তে সারা বছর পড়াশোনা",
+                      ].map((feat) => (
+                        <li key={feat} className="flex items-start gap-3">
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#CBF36A] text-[#000B7F]">
+                            <Check className="h-3 w-3" />
+                          </span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEnrollReason("pricing");
+                      setEnrollOpen(true);
+                    }}
+                    className="ymh-btn-lime relative z-10 mt-9 w-full py-3.5 text-base"
                   >
-                    <span>পড়াশোনার সাজেশন নিন</span>
-                  </a>
-                </div>
-              </div>
+                    <MessageCircle className="h-4 w-4 text-[#2F6855]" />
+                    <span>বার্ষিক প্যাক নিন (৳২,৪৯৯ / ১ বছর)</span>
+                  </button>
+                </motion.div>
+              </RevealBlock>
             </div>
-          </RevealBlock>
+
+            {/* Direct Educational & Study Guidance WhatsApp Strip */}
+            <RevealBlock delay={0.16} className="mt-6">
+              <div className="flex flex-col items-start justify-between gap-4 rounded-[24px] border border-[#C2CDFF] bg-white px-7 py-5 sm:flex-row sm:items-center">
+                <div>
+                  <div className="text-sm font-bold text-[#000B7F]">
+                    ভর্তির আগে পড়াশোনা বা কোর্স নিয়ে কোনো প্রশ্ন আছে?
+                  </div>
+                  <p className="mt-0.5 text-xs text-[#6B6889]">
+                    পেমেন্ট ছাড়াও পড়াশোনার যেকোনো সাজেশন বা পরামর্শের জন্য সরাসরি WhatsApp (<strong>01797725697</strong>)-এ কথা বলুন।
+                  </p>
+                </div>
+                <a
+                  href="https://wa.me/8801797725697?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Robo%20Razeen%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AA%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%B6%E0%A7%8B%E0%A6%A8%E0%A6%BE%20%E0%A6%93%20%E0%A6%B8%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ymh-btn-outline shrink-0 text-xs"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#0096FF]" />
+                  <span>WhatsApp-এ সাজেশন নিন</span>
+                </a>
+              </div>
+            </RevealBlock>
+          </div>
         </section>
       </main>
 
