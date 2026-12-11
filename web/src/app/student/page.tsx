@@ -24,6 +24,7 @@ import {
 import { ChapterArtwork } from "@/components/ChapterArtwork";
 import { CurriculumTreeMap } from "@/components/CurriculumTreeMap";
 import { EASE_PREMIUM, ScrollProgressBar } from "@/components/MotionPrimitives";
+import { RadialSkillWheel } from "@/components/RadialSkillWheel";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import { DEFAULT_SSC_CHAPTERS } from "@/lib/ssc-curriculum";
 import {
@@ -51,7 +52,7 @@ export default function StudentDashboardPage() {
 
   const [chapters, setChapters] = useState<Chapter[]>(DEFAULT_SSC_CHAPTERS);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
-  const [viewMode, setViewMode] = useState<"tree" | "path">("tree");
+  const [viewMode, setViewMode] = useState<"wheel" | "tree" | "path">("wheel");
   const [searchQuery, setSearchQuery] = useState("");
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [subExpired, setSubExpired] = useState(false);
@@ -494,33 +495,55 @@ export default function StudentDashboardPage() {
             <div className="inline-flex rounded-full border border-white/20 bg-[#000B7F]/70 p-1">
               <button
                 type="button"
+                onClick={() => setViewMode("wheel")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
+                  viewMode === "wheel"
+                    ? "bg-[#CBF36A] text-[#000B7F]"
+                    : "text-[#EEF5FF]/80 hover:text-white"
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>হুইল</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setViewMode("tree")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
                   viewMode === "tree"
                     ? "bg-[#CBF36A] text-[#000B7F]"
                     : "text-[#EEF5FF]/80 hover:text-white"
                 }`}
               >
                 <GitBranch className="h-3.5 w-3.5" />
-                <span>শাখা মানচিত্র</span>
+                <span>শাখা</span>
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("path")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
                   viewMode === "path"
                     ? "bg-[#CBF36A] text-[#000B7F]"
                     : "text-[#EEF5FF]/80 hover:text-white"
                 }`}
               >
                 <Compass className="h-3.5 w-3.5" />
-                <span>অগ্রগতি পথ</span>
+                <span>কার্ড</span>
               </button>
             </div>
           </div>
 
           <AnimatePresence mode="wait">
-            {viewMode === "tree" ? (
+            {viewMode === "wheel" ? (
+              <motion.div
+                key="wheel"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <RadialSkillWheel chapters={chapters} completedIds={completedIds} />
+              </motion.div>
+            ) : viewMode === "tree" ? (
               <motion.div
                 key="tree"
                 initial={{ opacity: 0, y: 10 }}
