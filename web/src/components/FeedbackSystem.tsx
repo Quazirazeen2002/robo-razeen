@@ -194,7 +194,7 @@ function FeedbackFormBody({
 /** Google-Form-Style Clean Feedback Section on the Landing Page */
 export function LandingFeedbackSection() {
   return (
-    <section id="feedback" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <section id="feedback" className="mx-auto max-w-4xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16">
       <div className="overflow-hidden rounded-[28px] border border-[#C2CDFF] bg-white shadow-sm">
         {/* Google-Form-inspired accent top bar */}
         <div className="h-2.5 w-full bg-gradient-to-r from-[#000B7F] via-[#0047BB] to-[#CBF36A]" />

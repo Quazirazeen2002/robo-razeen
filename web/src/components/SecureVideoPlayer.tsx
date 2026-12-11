@@ -105,6 +105,7 @@ export function SecureVideoPlayer({
   }, [onTimeUpdateSec, onEnded]);
 
   const [playing, setPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(100);
   const [rate, setRate] = useState(1);
@@ -126,6 +127,7 @@ export function SecureVideoPlayer({
   // Reset state on source change
   useEffect(() => {
     setPlaying(false);
+    setHasStarted(false);
     setCurrentSec(0);
     setDurationSec(0);
     setRate(1);
@@ -178,6 +180,7 @@ export function SecureVideoPlayer({
           onStateChange: (e: { data: number }) => {
             if (e.data === 1) {
               setPlaying(true);
+              setHasStarted(true);
               showControlsTemporarily();
             } else if (e.data === 2) {
               setPlaying(false);
@@ -272,11 +275,13 @@ export function SecureVideoPlayer({
         } else {
           ytPlayerRef.current.playVideo();
           setPlaying(true);
+          setHasStarted(true);
         }
       } else {
         // Queue instant play as soon as IFrame finishes initializing
         pendingPlayRef.current = true;
         setPlaying(true);
+        setHasStarted(true);
       }
       return;
     }
@@ -451,6 +456,21 @@ export function SecureVideoPlayer({
           }}
           className="h-full w-full cursor-pointer bg-black object-contain"
         />
+      )}
+
+      {/* Clean Poster Mask before 1st Play (Hides YouTube's red button & "Watch on YouTube" chrome) */}
+      {ytId && !hasStarted && (
+        <div
+          onClick={togglePlay}
+          className="absolute inset-0 z-15 cursor-pointer bg-[#000B7F]"
+        >
+          <img
+            src={`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`}
+            alt={title}
+            className="h-full w-full object-cover opacity-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#000B7F]/80 via-[#000B7F]/20 to-transparent" />
+        </div>
       )}
 
       {/* Transparent Interaction Shield for YouTube (1-Click Play/Pause + Blocks YouTube logo/share/right-click) */}

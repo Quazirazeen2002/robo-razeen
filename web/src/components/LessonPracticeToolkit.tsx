@@ -139,25 +139,25 @@ export function LessonPracticeToolkit({
                 <button
                   type="button"
                   onClick={() => setActiveTab("cq")}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
                     activeTab === "cq"
                       ? "bg-[#000B7F] text-[#CBF36A]"
                       : "text-[#000B7F]/70 hover:text-[#000B7F]"
                   }`}
                 >
-                  <Layers className="h-3.5 w-3.5" />
+                  <Layers className="h-3.5 w-3.5 shrink-0" />
                   <span>সৃজনশীল (CQ)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("mcq")}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
                     activeTab === "mcq"
                       ? "bg-[#000B7F] text-[#CBF36A]"
                       : "text-[#000B7F]/70 hover:text-[#000B7F]"
                   }`}
                 >
-                  <ListChecks className="h-3.5 w-3.5" />
+                  <ListChecks className="h-3.5 w-3.5 shrink-0" />
                   <span>১০টি MCQ</span>
                 </button>
               </>
@@ -165,13 +165,13 @@ export function LessonPracticeToolkit({
             <button
               type="button"
               onClick={() => setActiveTab("sheet")}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
+              className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
                 activeTab === "sheet"
                   ? "bg-[#000B7F] text-[#CBF36A]"
                   : "text-[#000B7F]/70 hover:text-[#000B7F]"
               }`}
             >
-              <BookOpen className="h-3.5 w-3.5" />
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
               <span>চিট-শিট</span>
             </button>
             {isChapter3 && (
@@ -179,25 +179,25 @@ export function LessonPracticeToolkit({
                 <button
                   type="button"
                   onClick={() => setActiveTab("trap")}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
                     activeTab === "trap"
                       ? "bg-[#000B7F] text-[#CBF36A]"
                       : "text-[#000B7F]/70 hover:text-[#000B7F]"
                   }`}
                 >
-                  <ShieldAlert className="h-3.5 w-3.5" />
+                  <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
                   <span>বোর্ডের ফাঁদ</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("lab")}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-bold transition-all sm:flex-none sm:px-3.5 ${
                     activeTab === "lab"
                       ? "bg-[#000B7F] text-[#CBF36A]"
                       : "text-[#000B7F]/70 hover:text-[#000B7F]"
                   }`}
                 >
-                  <Sliders className="h-3.5 w-3.5" />
+                  <Sliders className="h-3.5 w-3.5 shrink-0" />
                   <span>ভিজ্যুয়াল ল্যাব</span>
                 </button>
               </>
