@@ -533,7 +533,7 @@ export default function LandingPage() {
                 <span>স্বচ্ছ ও সাশ্রয়ী সাবস্ক্রিপশন</span>
               </span>
               <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-5xl">
-                হোম টিউটরের চেয়ে ৯০%+ কম খরচে পূর্ণাঙ্গ প্রস্তুতি
+                সহজ ও সাশ্রয়ী খরচে পূর্ণাঙ্গ গণিত প্রস্তুতি
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6B6889] sm:text-base">
                 অধ্যায় ৩ সবার জন্য সম্পূর্ণ ফ্রি। এরপর নিজের প্রয়োজনমতো মাসিক অথবা বার্ষিক প্যাক বেছে নিন—প্রতিটি প্যাকে রয়েছে স্বয়ংক্রিয় সাবস্ক্রিপশন টাইমার।
@@ -635,7 +635,7 @@ export default function LandingPage() {
                       </span>
                     </div>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#CBF36A]">
-                      মাসে গড়ে মাত্র ৳২০৮ — বাসার হোম টিউটরের ১ মাসের ফি-এর চেয়েও কম খরচে পুরো ১ বছর!
+                      মাসে গড়ে মাত্র ৳২০৮ — একবার ভর্তি হয়ে নিশ্চিন্তে পুরো ১ বছর পড়াশোনা করুন!
                     </p>
 
                     <div className="my-7 h-[1px] w-full bg-white/15" />

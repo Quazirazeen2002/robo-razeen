@@ -6,13 +6,11 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
   BookOpen,
-  Check,
   Compass,
   Cpu,
   GraduationCap,
   Layers,
   MessageCircle,
-  Minus,
   ShieldCheck,
   Sparkles,
   Target,
@@ -37,42 +35,27 @@ const MARQUEE_ITEMS = [
   "সরাসরি WhatsApp সহায়তা",
 ];
 
-const COMPARISON_ROWS = [
+const WHY_CARDS = [
   {
-    feature: "বার্ষিক খরচ",
-    tutor: "৳৩৬,০০০ – ৳৭২,০০০+ (মাসে ৳৩,০০০–৳৬,০০০)",
-    robo: "মাসিক ৳৩৫০/মাস অথবা বার্ষিক ৳২,৪৯৯/বছর (মাসে মাত্র ৳২০৮)",
-    highlight: true,
+    bg: "#EEF5FF",
+    accent: "#0096FF",
+    tag: "মূল যুক্তি",
+    title: "মুখস্থ নয়—প্রতিটি সূত্রের পেছনের যুক্তি",
+    desc: "নবম-দশম শ্রেণির কঠিন অধ্যায়গুলোকে সহজ ভাষা ও স্পষ্ট চিত্রের মাধ্যমে ধাপে ধাপে বোঝানো হয়, যাতে পরীক্ষার হলে নতুন প্রশ্ন দেখেও আত্মবিশ্বাস থাকে।",
   },
   {
-    feature: "কঠিন অঙ্ক পুনরায় দেখা",
-    tutor: "টিউটর চলে গেলে রাতে বা পরীক্ষার আগে আর দেখার উপায় নেই",
-    robo: "পরীক্ষার আগের রাত পর্যন্ত যতবার খুশি রিওয়াইন্ড করে দেখা যায়",
-    highlight: false,
+    bg: "#E9FDB6",
+    accent: "#2F6855",
+    tag: "আনলিমিটেড রিভিশন",
+    title: "পরীক্ষার আগের রাত পর্যন্ত যতবার খুশি দেখুন",
+    desc: "কোনো ধাপ ভুলে গেলে বা বুঝতে সময় লাগলে কোনো সংকোচ ছাড়াই বারবার রিওয়াইন্ড করে নিজের গতিতে পুরোপুরি আয়ত্ত করা যায়।",
   },
   {
-    feature: "সময়ের স্বাধীনতা",
-    tutor: "নির্দিষ্ট সময়ে বাধ্যবাধকতা, যানজট বা বৃষ্টিতে ক্লাস মিস",
-    robo: "২৪/৭ বাসায় বসে নিজের সুবিধামতো সময়ে পড়াশোনা",
-    highlight: false,
-  },
-  {
-    feature: "শেখানোর মান ও ধারাবাহিকতা",
-    tutor: "তাড়াহুড়ো করে খাতায় করানো হয়, মান সবসময় একরকম থাকে না",
-    robo: "প্রতিটি অধ্যায় নির্দিষ্ট কাঠামো ও স্পষ্ট ভিজ্যুয়াল ব্যাখ্যায় সাজানো",
-    highlight: false,
-  },
-  {
-    feature: "আত্মবিশ্বাস ও প্রশ্ন করা",
-    tutor: "একই প্রশ্ন বারবার জিজ্ঞাসা করতে অনেকেই সংকোচ বোধ করে",
-    robo: "কোনো সংকোচ ছাড়াই একই ধাপ বারবার দেখে পুরোপুরি বুঝে নেওয়া যায়",
-    highlight: false,
-  },
-  {
-    feature: "অভিভাবকের স্বচ্ছতা",
-    tutor: "ক্লাসে কী পড়ানো হলো তা অনেক সময় বোঝা কঠিন",
-    robo: "কোন অধ্যায় কতটুকু শেখা হয়েছে তা স্পষ্টভাবে দেখা যায়",
-    highlight: false,
+    bg: "#FFF0D9",
+    accent: "#FFAD32",
+    tag: "সাশ্রয়ী প্যাক",
+    title: "মাসিক ৳৩৫০ অথবা বার্ষিক ৳২,৪৯৯",
+    desc: "কোনো বাড়তি ঝামেলা নয়—অধ্যায় ৩ সবার জন্য ফ্রি দেখুন, তারপর নিজের সুবিধা অনুযায়ী মাসিক বা বার্ষিক প্যাকে ভর্তি হোন।",
   },
 ];
 
@@ -181,16 +164,8 @@ function SpotlightPillarCard({
   );
 }
 
-function toBengaliNumber(num: number): string {
-  const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-  return num
-    .toLocaleString("en-IN")
-    .replace(/\d/g, (d) => digits[Number(d)] ?? d);
-}
-
 export default function AboutPage() {
   const [enrollOpen, setEnrollOpen] = useState(false);
-  const [monthlyTutorFee, setMonthlyTutorFee] = useState(4000);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: heroScroll } = useScroll({
@@ -206,11 +181,6 @@ export default function AboutPage() {
     offset: ["start 75%", "end 60%"],
   });
   const spineScaleY = useSpring(timelineScroll, { stiffness: 120, damping: 24 });
-
-  const yearlyTutorCost = monthlyTutorFee * 12;
-  const roboYearlyCost = 2499;
-  const annualSavings = Math.max(0, yearlyTutorCost - roboYearlyCost);
-  const savingsPercent = Math.round((annualSavings / yearlyTutorCost) * 100);
 
   return (
     <div className="min-h-screen bg-[#FBFBFA] text-[#17152F]">
@@ -322,158 +292,52 @@ export default function AboutPage() {
           </motion.div>
         </div>
 
-        {/* 3. HOME TUTOR VS ROBO RAZEEN — INTERACTIVE SAVINGS CALCULATOR & HONEST COMPARISON */}
+        {/* 3. WHY ROBO RAZEEN — 3 EDITORIAL HIGHLIGHT CARDS */}
         <section className="py-16">
           <RevealBlock className="text-center">
             <span className="ymh-eyebrow justify-center">
               <span className="h-2.5 w-2.5 rounded-full bg-[#CBF36A]" />
-              <span>বাস্তব তুলনা ও খরচ বিশ্লেষণ</span>
+              <span>আমাদের বিশেষত্ব</span>
             </span>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
-              বাসার হোম টিউটর বনাম Robo Razeen
+              কেন Robo Razeen-এ গণিত শেখা সহজ?
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6B6889] sm:text-base">
-              বাংলাদেশে নবম-দশম শ্রেণির একজন গণিত হোম টিউটরের পেছনে পরিবারকে প্রতি বছর বড় অঙ্কের টাকা খরচ করতে হয়। নিচের স্লাইডারটি ঘুরিয়ে নিজেই দেখুন আপনার বার্ষিক কত টাকা সাশ্রয় হতে পারে।
+              শিক্ষার্থীদের সময়, মনোযোগ ও বোঝাপড়া—এই তিনটি বিষয়কে সর্বোচ্চ গুরুত্ব দিয়ে প্রতিটি ক্লাস তৈরি করা হয়েছে।
             </p>
           </RevealBlock>
 
-          {/* Interactive Annual Savings Calculator */}
-          <RevealBlock delay={0.08} className="mt-10">
-            <div className="grid grid-cols-1 gap-5 rounded-[30px] bg-[#000B7F] p-6 text-[#EEF5FF] sm:p-10 lg:grid-cols-12">
-              <div className="flex flex-col justify-between lg:col-span-6">
-                <div>
-                  <span className="inline-flex rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-[#CBF36A]">
-                    বার্ষিক খরচ ক্যালকুলেটর
-                  </span>
-                  <h3 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
-                    মাসিক হোম টিউটর ফি: ৳{toBengaliNumber(monthlyTutorFee)}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-[#EEF5FF]/70">
-                    স্লাইডারটি ডানে-বামে সরিয়ে আপনার এলাকার হোম টিউটর ফি সেট করুন
-                  </p>
-
-                  <input
-                    type="range"
-                    min={2000}
-                    max={8000}
-                    step={500}
-                    value={monthlyTutorFee}
-                    onChange={(e) => setMonthlyTutorFee(Number(e.target.value))}
-                    aria-label="মাসিক হোম টিউটর ফি"
-                    className="mt-6 h-2 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-[#CBF36A]"
-                  />
-                  <div className="mt-2 flex justify-between text-[11px] text-[#EEF5FF]/65">
-                    <span>৳২,০০০/মাস</span>
-                    <span>৳৫,০০০/মাস</span>
-                    <span>৳৮,০০০/মাস</span>
-                  </div>
-                </div>
-
-                {/* Animated Visual Cost Bars */}
-                <div className="mt-8 space-y-3">
-                  <div>
-                    <div className="mb-1 flex justify-between text-xs font-medium">
-                      <span>হোম টিউটর (১২ মাস)</span>
-                      <span>৳{toBengaliNumber(yearlyTutorCost)}</span>
-                    </div>
-                    <div className="h-3 w-full overflow-hidden rounded-full bg-white/15">
-                      <motion.div
-                        animate={{ width: "100%" }}
-                        className="h-full rounded-full bg-[#FFAD32]"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="mb-1 flex justify-between text-xs font-bold text-[#CBF36A]">
-                      <span>Robo Razeen (১২ মাস)</span>
-                      <span>৳২,৪৯৯</span>
-                    </div>
-                    <div className="h-3 w-full overflow-hidden rounded-full bg-white/15">
-                      <motion.div
-                        animate={{
-                          width: `${Math.max(4, Math.round((roboYearlyCost / yearlyTutorCost) * 100))}%`,
-                        }}
-                        transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-                        className="h-full rounded-full bg-[#CBF36A]"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-[24px] bg-[#CBF36A] p-7 text-[#000B7F] lg:col-span-6">
-                <div>
-                  <span className="text-xs font-bold text-[#2F6855]">আপনার সম্ভাব্য বার্ষিক সাশ্রয়</span>
-                  <motion.div
-                    key={annualSavings}
-                    initial={{ scale: 0.94, opacity: 0.6 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.25 }}
-                    className="mt-2 text-4xl font-bold tracking-[-0.03em] text-[#000B7F] sm:text-5xl"
-                  >
-                    ৳{toBengaliNumber(annualSavings)}
-                  </motion.div>
-                  <p className="mt-2 text-sm font-semibold text-[#2F6855]">
-                    বছরে প্রায় {toBengaliNumber(savingsPercent)}% কম খরচে সম্পূর্ণ SSC গণিত প্রস্তুতি!
-                  </p>
-                </div>
-
-                <div className="mt-6 rounded-2xl bg-white/75 p-4 text-xs leading-relaxed text-[#17152F]">
-                  <strong>সৎ পরামর্শ:</strong> Robo Razeen আপনাকে প্রতিটি অধ্যায়ের মূল যুক্তি ও সমাধান স্পষ্টভাবে বুঝিয়ে দেবে। তবে বোর্ড পরীক্ষায় সর্বোচ্চ নম্বরের জন্য শিক্ষার্থীর নিজের খাতা-কলমে নিয়মিত অনুশীলন অত্যন্ত জরুরি।
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setEnrollOpen(true)}
-                  className="ymh-btn-primary mt-5 w-full"
+          <StaggerContainer stagger={0.09} className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {WHY_CARDS.map((card) => (
+              <StaggerItem key={card.tag}>
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.25, ease: EASE_PREMIUM }}
+                  style={{ backgroundColor: card.bg }}
+                  className="flex h-full flex-col justify-between rounded-[26px] border border-[#C2CDFF]/60 p-7"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>৳২,৪৯৯-এ ১ বছরের অ্যাক্সেস নিন</span>
-                </button>
-              </div>
+                  <div>
+                    <span
+                      style={{ backgroundColor: card.accent }}
+                      className="inline-block rounded-full px-3.5 py-1 text-xs font-bold text-white"
+                    >
+                      {card.tag}
+                    </span>
+                    <h3 className="mt-5 text-xl font-bold leading-snug text-[#000B7F]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#17152F]/80">{card.desc}</p>
+                  </div>
+                </motion.div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+
+          <RevealBlock delay={0.1} className="mt-6">
+            <div className="rounded-[24px] border border-[#C2CDFF] bg-white p-6 text-center text-sm leading-relaxed text-[#6B6889]">
+              <strong className="text-[#000B7F]">সৎ পরামর্শ:</strong> Robo Razeen আপনাকে প্রতিটি অধ্যায়ের মূল যুক্তি ও সমাধান স্পষ্টভাবে বুঝিয়ে দেবে। তবে বোর্ড পরীক্ষায় সর্বোচ্চ নম্বরের জন্য শিক্ষার্থীর নিজের খাতা-কলমে নিয়মিত অনুশীলন অত্যন্ত জরুরি।
             </div>
           </RevealBlock>
-
-          {/* Clean Side-by-Side Comparison Matrix */}
-          <StaggerContainer stagger={0.06} className="mt-8 overflow-hidden rounded-[26px] border border-[#C2CDFF] bg-white">
-            <div className="grid grid-cols-12 border-b border-[#DDD4F9] bg-[#EEF5FF] px-5 py-4 text-xs font-bold text-[#000B7F] sm:px-7">
-              <div className="col-span-12 sm:col-span-3">তুলনার বিষয়</div>
-              <div className="hidden sm:col-span-4 sm:block">বাসার হোম টিউটর</div>
-              <div className="hidden text-[#0047BB] sm:col-span-5 sm:block">Robo Razeen</div>
-            </div>
-
-            <div className="divide-y divide-[#DDD4F9]/70">
-              {COMPARISON_ROWS.map((row) => (
-                <StaggerItem key={row.feature}>
-                  <div
-                    className={`grid grid-cols-1 gap-3 px-5 py-5 sm:grid-cols-12 sm:items-center sm:gap-4 sm:px-7 ${
-                      row.highlight ? "bg-[#E9FDB6]/45" : ""
-                    }`}
-                  >
-                    <div className="text-sm font-bold text-[#000B7F] sm:col-span-3">
-                      {row.feature}
-                    </div>
-                    <div className="flex items-start gap-2 text-xs leading-relaxed text-[#6B6889] sm:col-span-4 sm:text-sm">
-                      <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#FFAD32]" />
-                      <span>
-                        <strong className="text-[#17152F] sm:hidden">হোম টিউটর: </strong>
-                        {row.tutor}
-                      </span>
-                    </div>
-                    <div className="flex items-start gap-2 text-xs font-semibold leading-relaxed text-[#000B7F] sm:col-span-5 sm:text-sm">
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#CBF36A] text-[#2F6855]">
-                        <Check className="h-3 w-3" />
-                      </span>
-                      <span>
-                        <strong className="text-[#0047BB] sm:hidden">Robo Razeen: </strong>
-                        {row.robo}
-                      </span>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </div>
-          </StaggerContainer>
         </section>
 
         {/* 4. SCROLL-LINKED ANIMATED VERTICAL LEARNING JOURNEY */}
