@@ -244,11 +244,11 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.26, ease: EASE_PREMIUM }}
-              className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-3.5"
+              className="mx-auto mt-7 grid max-w-md grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:max-w-none sm:items-center sm:justify-center sm:gap-3.5"
             >
-              <Link href="#free-preview" className="ymh-btn-primary w-full sm:w-auto">
-                <Play className="h-4 w-4 fill-current" />
-                <span>ফ্রি অধ্যায় ৩ দেখুন</span>
+              <Link href="#free-preview" className="ymh-btn-primary px-3 text-xs sm:px-7 sm:text-sm">
+                <Play className="h-3.5 w-3.5 shrink-0 fill-current sm:h-4 sm:w-4" />
+                <span>ফ্রি অধ্যায় ৩</span>
               </Link>
               <button
                 type="button"
@@ -256,10 +256,10 @@ export default function LandingPage() {
                   setEnrollReason("pricing");
                   setEnrollOpen(true);
                 }}
-                className="ymh-btn-outline w-full sm:w-auto"
+                className="ymh-btn-outline px-3 text-xs sm:px-6 sm:text-sm"
               >
-                <MessageCircle className="h-4 w-4 text-[#0096FF]" />
-                <span>ভর্তি হোন · ৳৩৫০/মাস</span>
+                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#0096FF] sm:h-4 sm:w-4" />
+                <span>ভর্তি · ৳৩৫০</span>
               </button>
             </motion.div>
           </div>
@@ -399,30 +399,31 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 5. WHAT WE DO — 4-Row Hairline Editorial List */}
-        <section className="px-6 pb-24 lg:px-10">
+        {/* 5. WHAT WE DO — 2x2 Bento Grid on Mobile, 4-Row Hairline List on Desktop */}
+        <section className="px-4 pb-16 sm:px-6 sm:pb-24 lg:px-10">
           <div className="mx-auto max-w-5xl">
             <RevealBlock className="text-center">
               <span className="ymh-eyebrow justify-center">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#0096FF]" />
                 <span>আমাদের পদ্ধতি</span>
               </span>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
                 যেভাবে আমরা গণিত শেখাই
               </h2>
             </RevealBlock>
 
-            <div className="mt-12 divide-y divide-[#DDD4F9] border-y border-[#DDD4F9]">
+            {/* Mobile: 2x2 Bento Grid | Desktop: 4-Row Hairline Editorial List */}
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 md:grid-cols-1 md:gap-0 md:divide-y md:divide-[#DDD4F9] md:border-y md:border-[#DDD4F9]">
               {WHAT_WE_DO_ROWS.map((row, idx) => (
-                <RevealBlock key={row.title} delay={idx * 0.06}>
-                  <div className="grid grid-cols-1 items-center gap-4 py-8 md:grid-cols-12 md:gap-8">
-                    <div className="flex items-center gap-4 md:col-span-6">
+                <RevealBlock key={row.title} delay={idx * 0.05}>
+                  <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#C2CDFF]/60 bg-white p-4 md:grid md:grid-cols-12 md:items-center md:gap-8 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-8">
+                    <div className="flex flex-col items-start gap-2.5 md:col-span-6 md:flex-row md:items-center md:gap-4">
                       <OrganicShape shape={row.shape} color={row.color} />
-                      <h3 className="text-xl font-semibold text-[#000B7F] sm:text-2xl">
+                      <h3 className="text-sm font-bold leading-snug text-[#000B7F] sm:text-2xl">
                         {row.title}
                       </h3>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#6B6889] sm:text-base md:col-span-6">
+                    <p className="mt-2 text-xs leading-relaxed text-[#6B6889] sm:text-base md:col-span-6 md:mt-0">
                       {row.desc}
                     </p>
                   </div>
@@ -432,23 +433,23 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 6. INTERACTIVE 3D FLIP CARDS */}
-        <section className="px-6 pb-24 lg:px-10">
+        {/* 6. INTERACTIVE 3D FLIP CARDS — Horizontal Snap Carousel on Mobile, 3-Col Grid on Desktop */}
+        <section className="px-4 pb-16 sm:px-6 sm:pb-24 lg:px-10">
           <div className="mx-auto max-w-6xl">
             <RevealBlock className="text-center">
               <span className="ymh-eyebrow justify-center">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FFAD32]" />
                 <span>সবার জন্য উপযোগী</span>
               </span>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
                 কাদের জন্য Robo Razeen?
               </h2>
-              <p className="mt-2 text-sm text-[#6B6889]">
-                যেকোনো কার্ডে ক্লিক বা হোভার করে বিস্তারিত দেখুন
+              <p className="mt-1.5 text-xs text-[#6B6889] sm:text-sm">
+                কার্ডে ট্যাপ করে বিস্তারিত দেখুন · মোবাইলে পাশে সোয়াইপ করুন →
               </p>
             </RevealBlock>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-10 sm:px-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible">
               {FLIP_CARDS.map((card, i) => {
                 const isFlipped = flippedCard === i;
                 return (
@@ -457,7 +458,7 @@ export default function LandingPage() {
                     onMouseEnter={() => setFlippedCard(i)}
                     onMouseLeave={() => setFlippedCard(null)}
                     onClick={() => setFlippedCard(isFlipped ? null : i)}
-                    className="perspective-1200 h-[290px] cursor-pointer sm:h-[330px]"
+                    className="perspective-1200 h-[275px] w-[78vw] shrink-0 snap-center cursor-pointer sm:h-[330px] md:w-auto"
                   >
                     <motion.div
                       animate={{ rotateY: isFlipped ? 180 : 0 }}
@@ -540,9 +541,9 @@ export default function LandingPage() {
               </p>
             </RevealBlock>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-12 sm:px-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible">
               {/* BIG CARD 1: MONTHLY PACK (৳350 / month) */}
-              <RevealBlock delay={0.05}>
+              <RevealBlock delay={0.05} className="w-[86vw] shrink-0 snap-center lg:w-auto">
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_PREMIUM }}
@@ -603,7 +604,7 @@ export default function LandingPage() {
               </RevealBlock>
 
               {/* BIG CARD 2: YEARLY PACK (৳2,499 / year — BEST VALUE) */}
-              <RevealBlock delay={0.12}>
+              <RevealBlock delay={0.12} className="w-[86vw] shrink-0 snap-center lg:w-auto">
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_PREMIUM }}

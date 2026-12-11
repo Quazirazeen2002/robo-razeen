@@ -12,7 +12,7 @@ import { UpgradeModal } from "@/components/UpgradeModal";
 import {
   DEMO_STUDENT_CREDENTIALS,
   getStudentSession,
-  loginStudent,
+  loginStudentAsync,
 } from "@/lib/student-auth";
 
 export default function StudentLoginPage() {
@@ -20,6 +20,7 @@ export default function StudentLoginPage() {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [enrollOpen, setEnrollOpen] = useState(false);
 
   useEffect(() => {
@@ -28,13 +29,19 @@ export default function StudentLoginPage() {
     }
   }, [router]);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const res = loginStudent(identifier, password);
-    if (res.ok) {
-      router.push("/student");
-    } else {
-      setError(res.error);
+    setSubmitting(true);
+    setError("");
+    try {
+      const res = await loginStudentAsync(identifier, password);
+      if (res.ok) {
+        router.push("/student");
+      } else {
+        setError(res.error);
+      }
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -137,9 +144,9 @@ export default function StudentLoginPage() {
                 </p>
               )}
 
-              <button type="submit" className="ymh-btn-primary w-full py-3">
+              <button type="submit" disabled={submitting} className="ymh-btn-primary w-full py-3 disabled:opacity-60">
                 <KeyRound className="h-4 w-4" />
-                <span>ড্যাশবোর্ডে প্রবেশ করুন</span>
+                <span>{submitting ? "যাচাই হচ্ছে..." : "ড্যাশবোর্ডে প্রবেশ করুন"}</span>
               </button>
 
               <button

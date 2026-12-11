@@ -64,6 +64,7 @@ export default function AdminStudioPage() {
   const [newClass, setNewClass] = useState<"নবম শ্রেণি" | "দশম শ্রেণি">("দশম শ্রেণি");
   const [newPlanType, setNewPlanType] = useState<SubscriptionPlanType>("monthly");
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [supabaseConnected, setSupabaseConnected] = useState(false);
   const [localPreviewPro, setLocalPreviewPro] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -81,17 +82,45 @@ export default function AdminStudioPage() {
     }
   }
 
+  async function loadStudentsFromCloud() {
+    try {
+      const res = await fetch("/api/students");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.configured && Array.isArray(data.students)) {
+          setSupabaseConnected(true);
+          setStudents(data.students);
+          return true;
+        }
+      }
+    } catch {
+      // fall back to localStorage
+    }
+    return false;
+  }
+
   useEffect(() => {
     setIsAdminAuthed(sessionStorage.getItem("rr_admin_authed") === "true");
     setAuthChecked(true);
     loadAll();
     setLocalPreviewPro(localStorage.getItem("educa_pro_unlocked") === "true");
-    setStudents(sweepExpiredStudents());
+
+    loadStudentsFromCloud().then((connected) => {
+      if (!connected) setStudents(sweepExpiredStudents());
+    });
 
     // Live 1-second timer to update countdowns and auto-expire finished subscriptions
     const timer = setInterval(() => {
       setNowMs(Date.now());
-      setStudents(sweepExpiredStudents());
+      setStudents((prev) => {
+        if (!prev.length) return prev;
+        const now = Date.now();
+        return prev.map((s) =>
+          s.status === "active" && s.expiresAtIso && new Date(s.expiresAtIso).getTime() <= now
+            ? { ...s, status: "expired" as const }
+            : s
+        );
+      });
     }, 1000);
     return () => clearInterval(timer);
   }, []);
@@ -118,7 +147,7 @@ export default function AdminStudioPage() {
     localStorage.setItem("rr_students_registry", JSON.stringify(next));
   }
 
-  function handleAddStudent(e: React.FormEvent) {
+  async function handleAddStudent(e: React.FormEvent) {
     e.preventDefault();
     if (!newName.trim() || !newPhone.trim()) return;
     const now = Date.now();
@@ -134,19 +163,50 @@ export default function AdminStudioPage() {
       startedAtIso: new Date(now).toISOString(),
       expiresAtIso: new Date(now + getPlanDurationMs(newPlanType)).toISOString(),
     };
+
+    if (supabaseConnected) {
+      const res = await fetch("/api/students", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record),
+      });
+      if (res.ok) {
+        await loadStudentsFromCloud();
+        setNewName("");
+        setNewPhone("");
+        return;
+      }
+    }
+
     persistStudents([record, ...students]);
     setNewName("");
     setNewPhone("");
   }
 
-  function toggleStudentAccess(id: string) {
+  async function toggleStudentAccess(id: string) {
+    const target = students.find((s) => s.id === id);
+    if (!target) return;
+    const nextStatus = target.status === "active" ? "pending" : "active";
+    const pType: SubscriptionPlanType = target.planType || "monthly";
+
+    if (supabaseConnected) {
+      const res = await fetch(`/api/students/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: nextStatus, planType: pType }),
+      });
+      if (res.ok) {
+        await loadStudentsFromCloud();
+        return;
+      }
+    }
+
     const now = Date.now();
     const next = students.map((s) => {
       if (s.id !== id) return s;
       if (s.status === "active") {
         return { ...s, status: "pending" as const };
       }
-      const pType: SubscriptionPlanType = s.planType || "monthly";
       return {
         ...s,
         planType: pType,
@@ -159,7 +219,16 @@ export default function AdminStudioPage() {
     persistStudents(next);
   }
 
-  function deleteStudent(id: string) {
+  async function deleteStudent(id: string) {
+    if (supabaseConnected) {
+      const res = await fetch(`/api/students/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        await loadStudentsFromCloud();
+        return;
+      }
+    }
     persistStudents(students.filter((s) => s.id !== id));
   }
 
@@ -360,6 +429,21 @@ export default function AdminStudioPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold ${
+                supabaseConnected
+                  ? "bg-[#E9FDB6] text-[#2F6855]"
+                  : "bg-[#FFF0D9] text-[#000B7F]"
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  supabaseConnected ? "bg-[#2F6855]" : "bg-[#FFAD32]"
+                }`}
+              />
+              <span>{supabaseConnected ? "Supabase লাইভ" : "লোকাল মোড"}</span>
+            </span>
+
             <button
               type="button"
               onClick={toggleLocalBrowserPro}

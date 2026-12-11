@@ -95,38 +95,46 @@ function StackingCard({
   return (
     <div
       ref={ref}
-      className="pb-4 lg:sticky lg:top-[104px] lg:pb-6"
+      className="w-[86vw] shrink-0 snap-center pb-2 lg:sticky lg:top-[104px] lg:w-auto lg:pb-6"
       style={{ zIndex: 10 + index }}
     >
       <motion.div
         style={{ scale, y }}
-        className="grid grid-cols-1 gap-3.5 rounded-[26px] bg-[#FBFBFA] p-1.5 shadow-[0_18px_48px_rgba(0,11,127,0.08)] sm:gap-4 sm:rounded-[30px] sm:p-2 lg:min-h-[460px] lg:grid-cols-2"
+        className="grid h-full grid-cols-1 gap-3 rounded-[26px] bg-[#FBFBFA] p-1.5 shadow-[0_18px_48px_rgba(0,11,127,0.08)] sm:gap-4 sm:rounded-[30px] sm:p-2 lg:min-h-[460px] lg:grid-cols-2"
       >
         {/* Left Informative Color-Blocked Panel */}
         <div
           style={{ backgroundColor: card.leftBg, color: card.leftText }}
-          className="relative flex flex-col justify-between overflow-hidden rounded-[22px] p-6 sm:rounded-[26px] sm:p-11"
+          className="relative flex flex-col justify-between overflow-hidden rounded-[22px] p-5 sm:rounded-[26px] sm:p-11"
         >
-          <span
-            style={{ backgroundColor: card.badgeBg, color: card.badgeText }}
-            className="inline-flex w-fit rounded-full px-3.5 py-1 text-xs font-bold"
-          >
-            {card.badge}
-          </span>
+          <div className="flex items-center justify-between gap-2">
+            <span
+              style={{ backgroundColor: card.badgeBg, color: card.badgeText }}
+              className="inline-flex w-fit rounded-full px-3 py-1 text-[11px] font-bold sm:px-3.5 sm:text-xs"
+            >
+              {card.badge}
+            </span>
+            <span
+              style={{ color: card.statColor }}
+              className="text-2xl font-bold leading-none tracking-[-0.03em] lg:hidden"
+            >
+              {card.bigStat}
+            </span>
+          </div>
 
-          <div className="my-6">
+          <div className="my-4 lg:my-6">
             <div
               style={{ color: card.statColor }}
-              className="text-5xl font-bold leading-none tracking-[-0.04em] sm:text-7xl"
+              className="hidden text-5xl font-bold leading-none tracking-[-0.04em] sm:text-7xl lg:block"
             >
               {card.bigStat}
             </div>
-            <h3 className="mt-4 text-2xl font-semibold leading-[1.28] sm:text-3xl">
+            <h3 className="text-lg font-bold leading-[1.3] sm:text-3xl lg:mt-4">
               {card.title}
             </h3>
           </div>
 
-          <p className="text-sm leading-relaxed opacity-90 sm:text-[15px]">{card.body}</p>
+          <p className="text-xs leading-relaxed opacity-90 sm:text-[15px]">{card.body}</p>
         </div>
 
         {/* Right Visual / Interactive Panel */}
@@ -216,17 +224,21 @@ export function StickyStoryDeck({ onEnroll }: { onEnroll: () => void }) {
   return (
     <section className="px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6 lg:px-10">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 text-center">
+        <div className="mb-6 text-center sm:mb-10">
           <span className="ymh-eyebrow justify-center">
             <span className="h-2.5 w-2.5 rounded-full bg-[#0096FF]" />
             <span>কেন Robo Razeen বেছে নেবেন</span>
           </span>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
+          <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.025em] text-[#000B7F] sm:text-4xl">
             আত্মবিশ্বাসের সাথে গণিত শেখার নতুন অভিজ্ঞতা
           </h2>
+          <p className="mt-1 text-xs font-medium text-[#6B6889] lg:hidden">
+            ← পাশে সোয়াইপ করে সব কার্ড দেখুন →
+          </p>
         </div>
 
-        <div className="space-y-6">
+        {/* Mobile: Horizontal Snap Carousel | Desktop: Vertical Sticky Stacking Deck */}
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 lg:mx-0 lg:block lg:space-y-6 lg:overflow-visible lg:px-0">
           {STORY_CARDS.map((card, idx) => (
             <StackingCard key={card.id} card={card} index={idx} onEnroll={onEnroll} />
           ))}

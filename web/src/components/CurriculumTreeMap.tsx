@@ -217,12 +217,12 @@ export function CurriculumTreeMap({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 10 }}
               transition={{ duration: 0.25, ease: EASE_PREMIUM }}
-              className="relative space-y-2.5 pl-5"
+              className="no-scrollbar relative flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-2.5 lg:overflow-visible lg:pl-5"
             >
-              {/* Vertical Tree Spine */}
+              {/* Vertical Tree Spine (Desktop Only) */}
               <span
                 aria-hidden="true"
-                className="absolute bottom-5 left-2 top-3 w-[2px] rounded-full bg-white/25"
+                className="hidden lg:block absolute bottom-5 left-2 top-3 w-[2px] rounded-full bg-white/25"
               />
 
               {domainChapters.map((ch) => {
@@ -236,7 +236,7 @@ export function CurriculumTreeMap({
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.99 }}
                     onClick={() => setSelectedChapterId(ch.id)}
-                    className={`relative flex w-full items-center justify-between gap-3 rounded-[18px] border px-4 py-3.5 text-left transition-all ${
+                    className={`relative flex shrink-0 items-center justify-between gap-2.5 rounded-[16px] border px-3.5 py-2.5 text-left transition-all lg:w-full lg:rounded-[18px] lg:px-4 lg:py-3.5 ${
                       isSelected
                         ? isOpen
                           ? "border-[#CBF36A] bg-[#CBF36A] text-[#000B7F] shadow-md"
@@ -246,16 +246,16 @@ export function CurriculumTreeMap({
                         : "border-white/15 bg-white/10 text-[#EEF5FF] hover:bg-white/18"
                     }`}
                   >
-                    {/* Horizontal Branch Tick */}
+                    {/* Horizontal Branch Tick (Desktop Only) */}
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-3.5 top-1/2 h-[2px] w-3.5 -translate-y-1/2 ${
+                      className={`hidden lg:block absolute -left-3.5 top-1/2 h-[2px] w-3.5 -translate-y-1/2 ${
                         isSelected ? "bg-[#CBF36A]" : "bg-white/30"
                       }`}
                     />
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[18px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 ${
+                      className={`hidden lg:block absolute -left-[18px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 ${
                         isOpen
                           ? "border-[#000B7F] bg-[#CBF36A]"
                           : isSelected

@@ -65,7 +65,19 @@ export function UpgradeModal({
     const cleanPhone = phone.trim();
     const planLabel = getPlanLabel(selectedPlan);
 
-    // Log pending enrollment in Admin Dashboard registry
+    // Sync pending enrollment to Supabase (cross-device) + localStorage fallback
+    fetch("/api/students", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: cleanName,
+        phone: cleanPhone,
+        studentClass,
+        planType: selectedPlan,
+        status: "pending",
+      }),
+    }).catch(() => {});
+
     try {
       const existing: StudentEnrollmentRecord[] = JSON.parse(
         localStorage.getItem("rr_students_registry") || "[]"

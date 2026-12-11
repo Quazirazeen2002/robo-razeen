@@ -410,8 +410,8 @@ export default function StudentDashboardPage() {
             </div>
           </div>
 
-          {/* Right Bento Column: Interactive Focus Timer + 7-Day Streak */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          {/* Right Bento Column: Side-by-Side 2-Col Bento on Mobile */}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-5">
             {/* Focus Pomodoro Timer */}
             <div className="flex flex-col justify-between rounded-[26px] bg-[#E9FDB6] p-6 text-[#000B7F]">
               <div className="flex items-center justify-between">
@@ -543,7 +543,7 @@ export default function StudentDashboardPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25 }}
-                className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+                className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
               >
                 {chapters.map((ch, idx) => {
                   const doneInCh = ch.lessons.filter((l) => completedIds.has(l.id)).length;

@@ -140,7 +140,7 @@ function SpotlightPillarCard({
         setPos({ x, y, active: true });
       }}
       onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}
-      className="relative flex h-full items-start gap-4 overflow-hidden rounded-[24px] border border-[#C2CDFF]/70 bg-white p-6"
+      className="relative flex h-full flex-col items-start gap-3 overflow-hidden rounded-[20px] border border-[#C2CDFF]/70 bg-white p-4 sm:flex-row sm:gap-4 sm:rounded-[24px] sm:p-6"
     >
       <div
         aria-hidden="true"
@@ -307,9 +307,12 @@ export default function AboutPage() {
             </p>
           </RevealBlock>
 
-          <StaggerContainer stagger={0.09} className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <StaggerContainer
+            stagger={0.09}
+            className="no-scrollbar -mx-6 mt-8 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-6 pb-2 sm:mx-0 sm:mt-10 sm:px-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible"
+          >
             {WHY_CARDS.map((card) => (
-              <StaggerItem key={card.tag}>
+              <StaggerItem key={card.tag} className="w-[78vw] shrink-0 snap-center md:w-auto">
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_PREMIUM }}
@@ -474,7 +477,7 @@ export default function AboutPage() {
             </h2>
           </RevealBlock>
 
-          <StaggerContainer stagger={0.08} className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <StaggerContainer stagger={0.08} className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5">
             {CORE_PILLARS.map((pillar) => (
               <StaggerItem key={pillar.title}>
                 <SpotlightPillarCard pillar={pillar} />

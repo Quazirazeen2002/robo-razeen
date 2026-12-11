@@ -246,6 +246,43 @@ export function loginStudent(
   };
 }
 
+export function saveStudentSession(session: StudentSession): void {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+  localStorage.setItem("educa_pro_unlocked", "true");
+}
+
+export async function loginStudentAsync(
+  identifier: string,
+  password: string
+): Promise<{ ok: true; session: StudentSession } | { ok: false; error: string }> {
+  // 1. Try Supabase-backed API first (works across all devices in production!)
+  try {
+    const res = await fetch("/api/auth/student-login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier, password }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.configured) {
+        if (data.ok && data.session) {
+          saveStudentSession(data.session);
+          return { ok: true, session: data.session };
+        }
+        if (data.error) {
+          return { ok: false, error: data.error };
+        }
+      }
+    }
+  } catch {
+    // Fall back to local demo / localStorage check below
+  }
+
+  // 2. Fallback to built-in Demo account or localStorage registry
+  return loginStudent(identifier, password);
+}
+
 export function logoutStudent(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(STORAGE_KEY);
