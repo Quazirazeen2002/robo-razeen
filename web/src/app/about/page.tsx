@@ -22,6 +22,7 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/MotionPrimitives";
+import { IntroAudioPlayer } from "@/components/IntroAudioPlayer";
 import { Navbar } from "@/components/Navbar";
 import { RoboRazeenMascot } from "@/components/RoboRazeenMascot";
 import { UpgradeModal } from "@/components/UpgradeModal";
@@ -276,6 +277,9 @@ export default function AboutPage() {
             </div>
           </div>
         </motion.section>
+
+        {/* 1.5. VOICE INTRODUCTION & MOTTO */}
+        <IntroAudioPlayer />
 
         {/* 2. INFINITE HORIZONTAL MARQUEE RIBBON */}
         <div className="my-10 overflow-hidden rounded-full border border-[#C2CDFF]/70 bg-[#EEF5FF] py-3">

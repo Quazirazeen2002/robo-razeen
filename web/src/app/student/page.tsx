@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Clock,
   Compass,
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 import { ChapterArtwork } from "@/components/ChapterArtwork";
 import { CurriculumTreeMap } from "@/components/CurriculumTreeMap";
+import { FormulaCheatSheetModal } from "@/components/FormulaCheatSheetModal";
 import { EASE_PREMIUM, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import { DEFAULT_SSC_CHAPTERS } from "@/lib/ssc-curriculum";
@@ -56,6 +58,7 @@ export default function StudentDashboardPage() {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [subExpired, setSubExpired] = useState(false);
   const [renewOpen, setRenewOpen] = useState(false);
+  const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
 
   // Built-in 25-minute Study Focus Timer
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
@@ -491,31 +494,42 @@ export default function StudentDashboardPage() {
               </h2>
             </div>
 
-            <div className="inline-flex rounded-full border border-white/20 bg-[#000B7F]/70 p-1">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => setViewMode("tree")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                  viewMode === "tree"
-                    ? "bg-[#CBF36A] text-[#000B7F]"
-                    : "text-[#EEF5FF]/80 hover:text-white"
-                }`}
+                onClick={() => setCheatSheetOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-white/20"
               >
-                <GitBranch className="h-3.5 w-3.5" />
-                <span>শাখা</span>
+                <BookOpen className="h-3.5 w-3.5 text-[#CBF36A]" />
+                <span>সকল অধ্যায়ের সূত্র চিট-শিট</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("path")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
-                  viewMode === "path"
-                    ? "bg-[#CBF36A] text-[#000B7F]"
-                    : "text-[#EEF5FF]/80 hover:text-white"
-                }`}
-              >
-                <Compass className="h-3.5 w-3.5" />
-                <span>কার্ড</span>
-              </button>
+
+              <div className="inline-flex rounded-full border border-white/20 bg-[#000B7F]/70 p-1">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("tree")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                    viewMode === "tree"
+                      ? "bg-[#CBF36A] text-[#000B7F]"
+                      : "text-[#EEF5FF]/80 hover:text-white"
+                  }`}
+                >
+                  <GitBranch className="h-3.5 w-3.5" />
+                  <span>শাখা</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("path")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                    viewMode === "path"
+                      ? "bg-[#CBF36A] text-[#000B7F]"
+                      : "text-[#EEF5FF]/80 hover:text-white"
+                  }`}
+                >
+                  <Compass className="h-3.5 w-3.5" />
+                  <span>কার্ড</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -603,6 +617,11 @@ export default function StudentDashboardPage() {
           </AnimatePresence>
         </section>
       </main>
+      <FormulaCheatSheetModal
+        open={cheatSheetOpen}
+        onClose={() => setCheatSheetOpen(false)}
+        initialChapterNumber={1}
+      />
     </div>
   );
 }

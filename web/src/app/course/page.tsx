@@ -4,12 +4,14 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Play, Send, Unlock, Upload } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, ChevronDown, Lock, Play, Send, Unlock, Upload } from "lucide-react";
+import { LessonPracticeToolkit } from "@/components/LessonPracticeToolkit";
 import { EASE_PREMIUM, RevealBlock, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
 import { SecureVideoPlayer } from "@/components/SecureVideoPlayer";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import { DEFAULT_SSC_CHAPTERS } from "@/lib/ssc-curriculum";
+import { getWeakLessons, toggleWeakLesson } from "@/lib/study-toolkit-data";
 import { getStudentSession } from "@/lib/student-auth";
 import type { Chapter, CourseResponse, DoubtItem, Lesson } from "@/lib/types";
 
@@ -22,7 +24,20 @@ function CoursePlayerInner() {
   const [selectedChapterId, setSelectedChapterId] = useState<string>("ssc-math-c03");
   const [activeLessonId, setActiveLessonId] = useState<string>("ssc-math-c03-l01");
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
+  const [weakIds, setWeakIds] = useState<string[]>([]);
   const [isPro, setIsPro] = useState(false);
+  const [chapterDropdownOpen, setChapterDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setChapterDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
 
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [upgradeReason, setUpgradeReason] = useState<
@@ -48,15 +63,22 @@ function CoursePlayerInner() {
     } catch {
       // ignore
     }
+    setWeakIds(getWeakLessons());
     return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
     const requestedCh = searchParams.get("chapter") || "ssc-math-c03";
+    const requestedLesson = searchParams.get("lesson");
     setSelectedChapterId(requestedCh);
     const localMatch =
       DEFAULT_SSC_CHAPTERS.find((c) => c.id === requestedCh) || DEFAULT_SSC_CHAPTERS[2];
-    if (localMatch?.lessons.length) setActiveLessonId(localMatch.lessons[0].id);
+    if (localMatch?.lessons.length) {
+      const targetLesson = requestedLesson
+        ? localMatch.lessons.find((l) => l.id === requestedLesson)
+        : undefined;
+      setActiveLessonId(targetLesson ? targetLesson.id : localMatch.lessons[0].id);
+    }
 
     fetch("/api/course")
       .then((r) => (r.ok ? r.json() : null))
@@ -66,7 +88,10 @@ function CoursePlayerInner() {
         const match = data.chapters.find((c) => c.id === requestedCh) || data.chapters[2];
         if (match?.lessons.length) {
           setSelectedChapterId(match.id);
-          setActiveLessonId(match.lessons[0].id);
+          const targetLesson = requestedLesson
+            ? match.lessons.find((l) => l.id === requestedLesson)
+            : undefined;
+          setActiveLessonId(targetLesson ? targetLesson.id : match.lessons[0].id);
         }
       })
       .catch(() => {});
@@ -198,26 +223,93 @@ function CoursePlayerInner() {
             </div>
           </div>
 
-          <select
-            value={currentChapter.id}
-            onChange={(e) => {
-              const target = chapters.find((c) => c.id === e.target.value);
-              if (target && target.number !== 3 && !isPro) {
-                setUpgradeReason("locked_lesson");
-                setUpgradeOpen(true);
-                return;
-              }
-              router.push(`/course?chapter=${encodeURIComponent(e.target.value)}`);
-            }}
-            aria-label="অধ্যায় পরিবর্তন"
-            className="w-full rounded-full border border-[#C2CDFF] bg-white px-4 py-2.5 text-xs font-semibold text-[#000B7F] outline-none sm:w-auto sm:py-2"
-          >
-            {chapters.map((ch) => (
-              <option key={ch.id} value={ch.id}>
-                অধ্যায় {ch.number}: {ch.title} {ch.number === 3 ? "(উন্মুক্ত)" : "(লক করা)"}
-              </option>
-            ))}
-          </select>
+          {/* Animated Custom Chapter Dropdown */}
+          <div ref={dropdownRef} className="relative w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => setChapterDropdownOpen((o) => !o)}
+              aria-expanded={chapterDropdownOpen}
+              aria-label="অধ্যায় পরিবর্তন"
+              className="flex w-full items-center justify-between gap-3 rounded-full border border-[#C2CDFF] bg-white px-4 py-2.5 text-xs font-bold text-[#000B7F] shadow-2xs transition-all hover:border-[#0096FF] hover:bg-[#F4F7FC] sm:min-w-[270px]"
+            >
+              <span className="flex items-center gap-2 truncate">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#000B7F] text-[10px] font-bold text-[#CBF36A]">
+                  {currentChapter.number}
+                </span>
+                <span className="truncate">অধ্যায় {currentChapter.number}: {currentChapter.title}</span>
+              </span>
+              <motion.span
+                animate={{ rotate: chapterDropdownOpen ? 180 : 0 }}
+                transition={{ duration: 0.22 }}
+                className="shrink-0 text-[#0047BB]"
+              >
+                <ChevronDown className="h-4 w-4" />
+              </motion.span>
+            </button>
+
+            <AnimatePresence>
+              {chapterDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                  transition={{ duration: 0.2, ease: EASE_PREMIUM }}
+                  className="absolute right-0 z-50 mt-2 max-h-80 w-full overflow-y-auto rounded-[22px] border border-[#C2CDFF] bg-white p-1.5 shadow-xl sm:w-80"
+                >
+                  {chapters.map((ch) => {
+                    const isSelected = ch.id === currentChapter.id;
+                    const unlocked = isPro || ch.number === 3;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => {
+                          setChapterDropdownOpen(false);
+                          if (!unlocked) {
+                            setUpgradeReason("locked_lesson");
+                            setUpgradeOpen(true);
+                            return;
+                          }
+                          router.push(`/course?chapter=${encodeURIComponent(ch.id)}`);
+                        }}
+                        className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-all ${
+                          isSelected
+                            ? "bg-[#000B7F] font-bold text-white"
+                            : "text-[#000B7F] hover:bg-[#EEF5FF]"
+                        }`}
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                              isSelected
+                                ? "bg-[#CBF36A] text-[#000B7F]"
+                                : "bg-[#EEF5FF] text-[#0047BB]"
+                            }`}
+                          >
+                            {ch.number}
+                          </span>
+                          <span className="truncate font-semibold">{ch.title}</span>
+                        </div>
+                        {unlocked ? (
+                          <span
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                              isSelected
+                                ? "bg-white/15 text-[#CBF36A]"
+                                : "bg-[#ECFDF5] text-[#065F46]"
+                            }`}
+                          >
+                            উন্মুক্ত
+                          </span>
+                        ) : (
+                          <Lock className="h-3.5 w-3.5 shrink-0 opacity-45" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </motion.div>
 
         {/* Focused 2-Column Workspace (Current Chapter Only — No Quizzes) */}
@@ -295,20 +387,55 @@ function CoursePlayerInner() {
                       </span>
                       <h2 className="text-xl font-medium text-[#132b57]">{activeLesson.title}</h2>
                     </div>
-                    {nextLesson && isChapterOpen && (
-                      <button
-                        type="button"
-                        onClick={() => handleSelectLesson(nextLesson)}
-                        className="tv-btn-secondary h-9 px-4 text-xs"
-                      >
-                        <span>পরবর্তী পাঠ</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {isChapterOpen && (
+                        <button
+                          type="button"
+                          onClick={() => setWeakIds(toggleWeakLesson(activeLesson.id))}
+                          className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-all ${
+                            weakIds.includes(activeLesson.id)
+                              ? "border-[#F59E0B] bg-[#FFFBEB] text-[#9A4B00]"
+                              : "border-[#C2CDFF] bg-white text-[#000B7F] hover:bg-[#EEF5FF]"
+                          }`}
+                        >
+                          {weakIds.includes(activeLesson.id) ? (
+                            <>
+                              <BookmarkCheck className="h-3.5 w-3.5 text-[#D97706]" />
+                              <span>রিভিশনে রাখা হয়েছে</span>
+                            </>
+                          ) : (
+                            <>
+                              <Bookmark className="h-3.5 w-3.5" />
+                              <span>কঠিন লেগেছে</span>
+                            </>
+                          )}
+                        </button>
+                      )}
+                      {nextLesson && isChapterOpen && (
+                        <button
+                          type="button"
+                          onClick={() => handleSelectLesson(nextLesson)}
+                          className="tv-btn-secondary h-9 px-4 text-xs"
+                        >
+                          <span>পরবর্তী পাঠ</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
             </RevealBlock>
+
+            {/* Interactive Exam Practice Lab: Board Trap Detector + CQ Step-Unfold + Visual Lab */}
+            {activeLesson && isChapterOpen && (
+              <RevealBlock delay={0.05}>
+                <LessonPracticeToolkit
+                  lessonId={activeLesson.id}
+                  chapterNumber={currentChapter.number}
+                />
+              </RevealBlock>
+            )}
 
             {/* Doubt Box */}
             <RevealBlock delay={0.1}>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, MessageCircle, Play, Sparkles } from "lucide-react";
 import { CurriculumTreeMap } from "@/components/CurriculumTreeMap";
+import { FeedbackWelcomeModal, LandingFeedbackSection } from "@/components/FeedbackSystem";
 import {
   EASE_PREMIUM,
   RevealBlock,
@@ -759,7 +760,13 @@ export default function LandingPage() {
           </div>
         </section>
         )}
+
+        {/* 7.5. GOOGLE-FORM-STYLE USER FEEDBACK SECTION */}
+        <LandingFeedbackSection />
       </main>
+
+      {/* Auto-opening Welcome Review Modal */}
+      <FeedbackWelcomeModal />
 
       {/* 8. TWO-TIER SIGNATURE FOOTER */}
       <footer className="bg-[#0096FF]">

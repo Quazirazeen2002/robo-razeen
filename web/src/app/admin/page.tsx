@@ -50,13 +50,25 @@ export default function AdminStudioPage() {
   const [loginPass, setLoginPass] = useState("");
   const [loginError, setLoginError] = useState("");
 
-  const [activeTab, setActiveTab] = useState<"students" | "videos" | "doubts">("students");
+  const [activeTab, setActiveTab] = useState<"students" | "videos" | "feedback" | "doubts">("students");
   const [chapters, setChapters] = useState<Chapter[]>(DEFAULT_SSC_CHAPTERS);
   const [report, setReport] = useState<BatchReport | null>(null);
   const [uploading, setUploading] = useState(false);
   const [ytInputs, setYtInputs] = useState<Record<string, string>>({});
   const [doubts, setDoubts] = useState<DoubtItem[]>([]);
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [feedbacks, setFeedbacks] = useState<
+    {
+      id: string;
+      name: string;
+      student_class: string;
+      rating: number;
+      favorite_part: string;
+      message: string;
+      source: string;
+      created_at: string;
+    }[]
+  >([]);
 
   // Student Access Management State
   const [students, setStudents] = useState<StudentEnrollmentRecord[]>([]);
@@ -120,6 +132,13 @@ export default function AdminStudioPage() {
       .then((data) => {
         if (data?.configured) setShowPricing(Boolean(data.showPricing));
         else setShowPricing(localStorage.getItem("rr_show_pricing") === "true");
+      })
+      .catch(() => {});
+
+    fetch("/api/feedback", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data?.items)) setFeedbacks(data.items);
       })
       .catch(() => {});
 
@@ -598,6 +617,7 @@ export default function AdminStudioPage() {
           {[
             { id: "students" as const, label: "শিক্ষার্থী ও অ্যাক্সেস কন্ট্রোল" },
             { id: "videos" as const, label: "ভিডিও ও YouTube লিংক" },
+            { id: "feedback" as const, label: `ফিডব্যাক ও রিভিউ (${feedbacks.length})` },
             { id: "doubts" as const, label: `প্রশ্নোত্তর (${doubts.length})` },
           ].map((tab) => (
             <button
@@ -967,7 +987,88 @@ export default function AdminStudioPage() {
           </div>
         )}
 
-        {/* TAB 3: DOUBTS QUEUE */}
+        {/* TAB 3: USER FEEDBACK & REVIEWS INBOX */}
+        {activeTab === "feedback" && (
+          <section className="rounded-[24px] border border-[#C2CDFF]/70 bg-white p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="ymh-eyebrow">ইউজার ফিডব্যাক ও রিভিউ</span>
+                <h2 className="mt-1 text-lg font-bold text-[#000B7F]">
+                  জমা পড়া মতামত ({feedbacks.length}টি)
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  fetch("/api/feedback", { cache: "no-store" })
+                    .then((r) => (r.ok ? r.json() : null))
+                    .then((data) => {
+                      if (Array.isArray(data?.items)) setFeedbacks(data.items);
+                    })
+                    .catch(() => {});
+                }}
+                className="rounded-full border border-[#C2CDFF] bg-[#EEF5FF] px-4 py-1.5 text-xs font-bold text-[#000B7F] hover:bg-[#CBF36A]"
+              >
+                রিফ্রেশ করুন
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-3">
+              {feedbacks.length === 0 ? (
+                <p className="rounded-2xl border border-dashed border-[#C2CDFF] bg-[#FBFBFA] p-6 text-center text-sm text-[#6B6889]">
+                  এখনো কোনো ইউজার ফিডব্যাক জমা পড়েনি।
+                </p>
+              ) : (
+                feedbacks.map((fb) => (
+                  <div
+                    key={fb.id}
+                    className="rounded-2xl border border-[#C2CDFF]/70 bg-[#FBFBFA] p-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-[#000B7F]">{fb.name}</span>
+                          <span className="rounded-full bg-[#EEF5FF] px-2.5 py-0.5 text-[10px] font-bold text-[#0047BB]">
+                            {fb.student_class}
+                          </span>
+                          <span className="rounded-full bg-[#FFF0D9] px-2.5 py-0.5 text-[10px] font-bold text-[#9A4B00]">
+                            ★ {fb.rating}/5
+                          </span>
+                          {fb.favorite_part && (
+                            <span className="rounded-full bg-[#E9FDB6] px-2.5 py-0.5 text-[10px] font-bold text-[#2F6855]">
+                              {fb.favorite_part}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2 text-sm leading-relaxed text-[#17152F]">
+                          {fb.message}
+                        </p>
+                        <div className="mt-1.5 text-[10px] text-[#6B6889]">
+                          {new Date(fb.created_at).toLocaleString("bn-BD")} •{" "}
+                          {fb.source === "welcome_modal" ? "ওয়েলকাম মোডাল" : "হোমপেজ ফর্ম"}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await fetch(`/api/feedback?id=${encodeURIComponent(fb.id)}`, {
+                            method: "DELETE",
+                          }).catch(() => {});
+                          setFeedbacks((prev) => prev.filter((item) => item.id !== fb.id));
+                        }}
+                        className="rounded-full border border-[#EF4444]/30 bg-white px-3 py-1 text-[11px] font-semibold text-[#DC2626] hover:bg-[#FEF2F2]"
+                      >
+                        মুছুন
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* TAB 4: DOUBTS QUEUE */}
         {activeTab === "doubts" && (
           <section className="rounded-[24px] border border-[#C2CDFF]/70 bg-white p-6">
             <span className="ymh-eyebrow">প্রশ্নোত্তর কিউ</span>

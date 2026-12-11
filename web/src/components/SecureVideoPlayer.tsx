@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import { Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 /**
  * Extracts an 11-character YouTube video ID from any YouTube URL or raw ID.
@@ -93,6 +93,16 @@ export function SecureVideoPlayer({
   const containerRef = useRef<HTMLDivElement>(null);
   const mp4Ref = useRef<HTMLVideoElement>(null);
   const ytPlayerRef = useRef<InstanceType<NonNullable<Window["YT"]>["Player"]> | null>(null);
+  const ytReadyRef = useRef(false);
+  const pendingPlayRef = useRef(false);
+
+  // Keep callbacks in refs so YouTube IFrame NEVER remounts on parent re-renders
+  const onTimeUpdateRef = useRef(onTimeUpdateSec);
+  const onEndedRef = useRef(onEnded);
+  useEffect(() => {
+    onTimeUpdateRef.current = onTimeUpdateSec;
+    onEndedRef.current = onEnded;
+  }, [onTimeUpdateSec, onEnded]);
 
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -101,6 +111,8 @@ export function SecureVideoPlayer({
   const [currentSec, setCurrentSec] = useState(0);
   const [durationSec, setDurationSec] = useState(0);
   const [controlsVisible, setControlsVisible] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isPseudoFullscreen, setIsPseudoFullscreen] = useState(false);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function showControlsTemporarily() {
@@ -108,7 +120,7 @@ export function SecureVideoPlayer({
     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     hideTimerRef.current = setTimeout(() => {
       setControlsVisible(false);
-    }, 3200);
+    }, 3000);
   }
 
   // Reset state on source change
@@ -117,9 +129,11 @@ export function SecureVideoPlayer({
     setCurrentSec(0);
     setDurationSec(0);
     setRate(1);
+    ytReadyRef.current = false;
+    pendingPlayRef.current = false;
   }, [src]);
 
-  // Mount YouTube IFrame API when source is a YouTube Unlisted ID/URL
+  // Mount YouTube IFrame API ONCE per ytId (stable dependencies -> instant 1-click play)
   useEffect(() => {
     if (!ytId) return;
     let cancelled = false;
@@ -141,6 +155,7 @@ export function SecureVideoPlayer({
           cc_load_policy: 0,
           disablekb: 1,
           playsinline: 1,
+          origin: typeof window !== "undefined" ? window.location.origin : undefined,
         },
         events: {
           onReady: (e: {
@@ -148,18 +163,29 @@ export function SecureVideoPlayer({
               getDuration: () => number;
               setVolume: (v: number) => void;
               unMute: () => void;
+              playVideo: () => void;
             };
           }) => {
+            ytReadyRef.current = true;
             setDurationSec(e.target.getDuration() || 0);
             e.target.unMute();
             e.target.setVolume(100);
+            if (pendingPlayRef.current) {
+              pendingPlayRef.current = false;
+              e.target.playVideo();
+            }
           },
           onStateChange: (e: { data: number }) => {
-            if (e.data === 1) setPlaying(true);
-            else if (e.data === 2) setPlaying(false);
-            else if (e.data === 0) {
+            if (e.data === 1) {
+              setPlaying(true);
+              showControlsTemporarily();
+            } else if (e.data === 2) {
               setPlaying(false);
-              onEnded?.();
+              setControlsVisible(true);
+            } else if (e.data === 0) {
+              setPlaying(false);
+              setControlsVisible(true);
+              onEndedRef.current?.();
             }
           },
         },
@@ -172,27 +198,91 @@ export function SecureVideoPlayer({
         const d = p.getDuration() || 0;
         setCurrentSec(t);
         if (d > 0) setDurationSec(d);
-        onTimeUpdateSec?.(t);
+        onTimeUpdateRef.current?.(t);
       }, 800);
     });
 
     return () => {
       cancelled = true;
+      ytReadyRef.current = false;
       if (pollTimer) clearInterval(pollTimer);
       ytPlayerRef.current?.destroy();
       ytPlayerRef.current = null;
     };
-  }, [ytId, uniqueId, onEnded, onTimeUpdateSec]);
+  }, [ytId, uniqueId]);
+
+  // Listen for native fullscreen exit & mobile orientation rotation
+  useEffect(() => {
+    const onFsChange = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element };
+      const active = Boolean(document.fullscreenElement || doc.webkitFullscreenElement);
+      setIsFullscreen(active);
+      if (!active) {
+        setIsPseudoFullscreen(false);
+        try {
+          (screen.orientation as unknown as { unlock?: () => void })?.unlock?.();
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    const onOrientationChange = () => {
+      if (typeof window === "undefined") return;
+      const isMobileLandscape =
+        window.innerWidth > window.innerHeight && window.innerHeight <= 540;
+      if (playing && isMobileLandscape) {
+        setIsPseudoFullscreen(true);
+        setIsFullscreen(true);
+      } else if (!document.fullscreenElement && !isMobileLandscape && isPseudoFullscreen) {
+        setIsPseudoFullscreen(false);
+        setIsFullscreen(false);
+      }
+    };
+
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+    window.addEventListener("orientationchange", onOrientationChange);
+    window.addEventListener("resize", onOrientationChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      document.removeEventListener("webkitfullscreenchange", onFsChange);
+      window.removeEventListener("orientationchange", onOrientationChange);
+      window.removeEventListener("resize", onOrientationChange);
+    };
+  }, [playing, isPseudoFullscreen]);
+
+  // Lock body scroll during CSS-based mobile fullscreen
+  useEffect(() => {
+    if (!isPseudoFullscreen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isPseudoFullscreen]);
 
   function togglePlay() {
-    if (ytId && ytPlayerRef.current) {
-      if (playing) ytPlayerRef.current.pauseVideo();
-      else ytPlayerRef.current.playVideo();
+    showControlsTemporarily();
+    if (ytId) {
+      if (ytPlayerRef.current && ytReadyRef.current) {
+        if (playing) {
+          ytPlayerRef.current.pauseVideo();
+          setPlaying(false);
+        } else {
+          ytPlayerRef.current.playVideo();
+          setPlaying(true);
+        }
+      } else {
+        // Queue instant play as soon as IFrame finishes initializing
+        pendingPlayRef.current = true;
+        setPlaying(true);
+      }
       return;
     }
     if (mp4Ref.current) {
       if (mp4Ref.current.paused) {
-        mp4Ref.current.play();
+        mp4Ref.current.play().catch(() => {});
         setPlaying(true);
       } else {
         mp4Ref.current.pause();
@@ -203,7 +293,7 @@ export function SecureVideoPlayer({
 
   function handleSeek(nextSec: number) {
     setCurrentSec(nextSec);
-    if (ytId && ytPlayerRef.current) {
+    if (ytId && ytPlayerRef.current && ytReadyRef.current) {
       ytPlayerRef.current.seekTo(nextSec, true);
     } else if (mp4Ref.current) {
       mp4Ref.current.currentTime = nextSec;
@@ -213,7 +303,7 @@ export function SecureVideoPlayer({
   function toggleMute() {
     const next = !muted;
     setMuted(next);
-    if (ytId && ytPlayerRef.current) {
+    if (ytId && ytPlayerRef.current && ytReadyRef.current) {
       if (next) ytPlayerRef.current.mute();
       else {
         ytPlayerRef.current.unMute();
@@ -232,7 +322,7 @@ export function SecureVideoPlayer({
     setVolume(clamped);
     const isZero = clamped === 0;
     setMuted(isZero);
-    if (ytId && ytPlayerRef.current) {
+    if (ytId && ytPlayerRef.current && ytReadyRef.current) {
       if (isZero) {
         ytPlayerRef.current.mute();
       } else {
@@ -248,20 +338,69 @@ export function SecureVideoPlayer({
   function cycleRate() {
     const nextRate = SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length];
     setRate(nextRate);
-    if (ytId && ytPlayerRef.current) {
+    if (ytId && ytPlayerRef.current && ytReadyRef.current) {
       ytPlayerRef.current.setPlaybackRate(nextRate);
     } else if (mp4Ref.current) {
       mp4Ref.current.playbackRate = nextRate;
     }
   }
 
-  function handleFullscreen() {
-    const el = containerRef.current;
+  async function handleFullscreen() {
+    const el = containerRef.current as
+      | (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void })
+      | null;
     if (!el) return;
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else {
-      el.requestFullscreen?.().catch(() => {});
+
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+
+    const currentlyFull = Boolean(
+      document.fullscreenElement || doc.webkitFullscreenElement || isPseudoFullscreen
+    );
+
+    if (currentlyFull) {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen().catch(() => {});
+      } else if (doc.webkitFullscreenElement) {
+        await doc.webkitExitFullscreen?.();
+      }
+      setIsPseudoFullscreen(false);
+      setIsFullscreen(false);
+      try {
+        (screen.orientation as unknown as { unlock?: () => void })?.unlock?.();
+      } catch {
+        // ignore
+      }
+      return;
+    }
+
+    // Enter fullscreen: try native API first, fallback to full-viewport CSS mode (essential for iOS Safari)
+    let enteredNative = false;
+    try {
+      if (el.requestFullscreen) {
+        await el.requestFullscreen();
+        enteredNative = true;
+      } else if (el.webkitRequestFullscreen) {
+        await el.webkitRequestFullscreen();
+        enteredNative = true;
+      }
+    } catch {
+      enteredNative = false;
+    }
+
+    if (!enteredNative) {
+      setIsPseudoFullscreen(true);
+    }
+    setIsFullscreen(true);
+
+    // Request landscape orientation on mobile devices that support Screen Orientation Lock
+    try {
+      const ori = screen.orientation as unknown as { lock?: (mode: string) => Promise<void> };
+      await ori?.lock?.("landscape");
+    } catch {
+      // iOS Safari & desktop browsers ignore orientation lock — user can freely rotate phone
     }
   }
 
@@ -273,11 +412,19 @@ export function SecureVideoPlayer({
       onContextMenu={(e) => e.preventDefault()}
       onMouseMove={showControlsTemporarily}
       onTouchStart={showControlsTemporarily}
-      className="group relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#0d1f40] select-none"
+      className={
+        isPseudoFullscreen
+          ? "group fixed inset-0 z-[9999] flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-black select-none"
+          : "group relative aspect-video w-full overflow-hidden rounded-[16px] bg-[#0d1f40] select-none"
+      }
     >
       {/* Video Layer */}
       {ytId ? (
-        <div className="pointer-events-none h-full w-full scale-[1.01]">
+        <div
+          className={`pointer-events-none ${
+            isPseudoFullscreen ? "aspect-video max-h-full w-full max-w-full" : "h-full w-full scale-[1.01]"
+          }`}
+        >
           <div id={`yt-frame-${uniqueId}`} className="h-full w-full" />
         </div>
       ) : (
@@ -296,17 +443,17 @@ export function SecureVideoPlayer({
           onTimeUpdate={(e) => {
             const t = e.currentTarget.currentTime;
             setCurrentSec(t);
-            onTimeUpdateSec?.(t);
+            onTimeUpdateRef.current?.(t);
           }}
           onEnded={() => {
             setPlaying(false);
-            onEnded?.();
+            onEndedRef.current?.();
           }}
-          className="h-full w-full cursor-pointer object-contain bg-black"
+          className="h-full w-full cursor-pointer bg-black object-contain"
         />
       )}
 
-      {/* Transparent Interaction Shield for YouTube (Blocks YouTube title, share, logo & right-click) */}
+      {/* Transparent Interaction Shield for YouTube (1-Click Play/Pause + Blocks YouTube logo/share/right-click) */}
       {ytId && (
         <button
           type="button"
@@ -316,21 +463,21 @@ export function SecureVideoPlayer({
         />
       )}
 
-      {/* Center Play Overlay when Paused */}
+      {/* Center Play Overlay when Paused (1-Click Instant Start) */}
       {!playing && (
         <button
           type="button"
           onClick={togglePlay}
           aria-label={`Play ${title}`}
-          className="absolute left-1/2 top-1/2 z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#f7fafd]/95 text-[#132b57] shadow-lg transition-transform hover:scale-105"
+          className="absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#CBF36A] text-[#000B7F] shadow-xl transition-transform hover:scale-105 active:scale-95"
         >
-          <Play className="ml-0.5 h-6 w-6 fill-current" />
+          <Play className="ml-0.5 h-7 w-7 fill-current" />
         </button>
       )}
 
       {/* Custom Minimalist Control Bar (Touch-Friendly & Auto-Hides While Playing) */}
       <div
-        className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0d1f40]/95 via-[#0d1f40]/60 to-transparent px-3 pb-2.5 pt-7 transition-opacity duration-200 sm:px-4 sm:pb-3 ${
+        className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0d1f40]/95 via-[#0d1f40]/60 to-transparent px-3 pb-3 pt-8 transition-opacity duration-200 sm:px-4 ${
           !playing || controlsVisible ? "opacity-100" : "opacity-0 sm:group-hover:opacity-100"
         }`}
       >
@@ -343,7 +490,7 @@ export function SecureVideoPlayer({
           value={currentSec}
           onChange={(e) => handleSeek(Number(e.target.value))}
           aria-label="Seek video"
-          className="mb-2 h-1 w-full cursor-pointer appearance-none rounded-full bg-white/30 accent-[#5cd2ff]"
+          className="mb-2.5 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/30 accent-[#5cd2ff]"
           style={{
             background: `linear-gradient(to right, #5cd2ff ${progressPct}%, rgba(255,255,255,0.28) ${progressPct}%)`,
           }}
@@ -354,18 +501,18 @@ export function SecureVideoPlayer({
             <button
               type="button"
               onClick={togglePlay}
-              className="hover:text-[#5cd2ff]"
+              className="p-1 hover:text-[#5cd2ff]"
               aria-label={playing ? "Pause" : "Play"}
             >
               {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </button>
 
-            {/* Synced Volume Control (Controls YouTube & MP4 volume directly 0–100%) */}
+            {/* Synced Volume Control */}
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={toggleMute}
-                className="hover:text-[#5cd2ff]"
+                className="p-1 hover:text-[#5cd2ff]"
                 aria-label={muted ? "Unmute" : "Mute"}
               >
                 {muted || volume === 0 ? (
@@ -382,7 +529,7 @@ export function SecureVideoPlayer({
                 value={muted ? 0 : volume}
                 onChange={(e) => handleVolumeChange(Number(e.target.value))}
                 aria-label="Volume"
-                className="h-1 w-16 cursor-pointer appearance-none rounded-full bg-white/30 accent-[#5cd2ff] sm:w-20"
+                className="h-1 w-14 cursor-pointer appearance-none rounded-full bg-white/30 accent-[#5cd2ff] sm:w-20"
                 style={{
                   background: `linear-gradient(to right, #5cd2ff ${muted ? 0 : volume}%, rgba(255,255,255,0.28) ${muted ? 0 : volume}%)`,
                 }}
@@ -401,17 +548,21 @@ export function SecureVideoPlayer({
             <button
               type="button"
               onClick={cycleRate}
-              className="font-mono-code rounded-full bg-white/15 px-2 py-0.5 text-[11px] hover:bg-white/25"
+              className="font-mono-code rounded-full bg-white/15 px-2.5 py-1 text-[11px] hover:bg-white/25"
             >
               {rate}x
             </button>
             <button
               type="button"
               onClick={handleFullscreen}
-              className="hover:text-[#5cd2ff]"
-              aria-label="Fullscreen"
+              className="rounded-full bg-white/15 p-1.5 hover:bg-white/25 hover:text-[#5cd2ff]"
+              aria-label={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
             >
-              <Maximize className="h-4 w-4" />
+              {isFullscreen ? (
+                <Minimize className="h-4 w-4" />
+              ) : (
+                <Maximize className="h-4 w-4" />
+              )}
             </button>
           </div>
         </div>
