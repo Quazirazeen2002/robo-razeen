@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Check, CheckCircle2, MessageCircle, ShieldCheck, X } from "lucide-react";
+import { BookOpen, Check, CheckCircle2, LogIn, MessageCircle, ShieldCheck, X } from "lucide-react";
 import {
   getPlanLabel,
   type StudentEnrollmentRecord,
@@ -298,6 +299,16 @@ export function UpgradeModal({
                     WhatsApp-এ ভর্তি হোন ({PLAN_DETAILS[selectedPlan].price})
                   </span>
                 </button>
+
+                {/* Existing Paid Student Login Shortcut */}
+                <Link
+                  href="/login"
+                  onClick={onClose}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EEF5FF] py-2.5 text-xs font-bold text-[#000B7F] transition-colors hover:bg-[#D6DDFB]"
+                >
+                  <LogIn className="h-3.5 w-3.5 text-[#0047BB]" />
+                  <span>ইতিমধ্যে ভর্তি আছেন? শিক্ষার্থী লগইন করুন</span>
+                </Link>
 
                 {/* Direct Educational / Study Guidance WhatsApp Option */}
                 <button
