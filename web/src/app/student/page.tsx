@@ -22,7 +22,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { ChapterArtwork } from "@/components/ChapterArtwork";
-import { CurriculumTreeMap } from "@/components/CurriculumTreeMap";
+import { ConstellationSkillTree } from "@/components/ConstellationSkillTree";
 import { EASE_PREMIUM, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import { DEFAULT_SSC_CHAPTERS } from "@/lib/ssc-curriculum";
@@ -478,44 +478,43 @@ export default function StudentDashboardPage() {
           </div>
         </motion.section>
 
-        {/* 2. DUAL-VIEW INTERACTIVE CURRICULUM EXPLORER */}
-        <section className="rounded-[32px] bg-[#0047BB] p-5 text-[#EEF5FF] sm:p-9">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        {/* 2. CONSTELLATION SKILL TREE & PROGRESS GRID */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-[#CBF36A]">
-                <span className="h-2 w-2 rounded-full bg-[#CBF36A]" />
+              <span className="ymh-eyebrow">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#0096FF]" />
                 <span>সকল অধ্যায় আনলকড</span>
               </span>
-              <h2 className="mt-2.5 text-2xl font-bold text-white sm:text-3xl">
-                তোমার পাঠ্যক্রম ও শেখার পথ
+              <h2 className="mt-1 text-2xl font-bold text-[#000B7F] sm:text-3xl">
+                তোমার গণিত স্কিল ট্রি ও অধ্যায়সমূহ
               </h2>
             </div>
 
-            {/* Innovative View Switcher */}
-            <div className="inline-flex rounded-full border border-white/20 bg-[#000B7F]/70 p-1">
+            <div className="inline-flex rounded-full border border-[#C2CDFF] bg-white p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("tree")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   viewMode === "tree"
-                    ? "bg-[#CBF36A] text-[#000B7F]"
-                    : "text-[#EEF5FF]/80 hover:text-white"
+                    ? "bg-[#000B7F] text-[#CBF36A]"
+                    : "text-[#000B7F]/70 hover:text-[#000B7F]"
                 }`}
               >
                 <GitBranch className="h-3.5 w-3.5" />
-                <span>শাখা মানচিত্র</span>
+                <span>স্কিল ট্রি</span>
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("path")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   viewMode === "path"
-                    ? "bg-[#CBF36A] text-[#000B7F]"
-                    : "text-[#EEF5FF]/80 hover:text-white"
+                    ? "bg-[#000B7F] text-[#CBF36A]"
+                    : "text-[#000B7F]/70 hover:text-[#000B7F]"
                 }`}
               >
                 <Compass className="h-3.5 w-3.5" />
-                <span>অগ্রগতি পথ</span>
+                <span>অধ্যায় কার্ড</span>
               </button>
             </div>
           </div>
@@ -529,12 +528,7 @@ export default function StudentDashboardPage() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25 }}
               >
-                <CurriculumTreeMap
-                  chapters={chapters}
-                  unlockedAll
-                  completedIds={completedIds}
-                  onLockedClick={() => {}}
-                />
+                <ConstellationSkillTree chapters={chapters} completedIds={completedIds} />
               </motion.div>
             ) : (
               <motion.div
